@@ -65,6 +65,7 @@ kotlin {
 val syncCommonResources by tasks.registering(Sync::class) {
     from("src/commonMain/composeResources")
     from(rootProject.file("data/awards.json")) { into("files") }
+    from(rootProject.file("data/shows.json")) { into("files") }
     into(layout.buildDirectory.dir("generated/bookAwardsResources/commonMain"))
 }
 
@@ -90,6 +91,10 @@ android {
         val awardsDataUrl = providers.gradleProperty("awardsDataUrl")
             .getOrElse("https://raw.githubusercontent.com/theseuntaylor/book-awards/main/data/awards.json")
         buildConfigField("String", "AWARDS_DATA_URL", "\"$awardsDataUrl\"")
+        // and theatre listings: -PshowsDataUrl=http://localhost:8765/shows.json
+        val showsDataUrl = providers.gradleProperty("showsDataUrl")
+            .getOrElse("https://raw.githubusercontent.com/theseuntaylor/book-awards/main/data/shows.json")
+        buildConfigField("String", "SHOWS_DATA_URL", "\"$showsDataUrl\"")
     }
     buildFeatures {
         buildConfig = true
