@@ -18,7 +18,7 @@ struct RootView: View {
                 .tag(AppTab.library)
         }
         .environmentObject(model)
-        .tint(.brand)
+        .tint(ThemeColor.primary)
         .font(.bodyFont(.body))
         .overlay(alignment: .bottom) {
             ToastView(message: model.toast)

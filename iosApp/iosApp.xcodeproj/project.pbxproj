@@ -11,6 +11,7 @@
 		093149674E7C1DD7ECBF07BD /* BookHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1186A77727A4B985C12BEB86 /* BookHeaderView.swift */; };
 		09F36CAB44D14BB308E0B3AA /* AwardFilterMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = D82F5DC3EB8CB51AD12F85E6 /* AwardFilterMenu.swift */; };
 		0CA0CEAE0EE1A0403C5E22E8 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43EE7919FCDCCBB0980A482E /* LibraryView.swift */; };
+		16A322BA4DE124FD50FCA6B9 /* ThemeColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9112614A76869A8AC7A9F1 /* ThemeColor.swift */; };
 		22EA1CB33A17DCC6FC82406D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F543015C899423D4B01CEB2E /* Assets.xcassets */; };
 		24C3132A5AE1B9AB6E6F8E05 /* WinnerChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 073E52D946F032EEC6A8A87E /* WinnerChip.swift */; };
 		307C2654CD5972A25FB7FD87 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668CECA83ACC03A83C85A623 /* iOSApp.swift */; };
@@ -18,7 +19,6 @@
 		55DEA8B101B2225D572E57D0 /* ToastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D868B11D4BC020767A8CC0F /* ToastView.swift */; };
 		60EC919AD65882D7142FDD83 /* BookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17B4A265B4DE139603CCFF68 /* BookView.swift */; };
 		68040CE08AEDC7C1E192C50C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DB12B8F33A658239E951429 /* HomeView.swift */; };
-		705BC735A9EC9036884A2083 /* BrandColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74B1E9908D7B6C1AB499F938 /* BrandColor.swift */; };
 		848F87B497F57295583E93BB /* ReadingStatusMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D87E1213D667F2006F43C5B /* ReadingStatusMenu.swift */; };
 		8CAD3C8A3B86B7C4F676CF8F /* NominationRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78CE79D6C47EB60456CC6F94 /* NominationRow.swift */; };
 		96A45AE590DC939013DB8EF6 /* CoverCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7843BE9589AF2AED14C8FA9 /* CoverCard.swift */; };
@@ -60,7 +60,6 @@
 		55BA5476C52240E49882B64B /* BrandFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandFont.swift; sourceTree = "<group>"; };
 		610FADB4763DA65795B7042C /* YearShelfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearShelfView.swift; sourceTree = "<group>"; };
 		668CECA83ACC03A83C85A623 /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
-		74B1E9908D7B6C1AB499F938 /* BrandColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandColor.swift; sourceTree = "<group>"; };
 		78CE79D6C47EB60456CC6F94 /* NominationRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NominationRow.swift; sourceTree = "<group>"; };
 		86038AE1032E284E79B32AD6 /* BookAwards.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BookAwards.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		86552242080DB55B51E037C1 /* ReminderButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderButton.swift; sourceTree = "<group>"; };
@@ -70,6 +69,7 @@
 		C365514B957C9B1C766A8CD7 /* LabelChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelChip.swift; sourceTree = "<group>"; };
 		D4D6396FD081937F4D041142 /* AboutSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutSection.swift; sourceTree = "<group>"; };
 		D82F5DC3EB8CB51AD12F85E6 /* AwardFilterMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardFilterMenu.swift; sourceTree = "<group>"; };
+		ED9112614A76869A8AC7A9F1 /* ThemeColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeColor.swift; sourceTree = "<group>"; };
 		F543015C899423D4B01CEB2E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -84,7 +84,6 @@
 				1186A77727A4B985C12BEB86 /* BookHeaderView.swift */,
 				3E969CC99B3885156161C848 /* BookSection.swift */,
 				17B4A265B4DE139603CCFF68 /* BookView.swift */,
-				74B1E9908D7B6C1AB499F938 /* BrandColor.swift */,
 				55BA5476C52240E49882B64B /* BrandFont.swift */,
 				B7843BE9589AF2AED14C8FA9 /* CoverCard.swift */,
 				2838E3BD08E87E9887A3F97C /* CoverImage.swift */,
@@ -98,6 +97,7 @@
 				0D87E1213D667F2006F43C5B /* ReadingStatusMenu.swift */,
 				86552242080DB55B51E037C1 /* ReminderButton.swift */,
 				2925723D1B4AC9FBF45C9F3F /* RootView.swift */,
+				ED9112614A76869A8AC7A9F1 /* ThemeColor.swift */,
 				4D868B11D4BC020767A8CC0F /* ToastView.swift */,
 				073E52D946F032EEC6A8A87E /* WinnerChip.swift */,
 				610FADB4763DA65795B7042C /* YearShelfView.swift */,
@@ -263,7 +263,6 @@
 				093149674E7C1DD7ECBF07BD /* BookHeaderView.swift in Sources */,
 				EB2AAAED6DBF612AEAA196C0 /* BookSection.swift in Sources */,
 				60EC919AD65882D7142FDD83 /* BookView.swift in Sources */,
-				705BC735A9EC9036884A2083 /* BrandColor.swift in Sources */,
 				B23F0CCB496110D6B9CDD471 /* BrandFont.swift in Sources */,
 				96A45AE590DC939013DB8EF6 /* CoverCard.swift in Sources */,
 				A6F2A8C7A3D8D2231008B1BE /* CoverImage.swift in Sources */,
@@ -275,6 +274,7 @@
 				848F87B497F57295583E93BB /* ReadingStatusMenu.swift in Sources */,
 				02146CA69F2E4DC441DED2B9 /* ReminderButton.swift in Sources */,
 				FFF93642A27B8411D7A8E6BE /* RootView.swift in Sources */,
+				16A322BA4DE124FD50FCA6B9 /* ThemeColor.swift in Sources */,
 				55DEA8B101B2225D572E57D0 /* ToastView.swift in Sources */,
 				24C3132A5AE1B9AB6E6F8E05 /* WinnerChip.swift in Sources */,
 				C750B38E76A2A77DA9D003B2 /* YearShelfView.swift in Sources */,

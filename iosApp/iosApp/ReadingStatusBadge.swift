@@ -5,6 +5,6 @@ struct ReadingStatusBadge: View {
     let status: ReadingStatus
 
     var body: some View {
-        LabelChip(text: status.label, container: .secondaryContainer, content: .onSecondaryContainer)
+        LabelChip(text: status.label, container: ThemeColor.secondaryContainer, content: ThemeColor.onSecondaryContainer)
     }
 }

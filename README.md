@@ -200,7 +200,11 @@ To change the design, edit the seed and regenerate:
 cd design && npm install && npm run generate
 ```
 
-This rewrites `theme/Color.kt` and the font files in `composeResources/font/`. Don't edit those by hand.
+This rewrites the files listed in `design/theme.config.json`: `theme/Color.kt` for Compose, `iosApp/iosApp/ThemeColor.swift`
+for SwiftUI (`ThemeColor.<role>`, every M3 role with its light and dark value), and the font files in
+`composeResources/font/` with their licences. Don't edit those by hand. iOS picks up the same font files through
+`BrandFont.swift`, which registers them from the Compose resources bundled with the Kotlin framework, so it needs no
+generated font code (the `ThemeFont` names in `ThemeColor.swift` are unused here).
 
 ### App icon
 

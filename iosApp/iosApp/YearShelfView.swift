@@ -11,7 +11,7 @@ struct YearShelfView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(String(group.year))
                     .font(.headingFont(.title2))
-                    .foregroundStyle(Color.brand)
+                    .foregroundStyle(ThemeColor.primary)
                 Spacer()
                 Text(group.nominations.count == 1 ? "1 book" : "\(group.nominations.count) books")
                     .font(.bodyFont(.subheadline))
