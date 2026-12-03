@@ -26,7 +26,19 @@ for (const show of shows) {
   check(show.startDate || show.endDate, `${show.id} has no dates`);
   check(!(show.startDate && show.endDate) || show.startDate <= show.endDate, `${show.id} ends before it starts`);
   check(!show.endDate || show.endDate >= today, `${show.id} ended on ${show.endDate} but was published`);
+  check(!/&(#x?[0-9a-f]+|[a-z]+);/i.test(`${show.title} ${show.venue}`), `${show.id} has an HTML entity in its title or venue`);
+  check(!curated.exclude.includes(show.id), `${show.id} is excluded but was published`);
+  check(show.likelyToWatch === undefined || show.likelyToWatch === true, `${show.id} has likelyToWatch ${show.likelyToWatch}`);
 }
+// Every show you picked by ID is tagged; company matches are tagged too, so only check they carry their note.
+const pickedIds = new Set([...curated.include, ...curated.manual].map(({ id }) => id));
+for (const show of shows) {
+  if (pickedIds.has(show.id)) check(show.likelyToWatch === true, `${show.id} is curated but not tagged Likely to watch`);
+  else if (show.likelyToWatch) check(curated.companies.includes(show.note), `${show.id} is tagged but wasn't picked or matched a company`);
+}
+const tagged = shows.filter((s) => s.likelyToWatch).length;
+check(tagged > 0, 'no show is tagged Likely to watch');
+check(shows.length > tagged, 'only tagged shows were published; the rest should be too');
 const unresolved = [...curated.include, ...curated.manual].filter(({ id }) => !ids.has(id));
 // A curated show may be absent only because it ended; anything else would have failed the pipeline itself.
 for (const { id } of unresolved) {
@@ -35,7 +47,7 @@ for (const { id } of unresolved) {
   console.log(`note: ${id} is curated but not published (ended)`);
 }
 
-console.log(`${shows.length} shows published, ${unresolved.length} curated shows not published`);
+console.log(`${shows.length} shows published (${tagged} Likely to watch), ${unresolved.length} curated shows not published`);
 if (failures.length > 0) {
   console.log(`FAIL:\n${failures.map((f) => `  - ${f}`).join('\n')}`);
   process.exit(1);

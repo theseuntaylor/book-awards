@@ -22,7 +22,7 @@ export function parse(html) {
     title: decodeEntities(event.name),
     credits: null,
     description: text(event.description),
-    venue: event.location?.title ?? null,
+    venue: event.location?.title ? decodeEntities(event.location.title) : null,
     dateText: `${event.startDate ?? ''} – ${event.endDate ?? ''}`,
     // The date part is the listed day; OLT stamps every event with the same arbitrary time.
     startDate: event.startDate?.slice(0, 10) ?? null,

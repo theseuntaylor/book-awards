@@ -1,9 +1,10 @@
 // Turns every scraped listing plus data/shows-curated.json into the shows the app gets, and the
-// listings still waiting for a decision. Pure: no network or files, so it can be tested on its own.
+// listings still waiting for a decision. Every running listing is published; the curated picks carry
+// `likelyToWatch: true`. Pure: no network or files, so it can be tested on its own.
 
 // Fields that help curation but don't belong in the published file.
 const pipelineOnly = ['source', 'dateText'];
-const publishedFields = ['id', 'title', 'credits', 'venue', 'startDate', 'endDate', 'url', 'imageUrl', 'description', 'note'];
+const publishedFields = ['id', 'title', 'credits', 'venue', 'startDate', 'endDate', 'url', 'imageUrl', 'description', 'note', 'likelyToWatch'];
 // Official London Theatre also lists productions we scrape from the venue itself; the venue's own page wins.
 const aggregatorSource = 'olt';
 
@@ -117,7 +118,19 @@ export function curate({ listings, curated, previous, today }) {
       continue;
     }
     if (hasEnded(show, today)) continue;
-    shows.push(publishable(show));
+    shows.push(publishable({ ...show, likelyToWatch: true }));
+  }
+
+  // Everything else is published untagged. A bad listing nobody picked shouldn't block the run: undated ones
+  // wait in the candidates list, and backwards dates are the venue's mistake, so they're only warned about.
+  for (const listing of unique) {
+    if (seen.has(listing.id) || excluded.has(listing.id) || hasEnded(listing, today)) continue;
+    if (!listing.startDate && !listing.endDate) continue;
+    if (listing.startDate && listing.endDate && listing.endDate < listing.startDate) {
+      warnings.push(`${listing.id} ends (${listing.endDate}) before it starts (${listing.startDate}); left out`);
+      continue;
+    }
+    shows.push(publishable(listing));
   }
   shows.sort(byDateThenTitle);
 

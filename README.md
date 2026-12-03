@@ -5,9 +5,10 @@ literary awards, with a filter to pick which awards to show. **Home** lists the 
 two before it; the **Library** tab shelves every earlier year as a sideways-scrolling row of covers
 (`HOME_YEARS` in `data/YearWindow.kt`). Tap a book for its cover, description and every nomination it
 received; mark it Want to read / Reading / Read; and turn on the bell to get a notification on award
-announcement days. The **Theatre** tab lists upcoming Black theatre in London (on now, opening within 30
-days, later), filterable by venue; mark a show Want to see / Booked / Seen, open the venue's page to book,
-and turn on its bell to be reminded on opening day and a week before it closes.
+announcement days. The **Theatre** tab lists upcoming London theatre (on now, opening within 30
+days, later), with the curated Black theatre picks tagged **Likely to watch**. Filter to those picks or by
+venue (West End listings grouped as "West End & other"); mark a show Want to see / Booked / Seen, open the
+venue's page to book, and turn on its bell to be reminded on opening day and a week before it closes.
 
 ## Status
 
@@ -103,24 +104,29 @@ Sat 31st Oct") are read by `data/theatre/dates.mjs`. Anything it isn't sure of i
 than guessed. Image URLs keep the venue CDN's sizing query: the Royal Court's and Stratford East's are
 signed and refused without it.
 
-Nothing is published without being chosen in **`data/shows-curated.json`**:
+Every running, dated listing is published so it can be browsed in the app. Nothing in the venues' data says
+whether a show is Black theatre, so that comes from **`data/shows-curated.json`**: the shows it picks carry
+`likelyToWatch: true`, which the app shows as a "Likely to watch" tag and can filter to.
 
-- `include`: scraped listings by ID (`venue:slug`), each with an optional `note` (shown in the app as
+- `include`: scraped listings by ID (`venue:slug`) to tag, each with an optional `note` (shown in the app as
   why it's listed) and any fields to override, e.g. an `endDate` the venue hasn't printed.
-- `exclude`: listings decided against, so they stop appearing as candidates.
-- `companies`: names that include a listing automatically when its title, credits or description
+- `exclude`: listings never to publish at all, which also stop appearing as candidates.
+- `companies`: names that tag a listing automatically when its title, credits or description
   mention them (whole words), e.g. a Talawa co-production at another venue.
 - `manual`: full entries (`id`, `title`, `venue`, `url`, and `startDate` and/or `endDate`, optionally
   `imageUrl`) for venues we don't scrape.
 
 To curate, run the script, read `data/show-candidates.md` (git-ignored: every running listing not yet
-included or excluded), add IDs to `include` or `exclude`, and run it again. A null `startDate` means
-already running; a null `endDate` means no end announced. Only shows that haven't ended are written.
+included or excluded), add IDs to `include` or `exclude`, and run it again. Browsing the app's full list
+works too. A null `startDate` means already running; a null `endDate` means no end announced. Only shows
+that haven't ended are written; a listing nobody picked whose dates can't be read is left out until it has
+some, and one ending before it starts is left out with a warning.
 
 The script refuses to write if a source returns no listings (its page layout has probably changed), an
-included show can't be found anywhere, an included show's dates can't be read, an end comes before a
-start, or an ID appears twice. If a venue drops a show it still lists as running (some remove sold-out
-runs), the copy in the previous `shows.json` is kept with a warning. Official London Theatre's copy of a
+included show can't be found anywhere, an included show's dates can't be read, an included show ends
+before it starts, or an ID appears twice. If a venue drops a picked show it still lists as running (some
+remove sold-out runs), the copy in the previous `shows.json` is kept with a warning; unpicked listings
+just disappear. Official London Theatre's copy of a
 production a venue also lists is dropped. There's no shrink check like the awards have, because the list
 gets shorter every time a run ends.
 
@@ -171,7 +177,7 @@ Other places data lives:
   listings or show statuses change (theatre).
 - **Images:** Coil's cache on Android; on iOS, `AsyncImage` goes through the system URL cache. Neither
   is managed by the app.
-- **Not saved:** the award and venue filters are in memory only and reset when the app restarts.
+- **Not saved:** the award, venue and Likely to watch filters are in memory only and reset when the app restarts.
 
 **Keys that carry history.** A reading status saved under a book's `title|author` fallback key moves to
 its Wikidata ID once the data has one (`withCurrentBookKeys`). The awards cache keeps the prefix
