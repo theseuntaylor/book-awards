@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# E2E: the Theatre tab lists shows by section, hides finished runs, filters by venue, saves a status,
-# schedules reminders for it, and opens the venue's page to book.
+# E2E: the Theatre tab lists shows by section, hides finished runs, tags the curated picks "Likely to watch"
+# and filters to them, filters by venue (West End listings grouped), saves a status, schedules reminders for
+# it, and opens the venue's page to book.
 # Usage: e2e/theatre.sh [device-serial]   (defaults to the only connected device)
 # Serves dated test shows from a local server through `adb reverse`, and clears the app's data first.
 # Installs on that device only. Leaves screenshots, UI dumps, the served file, the request log, the
@@ -31,7 +32,14 @@ cleanup() {
 }
 trap cleanup EXIT
 
-dump_ui() { adb shell uiautomator dump /sdcard/e2e-ui.xml >/dev/null && adb shell cat /sdcard/e2e-ui.xml; }
+# uiautomator sometimes answers "null root node" while the accessibility connection resets; that's retried.
+dump_ui() {
+    for _ in 1 2 3; do
+        adb shell uiautomator dump /sdcard/e2e-ui.xml 2>&1 | grep -q "null root node" || { adb shell cat /sdcard/e2e-ui.xml; return; }
+        sleep 1
+    done
+    fail "uiautomator couldn't read the screen three times in a row"
+}
 fail() { echo "FAIL: $1" | tee "$OUT/result.txt"; exit 1; }
 capture() { adb exec-out screencap -p >"$OUT/$1.png"; dump_ui >"$OUT/$1.xml"; }
 wait_for() {
@@ -50,16 +58,20 @@ center_in() {
     echo "$(((x1 + x2) / 2)) $(((y1 + y2) / 2))"
 }
 top_of() { center_in "$1" "$2" | awk '{ print $2 }'; }
-# Venue chips and list rows can carry the same text; the chip is the one highest on screen.
+# Filter chips and list rows can carry the same text; the chip is the one highest on screen.
+# Centre of the topmost node matching the regex $1 in the UI dump $2.
+topmost_in() {
+    grep -oE "<node [^>]*$1[^>]*>" "$2" | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | tr -c '0-9\n' ' ' |
+        awk '{ print int(($1 + $3) / 2), int(($2 + $4) / 2) }' | sort -n -k2 | head -1
+}
 tap_topmost() {
     local file="$OUT/tap.xml"
     dump_ui >"$file"
     local point
-    point=$(grep -oE "<node [^>]*$1[^>]*>" "$file" | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | tr -c '0-9\n' ' ' |
-        awk '{ print ($1 + $3) / 2, ($2 + $4) / 2 }' | sort -n -k2 | head -1)
+    point=$(topmost_in "$1" "$file")
     [[ -n "$point" ]] || fail "nothing on screen matches $1"
     read -r x y <<<"$point"
-    adb shell input tap "${x%.*}" "${y%.*}"
+    adb shell input tap "$x" "$y"
 }
 tap() {
     local file="$OUT/tap.xml"
@@ -70,24 +82,7 @@ tap() {
     adb shell input tap "$x" "$y"
 }
 
-# Test shows, dated from today so every run sees the same sections. "Opening soon" is a separate venue
-# for the filter step; "Later" has both reminders still ahead of it.
-python3 - >"$SERVED" <<'PY'
-import datetime, json
-today = datetime.date.today()
-day = lambda n: (today + datetime.timedelta(days=n)).isoformat()
-show = lambda slug, title, venue, start, end: {"id": "e2e:" + slug, "title": title, "venue": venue,
-    "startDate": start, "endDate": end, "url": "https://example.org/e2e/" + slug, "note": "E2E note for " + title}
-print(json.dumps({
-    "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
-    "shows": [
-        show("ended", "E2E Ended", "E2E Playhouse", day(-30), day(-1)),
-        show("on-now", "E2E On Now", "E2E Playhouse (Main House)", day(-5), day(20)),
-        show("soon", "E2E Opening Soon", "E2E Studio", day(10), day(40)),
-        show("later", "E2E Later", "E2E Playhouse", day(60), day(90)),
-    ],
-}))
-PY
+python3 e2e/test_shows.py >"$SERVED"
 
 python3 e2e/serve_awards.py "$PORT" "$SERVED" "$REQUESTS" /shows.json & server_pid=$!
 sleep 1
@@ -103,13 +98,43 @@ tap 'text="Theatre"'
 wait_for 'text="E2E On Now"' 15 || { capture 0-no-test-data; fail "the served test shows never appeared (see requests.log)"; }
 capture 1-sections
 grep -q 'text="E2E Ended"' "$OUT/1-sections.xml" && fail "a show that ended yesterday is still listed"
-order=("text=\"On now\"" 'text="E2E On Now"' 'text="Opening soon"' 'text="E2E Opening Soon"' 'text="Later"' 'text="E2E Later"')
+order=("text=\"On now\"" 'text="E2E On Now"' 'text="Opening soon"' 'text="E2E Opening Soon"' 'text="E2E West End"' 'text="Later"' 'text="E2E Later"')
 previous=0
 for item in "${order[@]}"; do
     y=$(top_of "$item" "$OUT/1-sections.xml") || fail "$item isn't on screen"
     (( y > previous )) || fail "$item is out of order"
     previous=$y
 done
+
+# Every show is listed; the picks carry the tag (the filter chip has the same text, so at least one more).
+tags=$(grep -o 'text="Likely to watch"' "$OUT/1-sections.xml" | wc -l | tr -d ' ')
+(( tags >= 2 )) || fail "no show in the list is tagged Likely to watch"
+
+tap_topmost 'text="Likely to watch"'
+sleep 1
+capture 2-likely-to-watch
+grep -q 'text="E2E On Now"' "$OUT/2-likely-to-watch.xml" || fail "the Likely to watch filter hid a picked show"
+grep -q 'text="E2E Later"' "$OUT/2-likely-to-watch.xml" || fail "the Likely to watch filter hid a picked show"
+grep -q 'text="E2E Opening Soon"' "$OUT/2-likely-to-watch.xml" && fail "the Likely to watch filter left an untagged show"
+grep -q 'text="E2E West End"' "$OUT/2-likely-to-watch.xml" && fail "the Likely to watch filter left an untagged show"
+tap_topmost 'text="Likely to watch"'
+wait_for 'text="E2E Opening Soon"' 5 || fail "turning the Likely to watch filter off didn't bring every show back"
+
+# West End listings sit under one chip, not their own venue (whose name then only appears on the show's row).
+dump_ui >"$OUT/venues.xml"
+read -r _ chip_y <<<"$(topmost_in 'text="Likely to watch"' "$OUT/venues.xml")"
+adb shell input swipe 900 "$chip_y" 100 "$chip_y" 300
+sleep 1
+capture 3-venue-chips
+grep -q 'text="West End &amp; other"' "$OUT/3-venue-chips.xml" || fail "no West End & other venue chip"
+(( $(grep -o 'text="E2E West End House"' "$OUT/3-venue-chips.xml" | wc -l) <= 1 )) || fail "the West End listing got its own venue chip"
+tap_topmost 'text="West End &amp; other"'
+sleep 1
+grep -q 'text="E2E West End"' <<<"$(dump_ui)" && fail "hiding West End & other left its show in the list"
+tap_topmost 'text="West End &amp; other"'
+wait_for 'text="E2E West End"' 5 || fail "showing West End & other again didn't bring its show back"
+adb shell input swipe 100 "$chip_y" 900 "$chip_y" 300
+sleep 1
 
 tap_topmost 'text="E2E Studio"'
 sleep 1
@@ -122,6 +147,7 @@ wait_for 'text="E2E Opening Soon"' 5 || fail "showing E2E Studio again didn't br
 tap 'text="E2E Later"'
 wait_for 'content-desc="Back"' 5 || fail "tapping a show didn't open its screen"
 wait_for 'text="E2E note for E2E Later"' 5 || fail "the show screen doesn't show why it's listed"
+grep -q 'text="Likely to watch"' <<<"$(dump_ui)" || fail "the show screen of a pick has no Likely to watch tag"
 tap 'text="Want to see"'
 sleep 1
 capture 3-show-marked
@@ -147,4 +173,4 @@ grep -q 'act=android.intent.action.VIEW dat=https://example.org/' "$OUT/book-tic
     fail "Book tickets didn't open the show's page"
 capture 6-book-tickets
 
-echo "PASS: sections in order, finished run hidden, venue filter, Want to see saved and shown, $jobs reminders scheduled, Book tickets opens the venue page" | tee "$OUT/result.txt"
+echo "PASS: sections in order, finished run hidden, picks tagged and filterable, West End grouped, venue filter, Want to see saved and shown, $jobs reminders scheduled, Book tickets opens the venue page" | tee "$OUT/result.txt"
