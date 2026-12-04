@@ -5,6 +5,9 @@ import com.theseuntaylor.bookawards.data.Award
 import com.theseuntaylor.bookawards.data.BookInfo
 import com.theseuntaylor.bookawards.data.Nomination
 import com.theseuntaylor.bookawards.data.ReadingStatus
+import com.theseuntaylor.bookawards.data.Show
+import com.theseuntaylor.bookawards.data.ShowGroup
+import com.theseuntaylor.bookawards.data.ShowStatus
 import com.theseuntaylor.bookawards.data.currentYear
 import com.theseuntaylor.bookawards.data.filterByAwards
 import com.theseuntaylor.bookawards.data.forHome
@@ -13,9 +16,19 @@ import com.theseuntaylor.bookawards.data.launchMessage
 import com.theseuntaylor.bookawards.data.message
 import com.theseuntaylor.bookawards.data.nominationsForBook
 import com.theseuntaylor.bookawards.data.otherBooksByAuthor
+import com.theseuntaylor.bookawards.data.dateLabel
+import com.theseuntaylor.bookawards.data.likelyToWatch
+import com.theseuntaylor.bookawards.data.sections
 import com.theseuntaylor.bookawards.data.shelvesByYear
+import com.theseuntaylor.bookawards.data.showsLaunchMessage
+import com.theseuntaylor.bookawards.data.showsMessage
+import com.theseuntaylor.bookawards.data.today
+import com.theseuntaylor.bookawards.data.upcoming
+import com.theseuntaylor.bookawards.data.venues
+import com.theseuntaylor.bookawards.data.withoutVenues
 import com.theseuntaylor.bookawards.notifications.IosAnnouncementNotifier
 import com.theseuntaylor.bookawards.notifications.ReminderScheduler
+import com.theseuntaylor.bookawards.notifications.ShowReminderScheduler
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
@@ -37,6 +50,10 @@ class BookAwardsModel {
     private val readingList = AppDependencies.readingList
     private val reminders = ReminderScheduler(IosAnnouncementNotifier(), AppDependencies.notificationPreferences)
     private val year = currentYear()
+    private val showStore = AppDependencies.showStore
+    private val showList = AppDependencies.showList
+    private val showReminders = ShowReminderScheduler(IosAnnouncementNotifier(), AppDependencies.showReminderPreferences)
+    private val today = today()
 
     fun observeNominations(onChange: (List<Nomination>?) -> Unit): Subscription =
         Subscription(scope.launch { store.nominations.collect(onChange) })
@@ -84,4 +101,42 @@ class BookAwardsModel {
     val remindersEnabled: Boolean get() = reminders.enabled
 
     suspend fun toggleReminders(): String = reminders.toggle()
+
+    // Theatre
+
+    fun observeShows(onChange: (List<Show>?) -> Unit): Subscription =
+        Subscription(scope.launch { showStore.shows.collect(onChange) })
+
+    fun observeShowStatuses(onChange: (Map<String, ShowStatus>) -> Unit): Subscription =
+        Subscription(scope.launch { showList.all.collect(onChange) })
+
+    /** Loads the theatre listings and checks for new ones once; returns a message only if something new arrived. */
+    suspend fun startShows(): String? = try {
+        showStore.start()?.showsLaunchMessage()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
+    }
+
+    suspend fun refreshShows(): String = showStore.refresh().showsMessage()
+
+    fun theatreSections(all: List<Show>, likelyToWatchOnly: Boolean, hiddenVenues: Set<String>): List<ShowGroup> =
+        all.upcoming(today).likelyToWatch(likelyToWatchOnly).withoutVenues(hiddenVenues).sections(today)
+
+    fun theatreVenues(all: List<Show>): List<String> = all.upcoming(today).venues()
+
+    fun dateLabel(show: Show): String = show.dateLabel(today)
+
+    fun setShowStatus(show: Show, status: ShowStatus?) = showList.set(show.id, status)
+
+    val showRemindersEnabled: Boolean get() = showReminders.enabled
+
+    suspend fun toggleShowReminders(all: List<Show>, statuses: Map<String, ShowStatus>): String =
+        showReminders.toggle(all, statuses)
+
+    /** Call when shows or statuses change, so reminders follow extended, dropped or re-marked runs. */
+    fun rescheduleShowReminders(all: List<Show>, statuses: Map<String, ShowStatus>) {
+        showReminders.reschedule(all, statuses)
+    }
 }

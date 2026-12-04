@@ -2,7 +2,8 @@ import XCTest
 
 /// E2E: Home shows only recent years and links to the Library; Library shelves show covers, scroll sideways
 /// and open books; a reading status set on a book shows back on its shelf; the tabs switch. Theatre lists the
-/// bundled shows in sections, opens one, and shows a status set on it back in the list.
+/// test shows e2e/ios.sh serves (e2e/test_shows.py) in sections, tags and filters the Likely to watch picks,
+/// groups West End listings in the venue filter, opens a show, and shows a status set on it back in the list.
 /// Screenshots are attached to the test result (e2e/ios.sh exports them).
 final class BookAwardsUITests: XCTestCase {
     private let app = XCUIApplication()
@@ -11,6 +12,10 @@ final class BookAwardsUITests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
         app.launchArguments = ["-resetState"]
+        // Set by e2e/ios.sh (as TEST_RUNNER_SHOWS_DATA_URL); the app's Debug build reads it in place of the published file.
+        if let showsDataUrl = ProcessInfo.processInfo.environment["SHOWS_DATA_URL"] {
+            app.launchArguments += ["-showsDataUrl", showsDataUrl]
+        }
         app.launch()
     }
 
@@ -67,41 +72,78 @@ final class BookAwardsUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Book Awards"].waitForExistence(timeout: 5))
     }
 
-    func testTheatre() {
+    func testTheatre() throws {
+        guard ProcessInfo.processInfo.environment["SHOWS_DATA_URL"] != nil else {
+            throw XCTSkip("Run through e2e/ios.sh, which serves the test shows")
+        }
         XCTAssertTrue(app.tabBars.buttons["Theatre"].waitForExistence(timeout: 20))
         app.tabBars.buttons["Theatre"].tap()
         XCTAssertTrue(app.navigationBars["Theatre"].waitForExistence(timeout: 5))
 
-        // The bundled listings age: once every run in them has ended, the tab must say so instead.
-        let headers = ["On now", "Opening soon", "Later"].map { app.staticTexts[$0] }
-        let empty = app.staticTexts["No shows listed right now"]
-        let deadline = Date().addingTimeInterval(10)
-        while Date() < deadline && !headers.contains(where: \.exists) && !empty.exists { usleep(200_000) }
-        screenshot("8-theatre")
-        if empty.exists {
-            XCTAssertFalse(headers.contains(where: \.exists), "empty state shown alongside sections")
-            return
+        // 1. Every test show that hasn't ended, in sections; the picks carry the tag.
+        XCTAssertTrue(app.staticTexts["E2E On Now"].waitForExistence(timeout: 20), "the served test shows never appeared")
+        for header in ["On now", "Opening soon"] {
+            XCTAssertTrue(app.staticTexts[header].exists, "no \(header) section")
         }
-        XCTAssertTrue(headers.contains(where: \.exists), "the Theatre tab shows no sections")
+        XCTAssertTrue(app.staticTexts["E2E Opening Soon"].exists, "an untagged show isn't listed")
+        XCTAssertFalse(app.staticTexts["E2E Ended"].exists, "a show that ended is listed")
+        XCTAssertTrue(app.staticTexts["Likely to watch"].exists, "no show is tagged Likely to watch")
+        screenshot("8-theatre")
 
-        // Open the first show; it has a status menu and a Book tickets link.
+        // 2. The Likely to watch filter leaves only the picks, and turning it off brings the rest back.
+        filterItem("Likely to watch").tap()
+        XCTAssertTrue(app.staticTexts["E2E Opening Soon"].waitForNonExistence(timeout: 5), "the filter left an untagged show")
+        XCTAssertFalse(app.staticTexts["E2E West End"].exists, "the filter left an untagged show")
+        XCTAssertTrue(app.staticTexts["E2E On Now"].exists, "the filter hid a picked show")
+        screenshot("9-likely-to-watch")
+
+        filterItem("Likely to watch").tap()
+        XCTAssertTrue(app.staticTexts["E2E Opening Soon"].waitForExistence(timeout: 5), "turning the filter off didn't bring every show back")
+
+        // 3. West End listings sit under one venue toggle, not their own; hiding it hides only them.
+        let westEnd = filterItem("West End & other")
+        XCTAssertFalse(menuItems("E2E West End House").firstMatch.exists, "the West End listing got its own venue toggle")
+        screenshot("10-filter-menu")
+        westEnd.tap()
+        XCTAssertTrue(app.staticTexts["E2E West End"].waitForNonExistence(timeout: 5), "hiding West End & other left its show")
+        XCTAssertTrue(app.staticTexts["E2E Opening Soon"].exists, "hiding West End & other hid another venue's show")
+        filterItem("West End & other").tap()
+        XCTAssertTrue(app.staticTexts["E2E West End"].waitForExistence(timeout: 5), "showing West End & other again didn't bring its show back")
+
+        // 4. Open the first show (a pick); it has the tag, a status menu and a Book tickets link.
         // By identifier: in a sectioned List the first cell can be a section header.
         let firstShow = app.descendants(matching: .any).matching(identifier: "show-row").firstMatch
         XCTAssertTrue(firstShow.waitForExistence(timeout: 5), "no show rows")
         firstShow.tap()
         XCTAssertTrue(app.buttons["show-status"].waitForExistence(timeout: 5), "tapping a show didn't open it")
+        XCTAssertTrue(app.staticTexts["Likely to watch"].exists, "the show page of a pick has no tag")
         XCTAssertTrue(app.buttons["book-tickets"].exists || app.links["book-tickets"].exists, "no Book tickets link")
-        screenshot("9-show")
+        screenshot("11-show")
 
         app.buttons["show-status"].tap()
         app.buttons["Want to see"].tap()
         XCTAssertTrue(app.buttons["show-status"].label.contains("Want to see"))
-        screenshot("10-want-to-see")
+        screenshot("12-want-to-see")
 
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(app.navigationBars["Theatre"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Want to see"].waitForExistence(timeout: 5), "no Want to see badge in the list")
-        screenshot("11-theatre-with-status")
+        screenshot("13-theatre-with-status")
+    }
+
+    /// Menu items show up as buttons or switches depending on the iOS version; the list's own chips are static texts.
+    private func menuItems(_ label: String) -> XCUIElementQuery {
+        app.descendants(matching: .any).matching(NSPredicate(
+            format: "label == %@ AND (elementType == %d OR elementType == %d)",
+            label, XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.switch.rawValue))
+    }
+
+    /// Opens the Theatre filter menu and returns one of its items.
+    private func filterItem(_ label: String) -> XCUIElement {
+        app.buttons["Filter shows"].tap()
+        let item = menuItems(label).firstMatch
+        XCTAssertTrue(item.waitForExistence(timeout: 5), "no \(label) in the filter menu")
+        return item
     }
 
     private func screenshot(_ name: String) {

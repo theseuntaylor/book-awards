@@ -6,6 +6,7 @@ import ComposeApp
 final class AppModel: ObservableObject {
     static let allAwards: [Award] = [.booker, .pulitzer, .nationalBookAward]
     static let readingStatuses: [ReadingStatus] = [.wantToRead, .reading, .read]
+    static let showStatuses: [ShowStatus] = [.wantToSee, .booked, .seen]
 
     @Published private(set) var nominations: [Nomination]?
     @Published private(set) var readingStatuses: [String: ReadingStatus] = [:]
@@ -13,13 +14,28 @@ final class AppModel: ObservableObject {
     @Published private(set) var remindersOn: Bool
     @Published private(set) var toast: String?
 
+    @Published private(set) var shows: [Show]? {
+        didSet { rescheduleShowReminders() }
+    }
+    @Published private(set) var showStatuses: [String: ShowStatus] = [:] {
+        didSet { rescheduleShowReminders() }
+    }
+    /// Venues turned off in the filter. Hidden rather than shown, so a venue new to the data appears by itself.
+    @Published var hiddenVenues = Set<String>()
+    /// Off by default: every show is listed, with the curated picks tagged.
+    @Published var likelyToWatchOnly = false
+    @Published private(set) var showRemindersOn: Bool
+
     private let shared = BookAwardsModel()
     private var subscriptions: [Subscription] = []
 
     init() {
         remindersOn = shared.remindersEnabled
+        showRemindersOn = shared.showRemindersEnabled
         subscriptions.append(shared.observeNominations { [weak self] in self?.nominations = $0 })
         subscriptions.append(shared.observeReadingStatuses { [weak self] in self?.readingStatuses = $0 })
+        subscriptions.append(shared.observeShows { [weak self] in self?.shows = $0 })
+        subscriptions.append(shared.observeShowStatuses { [weak self] in self?.showStatuses = $0 })
     }
 
     deinit {
@@ -54,6 +70,45 @@ final class AppModel: ObservableObject {
 
     func start() async {
         if let message = try? await shared.start() { show(message) }
+        if let message = try? await shared.startShows() { show(message) }
+    }
+
+    // MARK: Theatre
+
+    var theatreSections: [ShowGroup] {
+        guard let shows else { return [] }
+        return shared.theatreSections(all: shows, likelyToWatchOnly: likelyToWatchOnly, hiddenVenues: hiddenVenues)
+    }
+
+    var theatreVenues: [String] {
+        shared.theatreVenues(all: shows ?? [])
+    }
+
+    func dateLabel(_ show: Show) -> String {
+        shared.dateLabel(show: show)
+    }
+
+    func status(of show: Show) -> ShowStatus? {
+        showStatuses[show.id]
+    }
+
+    func setStatus(_ status: ShowStatus?, for show: Show) {
+        shared.setShowStatus(show: show, status: status)
+    }
+
+    func refreshShows() async {
+        if let message = try? await shared.refreshShows() { show(message) }
+    }
+
+    func toggleShowReminders() async {
+        guard let message = try? await shared.toggleShowReminders(all: shows ?? [], statuses: showStatuses) else { return }
+        showRemindersOn = shared.showRemindersEnabled
+        show(message)
+    }
+
+    private func rescheduleShowReminders() {
+        guard let shows else { return }
+        shared.rescheduleShowReminders(all: shows, statuses: showStatuses)
     }
 
     func refresh() async {

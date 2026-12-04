@@ -264,8 +264,8 @@ e2e/data-refresh.sh        # published data arrives, ETag/304, offline cache, ba
 e2e/pipeline.sh            # rebuilds the dataset from live sources and checks announced lists are present
 e2e/library.sh             # Home shows only recent years; Library shelves scroll, show covers, open books
 e2e/shows-pipeline.sh      # theatre: unit tests, then a live run of every source, checking what would publish
-e2e/theatre.sh [serial]    # Theatre tab: sections, ended runs hidden, venue filter, status, reminders, booking link
-e2e/ios.sh [udid]          # iOS: the same journeys on a simulator via XCUITest; screenshots exported
+e2e/theatre.sh [serial]    # Theatre tab: sections, ended runs hidden, Likely to watch tag and filter, West End grouping, venue filter, status, reminders, booking link
+e2e/ios.sh [udid]          # iOS: the same journeys on a simulator via XCUITest, Theatre on served test shows (-showsDataUrl, Debug only); screenshots exported
 ```
 
 `theatre.sh` serves test shows dated from the day it runs (`e2e/serve_awards.py` with a path argument),
