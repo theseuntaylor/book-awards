@@ -1,6 +1,15 @@
 {
-  "generatedAt": "2026-09-27T22:55:01.561Z",
+  "generatedAt": "2026-12-10T23:16:37.176Z",
   "nominations": [
+    {
+      "award": "BOOKER",
+      "year": 2026,
+      "title": "The End of Everything",
+      "author": "M. John Harrison",
+      "status": "WINNER",
+      "wikidataId": "Q140751909",
+      "coverId": 15239006
+    },
     {
       "award": "BOOKER",
       "year": 2026,
@@ -40,15 +49,6 @@
     {
       "award": "BOOKER",
       "year": 2026,
-      "title": "The End of Everything",
-      "author": "M. John Harrison",
-      "status": "SHORTLIST",
-      "wikidataId": "Q140751909",
-      "coverId": 15239006
-    },
-    {
-      "award": "BOOKER",
-      "year": 2026,
       "title": "The Things We Never Say",
       "author": "Elizabeth Strout",
       "status": "SHORTLIST",
@@ -61,7 +61,7 @@
       "title": "All Them Dogs",
       "author": "Djamel White",
       "status": "LONGLIST",
-      "wikidataId": null,
+      "wikidataId": "Q141159520",
       "coverId": 15231944
     },
     {
@@ -70,7 +70,7 @@
       "title": "Helen of Nowhere",
       "author": "Makenna Goodman",
       "status": "LONGLIST",
-      "wikidataId": null,
+      "wikidataId": "Q109299205",
       "coverId": 15243727
     },
     {
@@ -79,7 +79,7 @@
       "title": "Switzy",
       "author": "Emma Cline",
       "status": "LONGLIST",
-      "wikidataId": null,
+      "wikidataId": "Q141422810",
       "coverId": 15240354
     },
     {
@@ -3154,6 +3154,15 @@
     {
       "award": "BOOKER",
       "year": 2002,
+      "title": "Mulberry Empire",
+      "author": "Philip Hensher",
+      "status": "LONGLIST",
+      "wikidataId": "Q107710132",
+      "coverId": 744793
+    },
+    {
+      "award": "BOOKER",
+      "year": 2002,
       "title": "Peacetime",
       "author": "Robert Edric",
       "status": "LONGLIST",
@@ -3195,15 +3204,6 @@
       "status": "LONGLIST",
       "wikidataId": "Q7714972",
       "coverId": null
-    },
-    {
-      "award": "BOOKER",
-      "year": 2002,
-      "title": "The Mulberry Empire",
-      "author": "Philip Hensher",
-      "status": "LONGLIST",
-      "wikidataId": "Q114761833",
-      "coverId": 744793
     },
     {
       "award": "BOOKER",
@@ -5083,7 +5083,8 @@
       "title": "The Conjunction",
       "author": "T. W. Wheeler",
       "status": "SHORTLIST",
-      "wikidataId": "Q114761777"
+      "wikidataId": "Q114761777",
+      "coverId": null
     },
     {
       "award": "BOOKER",
@@ -5160,74 +5161,47 @@
     {
       "award": "NATIONAL_BOOK_AWARD",
       "year": 2026,
+      "title": "Paradiso 17",
+      "author": "Hannah Lillith Assadi",
+      "status": "WINNER",
+      "wikidataId": "Q142246870",
+      "coverId": 15255668
+    },
+    {
+      "award": "NATIONAL_BOOK_AWARD",
+      "year": 2026,
+      "title": "Beginning Middle End",
+      "author": "Valeria Luiselli",
+      "status": "FINALIST",
+      "wikidataId": null,
+      "coverId": 15255674
+    },
+    {
+      "award": "NATIONAL_BOOK_AWARD",
+      "year": 2026,
+      "title": "Dèy",
+      "author": "Edwidge Danticat",
+      "status": "FINALIST",
+      "wikidataId": null,
+      "coverId": 15255670
+    },
+    {
+      "award": "NATIONAL_BOOK_AWARD",
+      "year": 2026,
       "title": "Mad Eden",
       "author": "Morgan Thomas",
-      "status": "LONGLIST",
+      "status": "FINALIST",
       "wikidataId": null,
       "coverId": 15255679
     },
     {
       "award": "NATIONAL_BOOK_AWARD",
       "year": 2026,
-      "title": "Paradiso 17",
-      "author": "Hannah Lillith Assadi",
-      "status": "LONGLIST",
-      "wikidataId": null,
-      "coverId": 15255668
-    },
-    {
-      "award": "NATIONAL_BOOK_AWARD",
-      "year": 2026,
-      "title": "Passengers",
-      "author": "Alexander Maksik",
-      "status": "LONGLIST",
-      "wikidataId": null,
-      "coverId": 15255675
-    },
-    {
-      "award": "NATIONAL_BOOK_AWARD",
-      "year": 2026,
       "title": "Pretend You’re Dead and I Carry You",
       "author": "Julián Delgado Lopera",
-      "status": "LONGLIST",
+      "status": "FINALIST",
       "wikidataId": null,
       "coverId": 15255671
-    },
-    {
-      "award": "NATIONAL_BOOK_AWARD",
-      "year": 2026,
-      "title": "Python’s Kiss",
-      "author": "Louise Erdrich",
-      "status": "LONGLIST",
-      "wikidataId": null,
-      "coverId": 15255673
-    },
-    {
-      "award": "NATIONAL_BOOK_AWARD",
-      "year": 2026,
-      "title": "Red Ants",
-      "author": "Kimberly Blaeser",
-      "status": "LONGLIST",
-      "wikidataId": null,
-      "coverId": 15255669
-    },
-    {
-      "award": "NATIONAL_BOOK_AWARD",
-      "year": 2026,
-      "title": "The Disappearers",
-      "author": "Marlon James",
-      "status": "LONGLIST",
-      "wikidataId": "Q140835084",
-      "coverId": 15243723
-    },
-    {
-      "award": "NATIONAL_BOOK_AWARD",
-      "year": 2026,
-      "title": "The Renovation",
-      "author": "Kenan Orhan",
-      "status": "LONGLIST",
-      "wikidataId": null,
-      "coverId": 15243728
     },
     {
       "award": "NATIONAL_BOOK_AWARD",
@@ -8655,7 +8629,8 @@
       "title": "Wake Up, Stupid",
       "author": "Mark Harris",
       "status": "FINALIST",
-      "wikidataId": null
+      "wikidataId": null,
+      "coverId": 6574080
     },
     {
       "award": "NATIONAL_BOOK_AWARD",
