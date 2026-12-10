@@ -10,7 +10,12 @@ import kotlinx.coroutines.sync.withLock
  * Like [NominationStore], for data/shows.json: the newest data on hand first, then the published file when
  * it's newer. Any non-empty file is plausible, since the list shrinks every time a run ends.
  */
-class ShowStore(private val remote: RemoteFile, private val cache: DownloadCache) : RefreshingStore {
+class ShowStore(
+    private val remote: RemoteFile,
+    private val cache: DownloadCache,
+    /** Reads the shows file shipped with the app; unit tests pass their own. */
+    private val loadBundledText: suspend () -> String = ::loadBundledShowsText
+) : RefreshingStore {
     private val state = MutableStateFlow<List<Show>?>(null)
     val shows: StateFlow<List<Show>?> = state.asStateFlow()
 
@@ -23,7 +28,7 @@ class ShowStore(private val remote: RemoteFile, private val cache: DownloadCache
         lock.withLock {
             if (startedRefresh) return null
             startedRefresh = true
-            val bundled = parseShows(loadBundledShowsText())
+            val bundled = parseShows(loadBundledText())
             val cachedEntry = cache.read()
             val cached = cachedEntry?.let { runCatching { parseShows(it.text) }.getOrNull() }
             if (cached != null && cached.shows.isNotEmpty() && isNewer(cached.generatedAt, bundled.generatedAt)) {

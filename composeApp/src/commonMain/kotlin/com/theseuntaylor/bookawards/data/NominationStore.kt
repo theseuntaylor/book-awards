@@ -20,11 +20,15 @@ interface RefreshingStore {
     suspend fun refresh(): RefreshOutcome
 }
 
-/** Shows the newest data on hand immediately, then swaps in the published file when it's newer still. */
+/**
+ * Shows the newest data on hand immediately, then swaps in the published file when it's newer still.
+ * [loadBundledText] reads the awards file shipped with the app; unit tests pass their own.
+ */
 class NominationStore(
     private val remote: RemoteFile,
     private val cache: DownloadCache,
-    private val readingList: ReadingList
+    private val readingList: ReadingList,
+    private val loadBundledText: suspend () -> String = ::loadBundledNominationsText
 ) : RefreshingStore {
     private val state = MutableStateFlow<List<Nomination>?>(null)
     val nominations: StateFlow<List<Nomination>?> = state.asStateFlow()
@@ -38,7 +42,7 @@ class NominationStore(
         lock.withLock {
             if (startedRefresh) return null
             startedRefresh = true
-            val bundled = parseAwards(loadBundledNominationsText())
+            val bundled = parseAwards(loadBundledText())
             val cachedEntry = cache.read()
             val cached = cachedEntry?.let { runCatching { parseAwards(it.text) }.getOrNull() }
             if (cached != null && cached.nominations.isNotEmpty() && isNewer(cached.generatedAt, bundled.generatedAt)) {
