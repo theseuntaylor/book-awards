@@ -69,6 +69,35 @@ val syncCommonResources by tasks.registering(Sync::class) {
     into(layout.buildDirectory.dir("generated/bookAwardsResources/commonMain"))
 }
 
+// Turns the feature flags in gradle.properties into Kotlin that both platforms share.
+val generateFeatureFlags by tasks.registering {
+    val theatreEnabled = providers.gradleProperty("theatreEnabled").map { it.toBooleanStrict() }.orElse(false)
+    val outputDir = layout.buildDirectory.dir("generated/featureFlags/commonMain/kotlin")
+    inputs.property("theatreEnabled", theatreEnabled)
+    outputs.dir(outputDir)
+    doLast {
+        outputDir.get().file("com/theseuntaylor/bookawards/FeatureFlags.kt").asFile.apply {
+            parentFile.mkdirs()
+            writeText(
+                """
+                |package com.theseuntaylor.bookawards
+                |
+                |/** Generated from gradle.properties; don't edit. */
+                |object FeatureFlags {
+                |    /** The Theatre tab, its listings and its reminders. */
+                |    val theatre: Boolean = ${theatreEnabled.get()}
+                |}
+                |
+                """.trimMargin()
+            )
+        }
+    }
+}
+
+kotlin.sourceSets.commonMain {
+    kotlin.srcDir(generateFeatureFlags)
+}
+
 compose.resources {
     packageOfResClass = "com.theseuntaylor.bookawards.resources"
     customDirectory(

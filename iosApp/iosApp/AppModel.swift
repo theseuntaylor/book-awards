@@ -34,8 +34,10 @@ final class AppModel: ObservableObject {
         showRemindersOn = shared.showRemindersEnabled
         subscriptions.append(shared.observeNominations { [weak self] in self?.nominations = $0 })
         subscriptions.append(shared.observeReadingStatuses { [weak self] in self?.readingStatuses = $0 })
-        subscriptions.append(shared.observeShows { [weak self] in self?.shows = $0 })
-        subscriptions.append(shared.observeShowStatuses { [weak self] in self?.showStatuses = $0 })
+        if theatreEnabled {
+            subscriptions.append(shared.observeShows { [weak self] in self?.shows = $0 })
+            subscriptions.append(shared.observeShowStatuses { [weak self] in self?.showStatuses = $0 })
+        }
     }
 
     deinit {
@@ -70,10 +72,13 @@ final class AppModel: ObservableObject {
 
     func start() async {
         if let message = try? await shared.start() { show(message) }
-        if let message = try? await shared.startShows() { show(message) }
+        if theatreEnabled, let message = try? await shared.startShows() { show(message) }
     }
 
     // MARK: Theatre
+
+    /// The theatreEnabled feature flag, set when the app is built.
+    var theatreEnabled: Bool { shared.theatreEnabled }
 
     var theatreSections: [ShowGroup] {
         guard let shows else { return [] }

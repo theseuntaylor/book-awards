@@ -1,6 +1,7 @@
 package com.theseuntaylor.bookawards.ios
 
 import com.theseuntaylor.bookawards.AppDependencies
+import com.theseuntaylor.bookawards.FeatureFlags
 import com.theseuntaylor.bookawards.data.Award
 import com.theseuntaylor.bookawards.data.BookInfo
 import com.theseuntaylor.bookawards.data.Nomination
@@ -64,6 +65,7 @@ class BookAwardsModel {
     /** Loads data and checks for new nominations once; returns a message only if something new arrived. */
     suspend fun start(): String? {
         reminders.reschedule()
+        if (!theatreEnabled) showReminders.cancelScheduled()
         return try {
             store.start()?.launchMessage()
         } catch (e: CancellationException) {
@@ -102,7 +104,9 @@ class BookAwardsModel {
 
     suspend fun toggleReminders(): String = reminders.toggle()
 
-    // Theatre
+    // Theatre: call the rest of these only when theatreEnabled.
+
+    val theatreEnabled: Boolean get() = FeatureFlags.theatre
 
     fun observeShows(onChange: (List<Show>?) -> Unit): Subscription =
         Subscription(scope.launch { showStore.shows.collect(onChange) })

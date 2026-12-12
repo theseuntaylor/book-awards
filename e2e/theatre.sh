@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # E2E: the Theatre tab lists shows by section, hides finished runs, tags the curated picks "Likely to watch"
 # and filters to them, filters by venue (West End listings grouped), saves a status, schedules reminders for
-# it, and opens the venue's page to book.
+# it, and opens the venue's page to book. Then, rebuilt with the theatreEnabled flag off, there is no tab, no
+# request for shows, and the reminders scheduled while it was on are gone.
 # Usage: e2e/theatre.sh [device-serial]   (defaults to the only connected device)
 # Serves dated test shows from a local server through `adb reverse`, and clears the app's data first.
 # Installs on that device only. Leaves screenshots, UI dumps, the served file, the request log, the
@@ -86,7 +87,8 @@ python3 e2e/test_shows.py >"$SERVED"
 
 python3 e2e/serve_awards.py "$PORT" "$SERVED" "$REQUESTS" /shows.json & server_pid=$!
 sleep 1
-./gradlew :composeApp:installDebug -q -PshowsDataUrl="http://localhost:$PORT/shows.json"
+# The flag is off by default; both builds set it, so a local override can't change what is checked.
+./gradlew :composeApp:installDebug -q -PtheatreEnabled=true -PshowsDataUrl="http://localhost:$PORT/shows.json"
 adb reverse "tcp:$PORT" "tcp:$PORT" >/dev/null
 adb shell pm clear "$APP" >/dev/null
 # Granted up front so the bell doesn't stop at the system permission dialog.
@@ -173,4 +175,18 @@ grep -q 'act=android.intent.action.VIEW dat=https://example.org/' "$OUT/book-tic
     fail "Book tickets didn't open the show's page"
 capture 6-book-tickets
 
-echo "PASS: sections in order, finished run hidden, picks tagged and filterable, West End grouped, venue filter, Want to see saved and shown, $jobs reminders scheduled, Book tickets opens the venue page" | tee "$OUT/result.txt"
+# Flag off, installed over the top so the statuses and reminders saved above are still on the device.
+./gradlew :composeApp:installDebug -q -PtheatreEnabled=false -PshowsDataUrl="http://localhost:$PORT/shows.json"
+requests_before=$(wc -l <"$REQUESTS")
+(( requests_before > 0 )) || fail "the app never asked the local server for shows, so the flag-off check would prove nothing"
+adb shell am start -S -W -n "$APP/.MainActivity" >/dev/null
+wait_for 'text="Library"' 15 || fail "the app didn't open with the theatre flag off"
+sleep 5
+capture 7-flag-off
+grep -q 'text="Theatre"' "$OUT/7-flag-off.xml" && fail "the Theatre tab shows with the flag off"
+(( $(wc -l <"$REQUESTS") == requests_before )) || fail "the app fetched shows with the flag off"
+adb shell dumpsys jobscheduler >"$OUT/jobscheduler-flag-off.txt"
+left=$(grep -cE "^ *JOB .*@$APP/androidx.work" "$OUT/jobscheduler-flag-off.txt" || true)
+(( left == 0 )) || fail "$left show reminders are still scheduled with the flag off"
+
+echo "PASS: sections in order, finished run hidden, picks tagged and filterable, West End grouped, venue filter, Want to see saved and shown, $jobs reminders scheduled, Book tickets opens the venue page; with the flag off, no tab, no shows request and no reminders left" | tee "$OUT/result.txt"

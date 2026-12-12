@@ -16,9 +16,11 @@ struct RootView: View {
             LibraryView()
                 .tabItem { Label("Library", systemImage: "books.vertical") }
                 .tag(AppTab.library)
-            TheatreView()
-                .tabItem { Label("Theatre", systemImage: "theatermasks") }
-                .tag(AppTab.theatre)
+            if model.theatreEnabled {
+                TheatreView()
+                    .tabItem { Label("Theatre", systemImage: "theatermasks") }
+                    .tag(AppTab.theatre)
+            }
         }
         .environmentObject(model)
         .tint(ThemeColor.primary)

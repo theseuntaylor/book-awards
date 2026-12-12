@@ -131,6 +131,17 @@ final class BookAwardsUITests: XCTestCase {
         screenshot("13-theatre-with-status")
     }
 
+    /// e2e/ios.sh runs this on a build with the theatre flag off, which is also the default build.
+    func testTheatreFlagOff() {
+        XCTAssertTrue(app.tabBars.buttons["Library"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts[String(firstHomeYear + 2)].waitForExistence(timeout: 10), "no current-year section on Home")
+        // Long enough for the launch fetch of shows to have happened if it was going to.
+        sleep(5)
+        XCTAssertFalse(app.tabBars.buttons["Theatre"].exists, "the Theatre tab shows with the flag off")
+        XCTAssertEqual(app.tabBars.buttons.count, 2)
+        screenshot("14-theatre-flag-off")
+    }
+
     /// Menu items show up as buttons or switches depending on the iOS version; the list's own chips are static texts.
     private func menuItems(_ label: String) -> XCUIElementQuery {
         app.descendants(matching: .any).matching(NSPredicate(

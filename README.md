@@ -5,7 +5,7 @@ literary awards, with a filter to pick which awards to show. **Home** lists the 
 two before it; the **Library** tab shelves every earlier year as a sideways-scrolling row of covers
 (`HOME_YEARS` in `data/YearWindow.kt`). Tap a book for its cover, description and every nomination it
 received; mark it Want to read / Reading / Read; and turn on the bell to get a notification on award
-announcement days. The **Theatre** tab lists upcoming London theatre (on now, opening within 30
+announcement days. The **Theatre** tab (behind a feature flag, off by default) lists upcoming London theatre (on now, opening within 30
 days, later), with the curated Black theatre picks tagged **Likely to watch**. Filter to those picks or by
 venue (West End listings grouped as "West End & other"); mark a show Want to see / Booked / Seen, open the
 venue's page to book, and turn on its bell to be reminded on opening day and a week before it closes.
@@ -85,6 +85,24 @@ when it's opened, as is the cover for a book the pipeline found none for.
 Reading status is stored on the device, keyed by Wikidata ID (or title and author for hand-added
 entries), so it follows a book across awards and years. See "On-device storage" for everything the app
 saves.
+
+## Feature flags
+
+| Flag | Default | What it turns on |
+|---|---|---|
+| `theatreEnabled` | `false` | The Theatre tab, its listings and its reminders |
+
+Flags are set when the app is built, in `gradle.properties`. The `generateFeatureFlags` Gradle task turns
+them into `FeatureFlags.kt`, which Android and iOS share.
+
+- **On for one build:** `./gradlew :composeApp:installDebug -PtheatreEnabled=true`
+- **On for every build on your machine,** Xcode and Android Studio included: add `theatreEnabled=true` to
+  `~/.gradle/gradle.properties`. It overrides the project's value.
+- **On for everyone:** change `theatreEnabled` in this repo's `gradle.properties` and release.
+
+With `theatreEnabled` off there's no tab, the app never requests `shows.json`, and any show reminders an
+earlier build scheduled are cancelled on launch. Saved show statuses and the bell's setting stay on the
+device, so turning the flag back on picks up where it left off. `shows.json` is still bundled.
 
 ## Theatre data
 
@@ -264,10 +282,11 @@ e2e/data-refresh.sh        # published data arrives, ETag/304, offline cache, ba
 e2e/pipeline.sh            # rebuilds the dataset from live sources and checks announced lists are present
 e2e/library.sh             # Home shows only recent years; Library shelves scroll, show covers, open books
 e2e/shows-pipeline.sh      # theatre: unit tests, then a live run of every source, checking what would publish
-e2e/theatre.sh [serial]    # Theatre tab: sections, ended runs hidden, Likely to watch tag and filter, West End grouping, venue filter, status, reminders, booking link
-e2e/ios.sh [udid]          # iOS: the same journeys on a simulator via XCUITest, Theatre on served test shows (-showsDataUrl, Debug only); screenshots exported
+e2e/theatre.sh [serial]    # Theatre tab: sections, ended runs hidden, Likely to watch tag and filter, West End grouping, venue filter, status, reminders, booking link; then nothing of it with the flag off
+e2e/ios.sh [udid]          # iOS: the same journeys on a simulator via XCUITest, Theatre on served test shows (-showsDataUrl, Debug only), then no Theatre tab with the flag off; screenshots exported
 ```
 
+`theatre.sh` and `ios.sh` set the theatre flag themselves, on and then off, whatever your own setting is.
 `theatre.sh` serves test shows dated from the day it runs (`e2e/serve_awards.py` with a path argument),
 so every run sees the same sections. It installs on the named device only (via `ANDROID_SERIAL`), unlike
 the older scripts, which install on every connected device.

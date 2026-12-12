@@ -46,3 +46,12 @@ fun rememberShowReminders(
     LaunchedEffect(scheduler, shows, statuses) { if (shows != null) scheduler.reschedule(shows, statuses) }
     return state
 }
+
+/** What a build with the theatre flag off runs in place of [rememberShowReminders]. */
+@Composable
+fun CancelShowReminders() {
+    val notifier = rememberAnnouncementNotifier()
+    LaunchedEffect(notifier) {
+        ShowReminderScheduler(notifier, AppDependencies.showReminderPreferences).cancelScheduled()
+    }
+}

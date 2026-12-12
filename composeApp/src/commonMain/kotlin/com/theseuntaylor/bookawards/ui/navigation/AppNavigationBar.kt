@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 @Composable
 fun AppNavigationBar(selected: AppTab, onSelect: (AppTab) -> Unit) {
     NavigationBar {
-        AppTab.entries.forEach { tab ->
+        AppTab.available.forEach { tab ->
             NavigationBarItem(
                 selected = tab == selected,
                 onClick = { if (tab != selected) onSelect(tab) },
