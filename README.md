@@ -142,7 +142,7 @@ some, and one ending before it starts is left out with a warning.
 
 The script refuses to write if a source returns no listings (its page layout has probably changed), an
 included show can't be found anywhere, an included show's dates can't be read, an included show ends
-before it starts, or an ID appears twice. If a venue drops a picked show it still lists as running (some
+before it starts, or an ID appears twice. So remove a pick from `include` once its run has ended. If a venue drops a picked show it still lists as running (some
 remove sold-out runs), the copy in the previous `shows.json` is kept with a warning; unpicked listings
 just disappear. Official London Theatre's copy of a
 production a venue also lists is dropped. There's no shrink check like the awards have, because the list

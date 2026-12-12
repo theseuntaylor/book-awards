@@ -1,23 +1,26 @@
 {
   "include": [
     { "id": "royal-court:afronauts", "note": "Written by Ryan Calais Cameron" },
-    { "id": "royal-court:blood-of-my-blood", "note": "Written by Joy Nesbitt, directed by Tatenda Shamiso" },
-    { "id": "stratford-east:boy-blue-25-stories", "note": "Boy Blue, the hip-hop dance company of Kenrick Sandy and Michael Asante" }
+    { "id": "olt:nine-night-111473746", "note": "Natasha Gordon's play about a Jamaican family's Nine Night wake" },
+    { "id": "olt:ebony-scrooge-zoonation-111450058", "note": "Dannielle 'Rhimes' Lecointe's hip hop Christmas Carol, with music by Mikey J Asante" },
+    { "id": "olt:black-colour-voice-111447857", "note": "Apphia Campbell's play inspired by the life of Nina Simone" },
+    { "id": "royal-court:purpose", "note": "Branden Jacobs-Jenkins's play about a Black American political dynasty, directed by Phylicia Rashad" },
+    { "id": "olt:the-love-book-111478315", "note": "Jade Hackett's Windrush love story, set to the music of Omar Lyefook" },
+    { "id": "stratford-east:talking-in-tongues", "note": "Written by Winsome Pinnock, directed by Jade Lewis" }
   ],
-  "exclude": [],
+  "exclude": [
+    "royal-court:backstage-tours",
+    "royal-court:hall-party",
+    "royal-court:writers-card-zoom-focus-sessions",
+    "royal-court:writers-card-career-surgeries-in-person",
+    "royal-court:writers-card-career-surgeries-on-zoom",
+    "royal-court:monument-cardiff",
+    "royal-court:expendable-nottingham",
+    "royal-court:man-to-man-berliner-ensemble-2",
+    "royal-court:john-proctor-is-the-villain-west-end"
+  ],
   "companies": ["Talawa", "Tiata Fahodzi", "Eclipse Theatre", "Black Theatre Live", "Boy Blue"],
   "manual": [
-    {
-      "id": "national-theatre:the-story",
-      "title": "The Story",
-      "credits": "By Tracey Scott Wilson. Directed by Clint Dyer",
-      "venue": "National Theatre (Olivier Theatre)",
-      "startDate": null,
-      "endDate": "2026-10-24",
-      "url": "https://www.nationaltheatre.org.uk/productions/the-story/",
-      "imageUrl": "https://images.nationaltheatre.org.uk/uploads/2026/01/The-Story-National-Theatre-1500x1500-1.jpg?resize=600%2C600",
-      "note": "Written by Tracey Scott Wilson, directed by Clint Dyer"
-    },
     {
       "id": "national-theatre:mr-loverman",
       "title": "Mr Loverman",
