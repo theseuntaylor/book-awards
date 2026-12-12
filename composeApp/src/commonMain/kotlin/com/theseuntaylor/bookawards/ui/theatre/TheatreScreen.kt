@@ -29,15 +29,14 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import com.theseuntaylor.bookawards.data.Show
 import com.theseuntaylor.bookawards.data.ShowStatus
-import com.theseuntaylor.bookawards.data.likelyToWatch
-import com.theseuntaylor.bookawards.data.sections
+import com.theseuntaylor.bookawards.data.theatreSections
 import com.theseuntaylor.bookawards.data.upcoming
 import com.theseuntaylor.bookawards.data.venues
 import com.theseuntaylor.bookawards.data.withoutVenues
 import com.theseuntaylor.bookawards.ui.common.FilterTopBar
 import kotlinx.datetime.LocalDate
 
-/** Upcoming London theatre, with the curated picks tagged: on now, opening in the next month, and later. */
+/** Upcoming London theatre, with the curated picks first, then on now, opening in the next month, and later. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TheatreScreen(
@@ -90,7 +89,7 @@ fun TheatreScreen(
                 onRefresh = onRefresh,
                 modifier = Modifier.padding(top = padding.calculateTopPadding())
             ) {
-                val groups = running.likelyToWatch(likelyToWatchOnly).withoutVenues(hiddenVenues).sections(today)
+                val groups = running.withoutVenues(hiddenVenues).theatreSections(today, likelyToWatchOnly)
                 if (groups.isEmpty()) {
                     // Scrollable so pull to refresh still works on an empty list.
                     Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(32.dp), contentAlignment = Alignment.TopCenter) {

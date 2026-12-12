@@ -18,8 +18,7 @@ import com.theseuntaylor.bookawards.data.message
 import com.theseuntaylor.bookawards.data.nominationsForBook
 import com.theseuntaylor.bookawards.data.otherBooksByAuthor
 import com.theseuntaylor.bookawards.data.dateLabel
-import com.theseuntaylor.bookawards.data.likelyToWatch
-import com.theseuntaylor.bookawards.data.sections
+import com.theseuntaylor.bookawards.data.theatreSections
 import com.theseuntaylor.bookawards.data.shelvesByYear
 import com.theseuntaylor.bookawards.data.showsLaunchMessage
 import com.theseuntaylor.bookawards.data.showsMessage
@@ -126,7 +125,7 @@ class BookAwardsModel {
     suspend fun refreshShows(): String = showStore.refresh().showsMessage()
 
     fun theatreSections(all: List<Show>, likelyToWatchOnly: Boolean, hiddenVenues: Set<String>): List<ShowGroup> =
-        all.upcoming(today).likelyToWatch(likelyToWatchOnly).withoutVenues(hiddenVenues).sections(today)
+        all.upcoming(today).withoutVenues(hiddenVenues).theatreSections(today, likelyToWatchOnly)
 
     fun theatreVenues(all: List<Show>): List<String> = all.upcoming(today).venues()
 

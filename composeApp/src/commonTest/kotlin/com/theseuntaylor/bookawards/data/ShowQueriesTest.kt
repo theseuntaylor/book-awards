@@ -6,8 +6,10 @@ import kotlinx.datetime.LocalDate
 
 // How the Theatre list can go wrong: a finished run still shown (or one on its last night hidden);
 // open-ended runs ("Until", "From") dropped or misfiled; the 30-day "Opening soon" edge off by one;
-// empty sections shown; a jumbled order; a venue filter that splits one theatre's spaces apart; and date
-// labels that drop or repeat the year.
+// empty sections shown; a jumbled order; a venue filter that splits one theatre's spaces apart; date
+// labels that drop or repeat the year; and the Likely to watch section: a pick listed twice (two rows with one
+// key crash the Android list) or lost, an untagged show in it, an empty section when there are no picks, picks
+// out of order, a date section left behind empty, or the section still there when filtered to only picks.
 class ShowQueriesTest {
 
     private val today = LocalDate(2026, 10, 20)
@@ -17,8 +19,9 @@ class ShowQueriesTest {
         start: LocalDate?,
         end: LocalDate?,
         venue: String = "Royal Court Theatre",
-        title: String = id
-    ) = Show(id = id, title = title, venue = venue, startDate = start, endDate = end, url = "https://example.org/$id")
+        title: String = id,
+        likely: Boolean = false
+    ) = Show(id = id, title = title, venue = venue, startDate = start, endDate = end, url = "https://example.org/$id", likelyToWatch = likely)
 
     @Test
     fun hidesRunsThatEndedButKeepsOneOnItsLastNight() {
@@ -73,6 +76,38 @@ class ShowQueriesTest {
 
         assertEquals(listOf("closes-soon", "closes-late", "no-end"), sections[0].shows.map { it.id })
         assertEquals(listOf("soon-first", "soon-a", "soon-b"), sections[1].shows.map { it.id })
+    }
+
+    @Test
+    fun putsPicksInTheirOwnSectionFirstAndNowhereElse() {
+        val later = show("later", LocalDate(2027, 2, 25), null, likely = true)
+        val closesLate = show("closes-late", null, LocalDate(2026, 12, 1), likely = true)
+        val closesSoon = show("closes-soon", null, LocalDate(2026, 10, 24), likely = true)
+        val soon = show("soon", LocalDate(2026, 11, 1), null, likely = true)
+        val other = show("other", LocalDate(2026, 11, 2), null)
+
+        val sections = listOf(later, other, soon, closesLate, closesSoon).theatreSections(today, likelyToWatchOnly = false)
+
+        assertEquals(listOf(ShowSection.LIKELY_TO_WATCH, ShowSection.OPENING_SOON), sections.map { it.section })
+        assertEquals(listOf("closes-soon", "closes-late", "soon", "later"), sections[0].shows.map { it.id })
+        assertEquals(listOf(other), sections[1].shows)
+    }
+
+    @Test
+    fun hasNoLikelyToWatchSectionWithoutPicks() {
+        val sections = listOf(show("a", null, LocalDate(2026, 10, 24))).theatreSections(today, likelyToWatchOnly = false)
+
+        assertEquals(listOf(ShowSection.ON_NOW), sections.map { it.section })
+    }
+
+    @Test
+    fun groupsPicksByDateWhenFilteredToOnlyPicks() {
+        val pick = show("pick", null, LocalDate(2026, 10, 24), likely = true)
+        val other = show("other", null, LocalDate(2026, 10, 24))
+
+        val sections = listOf(pick, other).theatreSections(today, likelyToWatchOnly = true)
+
+        assertEquals(listOf(ShowGroup(ShowSection.ON_NOW, listOf(pick))), sections)
     }
 
     @Test

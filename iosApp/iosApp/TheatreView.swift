@@ -1,7 +1,7 @@
 import SwiftUI
 import ComposeApp
 
-/// Upcoming London theatre, with the curated picks tagged: on now, opening in the next month, and later.
+/// Upcoming London theatre, with the curated picks first, then on now, opening in the next month, and later.
 struct TheatreView: View {
     @EnvironmentObject private var model: AppModel
 

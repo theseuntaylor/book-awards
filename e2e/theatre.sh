@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# E2E: the Theatre tab lists shows by section, hides finished runs, tags the curated picks "Likely to watch"
+# E2E: the Theatre tab lists the picks first and the rest by section, hides finished runs, tags the curated picks "Likely to watch"
 # and filters to them, filters by venue (West End listings grouped), saves a status, schedules reminders for
 # it, and opens the venue's page to book. Then, rebuilt with the theatreEnabled flag off, there is no tab, no
 # request for shows, and the reminders scheduled while it was on are gone.
@@ -100,7 +100,8 @@ tap 'text="Theatre"'
 wait_for 'text="E2E On Now"' 15 || { capture 0-no-test-data; fail "the served test shows never appeared (see requests.log)"; }
 capture 1-sections
 grep -q 'text="E2E Ended"' "$OUT/1-sections.xml" && fail "a show that ended yesterday is still listed"
-order=("text=\"On now\"" 'text="E2E On Now"' 'text="Opening soon"' 'text="E2E Opening Soon"' 'text="E2E West End"' 'text="Later"' 'text="E2E Later"')
+# The picks come first, in their own section, and not again under their dates.
+order=('text="E2E On Now"' 'text="E2E Later"' 'text="Opening soon"' 'text="E2E Opening Soon"' 'text="E2E West End"')
 previous=0
 for item in "${order[@]}"; do
     y=$(top_of "$item" "$OUT/1-sections.xml") || fail "$item isn't on screen"
@@ -108,15 +109,20 @@ for item in "${order[@]}"; do
     previous=$y
 done
 
-# Every show is listed; the picks carry the tag (the filter chip has the same text, so at least one more).
+for title in "E2E On Now" "E2E Later"; do
+    (( $(grep -o "text=\"$title\"" "$OUT/1-sections.xml" | wc -l) == 1 )) || fail "$title is listed more than once"
+done
+
+# Every show is listed; the picks carry the tag (the filter chip and the section header have the same text).
 tags=$(grep -o 'text="Likely to watch"' "$OUT/1-sections.xml" | wc -l | tr -d ' ')
-(( tags >= 2 )) || fail "no show in the list is tagged Likely to watch"
+(( tags == 4 )) || fail "expected the Likely to watch filter, section and two tags, found $tags"
 
 tap_topmost 'text="Likely to watch"'
 sleep 1
 capture 2-likely-to-watch
 grep -q 'text="E2E On Now"' "$OUT/2-likely-to-watch.xml" || fail "the Likely to watch filter hid a picked show"
 grep -q 'text="E2E Later"' "$OUT/2-likely-to-watch.xml" || fail "the Likely to watch filter hid a picked show"
+grep -q 'text="On now"' "$OUT/2-likely-to-watch.xml" || fail "the filtered picks aren't grouped by date"
 grep -q 'text="E2E Opening Soon"' "$OUT/2-likely-to-watch.xml" && fail "the Likely to watch filter left an untagged show"
 grep -q 'text="E2E West End"' "$OUT/2-likely-to-watch.xml" && fail "the Likely to watch filter left an untagged show"
 tap_topmost 'text="Likely to watch"'
@@ -189,4 +195,4 @@ adb shell dumpsys jobscheduler >"$OUT/jobscheduler-flag-off.txt"
 left=$(grep -cE "^ *JOB .*@$APP/androidx.work" "$OUT/jobscheduler-flag-off.txt" || true)
 (( left == 0 )) || fail "$left show reminders are still scheduled with the flag off"
 
-echo "PASS: sections in order, finished run hidden, picks tagged and filterable, West End grouped, venue filter, Want to see saved and shown, $jobs reminders scheduled, Book tickets opens the venue page; with the flag off, no tab, no shows request and no reminders left" | tee "$OUT/result.txt"
+echo "PASS: picks first then sections in order, finished run hidden, picks tagged and filterable, West End grouped, venue filter, Want to see saved and shown, $jobs reminders scheduled, Book tickets opens the venue page; with the flag off, no tab, no shows request and no reminders left" | tee "$OUT/result.txt"

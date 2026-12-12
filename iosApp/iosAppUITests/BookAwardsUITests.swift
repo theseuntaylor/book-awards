@@ -80,14 +80,15 @@ final class BookAwardsUITests: XCTestCase {
         app.tabBars.buttons["Theatre"].tap()
         XCTAssertTrue(app.navigationBars["Theatre"].waitForExistence(timeout: 5))
 
-        // 1. Every test show that hasn't ended, in sections; the picks carry the tag.
+        // 1. Every test show that hasn't ended, the picks first in their own section.
         XCTAssertTrue(app.staticTexts["E2E On Now"].waitForExistence(timeout: 20), "the served test shows never appeared")
-        for header in ["On now", "Opening soon"] {
-            XCTAssertTrue(app.staticTexts[header].exists, "no \(header) section")
-        }
+        XCTAssertTrue(app.staticTexts["Opening soon"].exists, "no Opening soon section")
+        XCTAssertFalse(app.staticTexts["On now"].exists, "a pick is listed again under its dates")
+        XCTAssertEqual(app.staticTexts.matching(identifier: "E2E On Now").count, 1, "a pick is listed twice")
+        XCTAssertLessThan(app.staticTexts["E2E Later"].frame.minY, app.staticTexts["E2E Opening Soon"].frame.minY, "the picks aren't first")
+        XCTAssertEqual(app.staticTexts.matching(identifier: "Likely to watch").count, 3, "expected the section header and two tags")
         XCTAssertTrue(app.staticTexts["E2E Opening Soon"].exists, "an untagged show isn't listed")
         XCTAssertFalse(app.staticTexts["E2E Ended"].exists, "a show that ended is listed")
-        XCTAssertTrue(app.staticTexts["Likely to watch"].exists, "no show is tagged Likely to watch")
         screenshot("8-theatre")
 
         // 2. The Likely to watch filter leaves only the picks, and turning it off brings the rest back.
@@ -95,6 +96,7 @@ final class BookAwardsUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["E2E Opening Soon"].waitForNonExistence(timeout: 5), "the filter left an untagged show")
         XCTAssertFalse(app.staticTexts["E2E West End"].exists, "the filter left an untagged show")
         XCTAssertTrue(app.staticTexts["E2E On Now"].exists, "the filter hid a picked show")
+        XCTAssertTrue(app.staticTexts["On now"].exists, "the filtered picks aren't grouped by date")
         screenshot("9-likely-to-watch")
 
         filterItem("Likely to watch").tap()
