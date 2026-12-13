@@ -4,19 +4,30 @@ import ComposeApp
 struct ShowView: View {
     @EnvironmentObject private var model: AppModel
     let show: Show
+    @State private var imageLoaded = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 if let imageUrl = show.imageUrl, let url = URL(string: imageUrl) {
-                    AsyncImage(url: url) { image in
-                        image.resizable().scaledToFill()
-                    } placeholder: {
-                        Color.secondary.opacity(0.15)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .aspectRatio(16 / 10, contentMode: .fit)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    // The box takes the screen's width and a 16:10 height; the image
+                    // fills it as an overlay, so a large image can't widen the page.
+                    Color.clear
+                        .aspectRatio(16 / 10, contentMode: .fit)
+                        .frame(maxWidth: .infinity)
+                        .overlay {
+                            AsyncImage(url: url) { image in
+                                image.resizable().scaledToFill()
+                                    .onAppear { imageLoaded = true }
+                            } placeholder: {
+                                Color.secondary.opacity(0.15)
+                            }
+                        }
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .accessibilityElement()
+                        .accessibilityLabel("Artwork for \(show.title)")
+                        // Maestro doesn't see the image inside AsyncImage, so the box says when it has loaded.
+                        .accessibilityIdentifier(imageLoaded ? "show-image" : "show-image-loading")
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
