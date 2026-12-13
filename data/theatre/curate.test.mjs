@@ -7,6 +7,8 @@
 // Every listing is published, so also: a pick losing its Likely to watch tag, or an unpicked listing gaining it;
 // an excluded listing published anyway; one bad unpicked listing (undated, backwards) blocking the whole run;
 // and an unpicked listing that left its venue page being carried over as if someone had chosen it.
+// A scraped listing can also lack a title, venue or link (a changed page layout, a West End show with no
+// location), which must neither crash the run nor publish a show the app would drop.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { curate } from './curate.mjs';
@@ -237,4 +239,35 @@ test('shows come out in date order, then by title, however the sources were orde
   const backward = ids(run({ listings: [...listings].reverse(), rules }).shows);
   assert.deepEqual(forward, ['a:running', 'a:soon-a', 'a:soon-b', 'a:late']);
   assert.deepEqual(backward, forward);
+});
+
+test('an unpicked listing missing its title, venue or link is left out with a warning, not a crash', () => {
+  const result = run({
+    listings: [
+      listing('olt:no-title', { title: null, source: 'olt' }),
+      listing('olt:no-venue', { venue: null, source: 'olt' }),
+      listing('bush:no-url', { url: null }),
+      listing('bush:fine', { title: 'Fine' }),
+    ],
+  });
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(ids(result.shows), ['bush:fine']);
+  assert.equal(result.warnings.length, 3);
+  for (const id of ['olt:no-title', 'olt:no-venue', 'bush:no-url']) assert.ok(result.warnings.some((w) => w.includes(id)), id);
+});
+
+test('an untitled venue listing does not crash the duplicate check against Official London Theatre', () => {
+  const result = run({
+    listings: [listing('royal-court:untitled', { title: null }), listing('olt:something', { title: 'Something', source: 'olt' })],
+  });
+  assert.deepEqual(ids(result.shows), ['olt:something']);
+});
+
+test('an included listing missing its title is an error, not a crash', () => {
+  const result = run({
+    listings: [listing('bush:picked', { title: null })],
+    rules: curated({ include: [{ id: 'bush:picked' }] }),
+  });
+  assert.equal(result.errors.length, 1);
+  assert.match(result.errors[0], /bush:picked/);
 });
