@@ -3,8 +3,8 @@
 A Kotlin Multiplatform (Compose Multiplatform) app for browsing books nominated for
 literary awards, with a filter to pick which awards to show. **Home** lists the current year and the
 two before it; the **Library** tab shelves every earlier year as a sideways-scrolling row of covers
-(`HOME_YEARS` in `data/YearWindow.kt`). Tap a book for its cover, description and every nomination it
-received; mark it Want to read / Reading / Read; and turn on the bell to get a notification on award
+(`HOME_YEARS` in `data/YearWindow.kt`). Tap a book for its cover, description, every nomination it
+received and links to search for it at Waterstones, Amazon and Daunt Books; mark it Want to read / Reading / Read; and turn on the bell to get a notification on award
 announcement days.
 
 ## Status
@@ -155,6 +155,7 @@ e2e/sticky-header-tap.sh   # tapping a pinned year header doesn't open the book 
 e2e/data-refresh.sh        # published data arrives, ETag/304, offline cache, bad publishes rejected
 e2e/pipeline.sh            # rebuilds the dataset from live sources and checks announced lists are present
 e2e/library.sh             # Home shows only recent years; Library shelves scroll, show covers, open books
+e2e/buy-links.sh <serial>  # a book's Where to buy links open each shop's search for it, encoded correctly
 e2e/ios.sh [udid]          # iOS: the same journey on a simulator via XCUITest; screenshots exported
 ```
 
