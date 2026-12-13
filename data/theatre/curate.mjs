@@ -8,7 +8,7 @@ const publishedFields = ['id', 'title', 'credits', 'venue', 'startDate', 'endDat
 // Official London Theatre also lists productions we scrape from the venue itself; the venue's own page wins.
 const aggregatorSource = 'olt';
 
-const normalizeTitle = (title) => title.toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
+const normalizeTitle = (title) => (title ?? '').toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
 
 function publishable(show) {
   const out = {};
@@ -18,6 +18,10 @@ function publishable(show) {
   if (!('startDate' in out) && 'startDate' in show) out.startDate = show.startDate;
   return out;
 }
+
+// The app can't show a listing without these (its Show model requires them), so one missing any is never published.
+const requiredFields = ['id', 'title', 'venue', 'url'];
+const missingFields = (show) => requiredFields.filter((field) => !show[field]);
 
 const hasEnded = (show, today) => show.endDate != null && show.endDate < today;
 
@@ -32,7 +36,7 @@ function withoutAggregatorDuplicates(listings) {
   const own = listings.filter((l) => l.source !== aggregatorSource);
   return listings.filter((l) =>
     l.source !== aggregatorSource ||
-    !own.some((o) => normalizeTitle(o.title) === normalizeTitle(l.title) && runsOverlap(o, l)));
+    !own.some((o) => o.title && l.title && normalizeTitle(o.title) === normalizeTitle(l.title) && runsOverlap(o, l)));
 }
 
 function mentionsCompany(listing, company) {
@@ -109,6 +113,13 @@ export function curate({ listings, curated, previous, today }) {
       continue;
     }
     seen.add(show.id);
+    const missing = missingFields(show);
+    if (missing.length > 0) {
+      // A company match was picked automatically, so its bad listing shouldn't block the run.
+      if (includeById.has(show.id)) errors.push(`${show.id} is included but has no ${missing.join(', ')}; add it to its include entry`);
+      else warnings.push(`${show.id} has no ${missing.join(', ')}; left out`);
+      continue;
+    }
     if (!show.startDate && !show.endDate) {
       errors.push(`${show.id}: couldn't read its dates ("${show.dateText ?? ''}"); add startDate/endDate to its include entry`);
       continue;
@@ -125,6 +136,11 @@ export function curate({ listings, curated, previous, today }) {
   // wait in the candidates list, and backwards dates are the venue's mistake, so they're only warned about.
   for (const listing of unique) {
     if (seen.has(listing.id) || excluded.has(listing.id) || hasEnded(listing, today)) continue;
+    const missing = missingFields(listing);
+    if (missing.length > 0) {
+      warnings.push(`${listing.id} has no ${missing.join(', ')}; left out`);
+      continue;
+    }
     if (!listing.startDate && !listing.endDate) continue;
     if (listing.startDate && listing.endDate && listing.endDate < listing.startDate) {
       warnings.push(`${listing.id} ends (${listing.endDate}) before it starts (${listing.startDate}); left out`);

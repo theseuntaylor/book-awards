@@ -23,7 +23,7 @@ export function parse(html, today) {
       endDate: parsed?.endDate ?? null,
       url,
       // The card's src is a 16x10px lazy-load placeholder; ask the CDN for a usable size instead.
-      imageUrl: attribute(card, 'src', 'c-event-card__image')?.replace(/\?.*$/, '?resize=640%2C400') ?? null,
+      imageUrl: attribute(card, 'src', 'c-event-card__image')?.replace(/\?.*$/, '').concat('?resize=640%2C400') ?? null,
     };
   }).filter(Boolean);
 }

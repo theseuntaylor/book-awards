@@ -23,7 +23,8 @@ export function parse(html, today) {
       venue: 'Royal Court Theatre',
       dateText,
       startDate: fromTimes.startDate ?? parsed?.startDate ?? null,
-      endDate: fromTimes.endDate ?? fromTimes.startDate ?? parsed?.endDate ?? null,
+      // A first-night tag alone doesn't end the run: the printed range does, and only failing that the first night.
+      endDate: fromTimes.endDate ?? parsed?.endDate ?? fromTimes.startDate ?? null,
       url,
       // The CDN signs each sized URL (the s= parameter); without its query the image is refused.
       imageUrl: attribute(card, 'src', 'o-image__img'),

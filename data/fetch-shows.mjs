@@ -9,12 +9,28 @@ import { sources } from './theatre/sources/index.mjs';
 // data/show-candidates.md (listings still waiting for an include or exclude decision).
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
-const option = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
+const usage = 'Usage: node data/fetch-shows.mjs [--out <path>] [--candidates <path>] [--today YYYY-MM-DD]';
+const known = ['--out', '--candidates', '--today'];
+for (const arg of args.filter((a) => a.startsWith('--'))) {
+  if (!known.includes(arg)) { console.error(`Unknown option ${arg}\n${usage}`); process.exit(2); }
+}
+const option = (name, fallback) => {
+  if (!args.includes(name)) return fallback;
+  const value = args[args.indexOf(name) + 1];
+  if (value === undefined || value.startsWith('--')) { console.error(`${name} needs a value\n${usage}`); process.exit(2); }
+  return value;
+};
 const publishedPath = join(here, 'shows.json');
 const outPath = resolve(option('--out', publishedPath));
 const candidatesPath = resolve(option('--candidates', join(here, 'show-candidates.md')));
 // London dates: the day the shows are listed for, whatever the machine's zone.
 const today = option('--today', new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date()));
+// Round-tripped, because Date rolls an impossible day like 2026-02-30 over into March.
+const isRealDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().startsWith(d);
+if (!isRealDate(today)) {
+  console.error(`--today must be a date like 2026-12-13, not "${today}"\n${usage}`);
+  process.exit(2);
+}
 
 const curated = JSON.parse(readFileSync(join(here, 'shows-curated.json'), 'utf8'));
 // Always the published copy, so a show that vanished from its venue page can be carried over.
