@@ -271,3 +271,48 @@ test('an included listing missing its title is an error, not a crash', () => {
   assert.equal(result.errors.length, 1);
   assert.match(result.errors[0], /bush:picked/);
 });
+
+// Second review: an automatic company pick with bad dates must not block the run, and a pick skipped for any
+// reason must stay in the candidates list so the curator sees it; a show entered by hand must not be listed
+// again from Official London Theatre.
+test('a company match with unreadable dates is skipped with a warning and stays a candidate', () => {
+  const result = run({
+    listings: [listing('bush:spring', { credits: 'With Talawa', startDate: null, endDate: null, dateText: 'Spring 2027' })],
+    rules: curated({ companies: ['Talawa'] }),
+  });
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.shows, []);
+  assert.equal(result.warnings.length, 1);
+  assert.match(result.warnings[0], /bush:spring/);
+  assert.deepEqual(result.candidates.map((c) => c.id), ['bush:spring']);
+});
+
+test('a company match ending before it starts is skipped with a warning, not an error', () => {
+  const result = run({
+    listings: [listing('bush:backwards', { credits: 'With Talawa', startDate: '2026-12-01', endDate: '2026-11-01' })],
+    rules: curated({ companies: ['Talawa'] }),
+  });
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.shows, []);
+  assert.equal(result.warnings.length, 1);
+});
+
+test('a company match skipped for a missing field stays in the candidates list', () => {
+  const result = run({
+    listings: [listing('olt:untitled', { title: null, description: 'A Talawa production', source: 'olt' })],
+    rules: curated({ companies: ['Talawa'] }),
+  });
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.candidates.map((c) => c.id), ['olt:untitled']);
+});
+
+test('an Official London Theatre copy of a show entered by hand is dropped', () => {
+  const manual = { id: 'national-theatre:mr-loverman', title: 'Mr Loverman', venue: 'National Theatre (Lyttelton Theatre)',
+    startDate: '2027-02-25', endDate: '2027-04-24', url: 'https://example.org/m' };
+  const result = run({
+    listings: [listing('olt:mr-loverman-1', { title: 'Mr Loverman', source: 'olt', startDate: '2027-02-25', endDate: '2027-04-24' })],
+    rules: curated({ manual: [manual] }),
+  });
+  assert.deepEqual(ids(result.shows), ['national-theatre:mr-loverman']);
+  assert.deepEqual(result.candidates, []);
+});
