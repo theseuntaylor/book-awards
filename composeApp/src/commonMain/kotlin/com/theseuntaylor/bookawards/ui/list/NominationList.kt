@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.theseuntaylor.bookawards.data.Nomination
 import com.theseuntaylor.bookawards.data.ReadingStatus
+import com.theseuntaylor.bookawards.data.groupByAward
 
 @Composable
 internal fun NominationList(
@@ -38,12 +39,17 @@ internal fun NominationList(
             stickyHeader(key = year) {
                 YearHeader(year)
             }
-            items(nominationsForYear, key = { it.id }) { nomination ->
-                NominationListItem(
-                    nomination = nomination,
-                    readingStatus = readingStatuses[nomination.bookKey],
-                    onClick = { onOpenNomination(nomination) }
-                )
+            nominationsForYear.groupByAward().forEach { group ->
+                item(key = "$year|${group.award.name}") {
+                    AwardHeader(group.award)
+                }
+                items(group.nominations, key = { it.id }) { nomination ->
+                    NominationListItem(
+                        nomination = nomination,
+                        readingStatus = readingStatuses[nomination.bookKey],
+                        onClick = { onOpenNomination(nomination) }
+                    )
+                }
             }
         }
         if (footer != null) item(key = "footer") { footer() }

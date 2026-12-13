@@ -1,0 +1,40 @@
+# Home groups each year's books under one heading per award. Run by e2e/award-sections.sh, which also
+# checks the order of headings and books on screen (Maestro can't), so this flow leaves Home at the top.
+appId: com.theseuntaylor.bookawards
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "20[0-9]{2}"
+    timeout: 30000
+# The newest year opens with the Booker Prize heading, below the year.
+- assertVisible:
+    text: "Booker Prize"
+    below: "20[0-9]{2}"
+- takeScreenshot: 1-home-award-sections
+# A heading is only a label: tapping it opens nothing.
+- tapOn:
+    text: "Booker Prize"
+    below: "20[0-9]{2}"
+- waitForAnimationToEnd
+- assertNotVisible: "Nominations"
+# Further down the year, the other awards have headings too.
+- scrollUntilVisible:
+    element:
+      text: "National Book Award for Fiction"
+      below: "20[0-9]{2}"
+    direction: DOWN
+    timeout: 30000
+- takeScreenshot: 2-home-next-award
+- scrollUntilVisible:
+    element: "Pulitzer Prize for Fiction"
+    direction: DOWN
+    timeout: 30000
+- takeScreenshot: 3-home-pulitzer
+# Back to the top for the wrapper's layout check (the Booker heading, not the filter chip above the list).
+- scrollUntilVisible:
+    element:
+      text: "Booker Prize"
+      below: "20[0-9]{2}"
+    direction: UP
+    timeout: 30000

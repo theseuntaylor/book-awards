@@ -31,7 +31,6 @@ internal fun NominationListItem(
     ListItem(
         modifier = Modifier.clickable(onClick = onClick),
         leadingContent = { BookThumbnail(nomination) },
-        overlineContent = { Text(nomination.award.displayName) },
         headlineContent = { Text(nomination.title) },
         supportingContent = {
             Row(

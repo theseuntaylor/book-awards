@@ -1,0 +1,23 @@
+# With the Booker Prize filtered out, Home has no Booker heading left behind. Run by e2e/award-sections.sh
+# after award-sections.yaml (it keeps that run's state).
+appId: com.theseuntaylor.bookawards
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      # The filter chip is the first "Booker Prize" on screen, above the list.
+      - tapOn:
+          text: "Booker Prize"
+          index: 0
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Filter awards"
+      # The menu closes itself after a choice.
+      - tapOn: "Booker Prize"
+- extendedWaitUntil:
+    visible: "National Book Award for Fiction"
+    timeout: 10000
+- takeScreenshot: 4-home-without-booker
