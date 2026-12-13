@@ -16,20 +16,30 @@ export function parse(html) {
     }
     for (const item of [data].flat()) if (item?.['@type'] === 'TheaterEvent' && item.url) events.push(item);
   }
-  return events.map((event) => ({
-    id: `${source}:${slugOf(event.url)}`,
-    source,
-    title: decodeEntities(event.name),
-    credits: null,
-    description: text(event.description),
-    venue: event.location?.title ? decodeEntities(event.location.title) : null,
-    dateText: `${event.startDate ?? ''} – ${event.endDate ?? ''}`,
-    // The date part is the listed day; OLT stamps every event with the same arbitrary time.
-    startDate: event.startDate?.slice(0, 10) ?? null,
-    endDate: event.endDate?.slice(0, 10) ?? null,
-    url: event.url,
-    imageUrl: [event.image].flat()[0] ?? null,
-  }));
+  return events.map((event) => {
+    // One odd event mustn't throw and lose every listing: a relative link is resolved, an unusable one dropped,
+    // and a missing name left for curation to warn about.
+    let url;
+    try {
+      url = new URL(event.url, page).href;
+    } catch {
+      return null;
+    }
+    return {
+      id: `${source}:${slugOf(url)}`,
+      source,
+      title: event.name ? decodeEntities(event.name) : null,
+      credits: null,
+      description: text(event.description),
+      venue: event.location?.title ? decodeEntities(event.location.title) : null,
+      dateText: `${event.startDate ?? ''} – ${event.endDate ?? ''}`,
+      // The date part is the listed day; OLT stamps every event with the same arbitrary time.
+      startDate: event.startDate?.slice(0, 10) ?? null,
+      endDate: event.endDate?.slice(0, 10) ?? null,
+      url,
+      imageUrl: [event.image].flat()[0] ?? null,
+    };
+  }).filter(Boolean);
 }
 
 export const fetchListings = async () => parse(await fetchPage(page));

@@ -21,7 +21,8 @@ export function decodeEntities(text) {
   return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, name) => {
     if (name[0] === '#') {
       const code = name[1].toLowerCase() === 'x' ? parseInt(name.slice(2), 16) : Number(name.slice(1));
-      return String.fromCodePoint(code);
+      // Beyond Unicode, fromCodePoint throws, which would lose the whole page; leave the entity as written.
+      return Number.isInteger(code) && code <= 0x10ffff ? String.fromCodePoint(code) : match;
     }
     return entities[name.toLowerCase()] ?? match;
   });

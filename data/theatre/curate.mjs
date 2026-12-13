@@ -31,9 +31,9 @@ function runsOverlap(a, b) {
   return start(a) <= end(b) && start(b) <= end(a);
 }
 
-/** Drops aggregator listings that duplicate a venue's own listing of the same production. */
-function withoutAggregatorDuplicates(listings) {
-  const own = listings.filter((l) => l.source !== aggregatorSource);
+/** Drops aggregator listings that duplicate a venue's own listing, or a manual entry, of the same production. */
+function withoutAggregatorDuplicates(listings, manual) {
+  const own = [...listings.filter((l) => l.source !== aggregatorSource), ...manual];
   return listings.filter((l) =>
     l.source !== aggregatorSource ||
     !own.some((o) => o.title && l.title && normalizeTitle(o.title) === normalizeTitle(l.title) && runsOverlap(o, l)));
@@ -58,7 +58,7 @@ export function curate({ listings, curated, previous, today }) {
   const warnings = [];
   const { include = [], exclude = [], companies = [], manual = [] } = curated;
 
-  const unique = withoutAggregatorDuplicates(listings);
+  const unique = withoutAggregatorDuplicates(listings, manual);
   const byId = new Map(unique.map((l) => [l.id, l]));
   const previousById = new Map(previous.map((s) => [s.id, s]));
   const excluded = new Set(exclude);
@@ -105,6 +105,20 @@ export function curate({ listings, curated, previous, today }) {
     chosen.push(entry);
   }
 
+  // A company match is picked automatically, so a bad listing of one is the venue's problem, not the curator's:
+  // it's warned about and left in the candidates list rather than blocking the run.
+  const manualIds = new Set(manual.map((entry) => entry.id));
+  const isAutomatic = (id) => !includeById.has(id) && !manualIds.has(id);
+  const skippedAutomatic = new Set();
+  const problem = (id, error, warning) => {
+    if (isAutomatic(id)) {
+      warnings.push(warning);
+      skippedAutomatic.add(id);
+    } else {
+      errors.push(error);
+    }
+  };
+
   const seen = new Set();
   const shows = [];
   for (const show of chosen) {
@@ -115,17 +129,18 @@ export function curate({ listings, curated, previous, today }) {
     seen.add(show.id);
     const missing = missingFields(show);
     if (missing.length > 0) {
-      // A company match was picked automatically, so its bad listing shouldn't block the run.
-      if (includeById.has(show.id)) errors.push(`${show.id} is included but has no ${missing.join(', ')}; add it to its include entry`);
-      else warnings.push(`${show.id} has no ${missing.join(', ')}; left out`);
+      problem(show.id, `${show.id} is included but has no ${missing.join(', ')}; add it to its include entry`,
+        `${show.id} has no ${missing.join(', ')}; left out`);
       continue;
     }
     if (!show.startDate && !show.endDate) {
-      errors.push(`${show.id}: couldn't read its dates ("${show.dateText ?? ''}"); add startDate/endDate to its include entry`);
+      problem(show.id, `${show.id}: couldn't read its dates ("${show.dateText ?? ''}"); add startDate/endDate to its include entry`,
+        `${show.id}: couldn't read its dates ("${show.dateText ?? ''}"); left out until it has some or is included with them`);
       continue;
     }
     if (show.startDate && show.endDate && show.endDate < show.startDate) {
-      errors.push(`${show.id} ends (${show.endDate}) before it starts (${show.startDate})`);
+      problem(show.id, `${show.id} ends (${show.endDate}) before it starts (${show.startDate})`,
+        `${show.id} ends (${show.endDate}) before it starts (${show.startDate}); left out`);
       continue;
     }
     if (hasEnded(show, today)) continue;
@@ -150,7 +165,7 @@ export function curate({ listings, curated, previous, today }) {
   }
   shows.sort(byDateThenTitle);
 
-  const decided = new Set([...seen, ...excluded]);
+  const decided = new Set([...[...seen].filter((id) => !skippedAutomatic.has(id)), ...excluded]);
   const candidates = unique
     .filter((l) => !decided.has(l.id) && !hasEnded(l, today))
     .sort((a, b) => a.id.localeCompare(b.id));
