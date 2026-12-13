@@ -8,19 +8,31 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import com.theseuntaylor.bookawards.data.NominationStore
+import com.theseuntaylor.bookawards.data.RefreshOutcome
+import com.theseuntaylor.bookawards.data.RefreshingStore
 import com.theseuntaylor.bookawards.data.launchMessage
 import com.theseuntaylor.bookawards.data.message
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
+/** Pull to refresh and the launch check for one store; [describe] words the outcome for that data. */
 class DataRefresh internal constructor(
-    private val store: NominationStore,
+    private val store: RefreshingStore,
     private val scope: CoroutineScope,
-    private val snackbarHostState: SnackbarHostState
+    private val snackbarHostState: SnackbarHostState,
+    private val describe: (RefreshOutcome) -> String,
+    private val describeOnLaunch: (RefreshOutcome) -> String?,
+    private val holdLaunchMessage: Boolean
 ) {
     var refreshing by mutableStateOf(false)
         private set
+
+    /** The launch check's message, kept for its own screen when [holdLaunchMessage] is set. */
+    var pendingLaunchMessage by mutableStateOf<String?>(null)
+        private set
+
+    /** Hands over the held launch message, once. */
+    fun takePendingLaunchMessage(): String? = pendingLaunchMessage.also { pendingLaunchMessage = null }
 
     fun refreshNow() {
         if (refreshing) return
@@ -28,19 +40,26 @@ class DataRefresh internal constructor(
             refreshing = true
             val outcome = store.refresh()
             refreshing = false
-            snackbarHostState.showSnackbar(outcome.message())
+            snackbarHostState.showSnackbar(describe(outcome))
         }
     }
 
     internal suspend fun start() {
-        store.start()?.launchMessage()?.let { snackbarHostState.showSnackbar(it) }
+        val message = store.start()?.let(describeOnLaunch) ?: return
+        if (holdLaunchMessage) pendingLaunchMessage = message else snackbarHostState.showSnackbar(message)
     }
 }
 
 @Composable
-fun rememberDataRefresh(store: NominationStore, snackbarHostState: SnackbarHostState): DataRefresh {
+fun rememberDataRefresh(
+    store: RefreshingStore,
+    snackbarHostState: SnackbarHostState,
+    describe: (RefreshOutcome) -> String = { it.message() },
+    describeOnLaunch: (RefreshOutcome) -> String? = { it.launchMessage() },
+    holdLaunchMessage: Boolean = false
+): DataRefresh {
     val scope = rememberCoroutineScope()
-    val refresh = remember(store, snackbarHostState) { DataRefresh(store, scope, snackbarHostState) }
+    val refresh = remember(store, snackbarHostState) { DataRefresh(store, scope, snackbarHostState, describe, describeOnLaunch, holdLaunchMessage) }
     LaunchedEffect(refresh) { refresh.start() }
     return refresh
 }

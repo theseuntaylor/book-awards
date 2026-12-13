@@ -15,7 +15,8 @@ sealed interface RemoteResult {
     data object Failed : RemoteResult
 }
 
-class RemoteNominations(private val client: HttpClient, private val url: String) {
+/** One published data file on GitHub, fetched with its ETag so an unchanged file costs a 304. */
+class RemoteFile(private val client: HttpClient, private val url: String) {
 
     suspend fun fetchLatest(etag: String?): RemoteResult = try {
         val response = client.get(url) {

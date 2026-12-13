@@ -12,12 +12,20 @@ sealed interface RefreshOutcome {
     data object Failed : RefreshOutcome
 }
 
+/** A data file shown from what's on hand, then refreshed from GitHub. */
+interface RefreshingStore {
+    /** Loads once per process and checks for new data the first time; later calls do nothing and return null. */
+    suspend fun start(): RefreshOutcome?
+
+    suspend fun refresh(): RefreshOutcome
+}
+
 /** Shows the newest data on hand immediately, then swaps in the published file when it's newer still. */
 class NominationStore(
-    private val remote: RemoteNominations,
-    private val cache: NominationCache,
+    private val remote: RemoteFile,
+    private val cache: DownloadCache,
     private val readingList: ReadingList
-) {
+) : RefreshingStore {
     private val state = MutableStateFlow<List<Nomination>?>(null)
     val nominations: StateFlow<List<Nomination>?> = state.asStateFlow()
 
@@ -26,8 +34,7 @@ class NominationStore(
     private var etag: String? = null
     private var startedRefresh = false
 
-    /** Loads once per process and checks for new data the first time; later calls (e.g. rotation) do nothing. */
-    suspend fun start(): RefreshOutcome? {
+    override suspend fun start(): RefreshOutcome? {
         lock.withLock {
             if (startedRefresh) return null
             startedRefresh = true
@@ -44,7 +51,7 @@ class NominationStore(
         return refresh()
     }
 
-    suspend fun refresh(): RefreshOutcome = lock.withLock {
+    override suspend fun refresh(): RefreshOutcome = lock.withLock {
         val current = state.value ?: return RefreshOutcome.Failed
         when (val result = remote.fetchLatest(etag)) {
             RemoteResult.NotModified -> RefreshOutcome.UpToDate
@@ -54,7 +61,7 @@ class NominationStore(
                     ?: return RefreshOutcome.Failed
                 if (!isNewer(update.generatedAt, generatedAt)) return RefreshOutcome.UpToDate
                 if (!isPlausibleUpdate(update.nominations, current)) return RefreshOutcome.Failed
-                cache.write(NominationCache.Entry(result.text, result.etag))
+                cache.write(DownloadCache.Entry(result.text, result.etag))
                 etag = result.etag
                 val known = current.mapTo(HashSet()) { it.id }
                 publish(update)

@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum AppTab: Hashable {
-    case home, library
+    case home, library, theatre
 }
 
 struct RootView: View {
@@ -16,9 +16,14 @@ struct RootView: View {
             LibraryView()
                 .tabItem { Label("Library", systemImage: "books.vertical") }
                 .tag(AppTab.library)
+            if model.theatreEnabled {
+                TheatreView()
+                    .tabItem { Label("Theatre", systemImage: "theatermasks") }
+                    .tag(AppTab.theatre)
+            }
         }
         .environmentObject(model)
-        .tint(.brand)
+        .tint(ThemeColor.primary)
         .font(.bodyFont(.body))
         .overlay(alignment: .bottom) {
             ToastView(message: model.toast)

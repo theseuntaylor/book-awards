@@ -9,7 +9,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ADB="${ANDROID_HOME:?set ANDROID_HOME}/platform-tools/adb"
 SERIAL_ARGS=()
-[[ $# -ge 1 ]] && SERIAL_ARGS=(-s "$1")
+# Gradle's installDebug honours ANDROID_SERIAL, so other connected devices are left alone.
+if [[ $# -ge 1 ]]; then SERIAL_ARGS=(-s "$1"); export ANDROID_SERIAL="$1"; fi
 adb() { "$ADB" "${SERIAL_ARGS[@]}" "$@"; }
 
 APP=com.theseuntaylor.bookawards

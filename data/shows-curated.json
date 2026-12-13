@@ -1,0 +1,36 @@
+{
+  "include": [
+    { "id": "royal-court:afronauts", "note": "Written by Ryan Calais Cameron" },
+    { "id": "olt:nine-night-111473746", "note": "Natasha Gordon's play about a Jamaican family's Nine Night wake" },
+    { "id": "olt:ebony-scrooge-zoonation-111450058", "note": "Dannielle 'Rhimes' Lecointe's hip hop Christmas Carol, with music by Mikey J Asante" },
+    { "id": "olt:black-colour-voice-111447857", "note": "Apphia Campbell's play inspired by the life of Nina Simone" },
+    { "id": "royal-court:purpose", "note": "Branden Jacobs-Jenkins's play about a Black American political dynasty, directed by Phylicia Rashad" },
+    { "id": "olt:the-love-book-111478315", "note": "Jade Hackett's Windrush love story, set to the music of Omar Lyefook" },
+    { "id": "stratford-east:talking-in-tongues", "note": "Written by Winsome Pinnock, directed by Jade Lewis" }
+  ],
+  "exclude": [
+    "royal-court:backstage-tours",
+    "royal-court:hall-party",
+    "royal-court:writers-card-zoom-focus-sessions",
+    "royal-court:writers-card-career-surgeries-in-person",
+    "royal-court:writers-card-career-surgeries-on-zoom",
+    "royal-court:monument-cardiff",
+    "royal-court:expendable-nottingham",
+    "royal-court:man-to-man-berliner-ensemble-2",
+    "royal-court:john-proctor-is-the-villain-west-end"
+  ],
+  "companies": ["Talawa", "Tiata Fahodzi", "Eclipse Theatre", "Black Theatre Live", "Boy Blue"],
+  "manual": [
+    {
+      "id": "national-theatre:mr-loverman",
+      "title": "Mr Loverman",
+      "credits": "Based on the novel by Bernardine Evaristo. Adapted by Natasha Gordon. Directed by Paulette Randall",
+      "venue": "National Theatre (Lyttelton Theatre)",
+      "startDate": "2027-02-25",
+      "endDate": "2027-04-24",
+      "url": "https://www.nationaltheatre.org.uk/productions/mr-loverman/",
+      "imageUrl": "https://images.nationaltheatre.org.uk/uploads/2026/09/Mr-Loverman-National-Theatre-1500x1500-1.jpg?resize=600%2C600",
+      "note": "Natasha Gordon's adaptation of Bernardine Evaristo's novel, directed by Paulette Randall"
+    }
+  ]
+}

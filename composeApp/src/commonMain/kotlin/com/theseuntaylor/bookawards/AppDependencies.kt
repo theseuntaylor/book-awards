@@ -1,13 +1,17 @@
 package com.theseuntaylor.bookawards
 
 import com.russhwolf.settings.Settings
-import com.theseuntaylor.bookawards.data.NominationCache
+import com.theseuntaylor.bookawards.data.DownloadCache
 import com.theseuntaylor.bookawards.data.NominationStore
 import com.theseuntaylor.bookawards.data.OpenLibrary
 import com.theseuntaylor.bookawards.data.ReadingList
-import com.theseuntaylor.bookawards.data.RemoteNominations
+import com.theseuntaylor.bookawards.data.RemoteFile
+import com.theseuntaylor.bookawards.data.ShowList
+import com.theseuntaylor.bookawards.data.ShowStore
 import com.theseuntaylor.bookawards.data.awardsDataUrl
+import com.theseuntaylor.bookawards.data.showsDataUrl
 import com.theseuntaylor.bookawards.notifications.NotificationPreferences
+import com.theseuntaylor.bookawards.notifications.ShowReminderPreferences
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.UserAgent
@@ -27,6 +31,9 @@ object AppDependencies {
     val readingList by lazy { ReadingList(settings) }
     val notificationPreferences by lazy { NotificationPreferences(settings) }
     val nominationStore by lazy {
-        NominationStore(RemoteNominations(httpClient, awardsDataUrl), NominationCache(settings), readingList)
+        NominationStore(RemoteFile(httpClient, awardsDataUrl), DownloadCache(settings, "nominationCache"), readingList)
     }
+    val showList by lazy { ShowList(settings) }
+    val showReminderPreferences by lazy { ShowReminderPreferences(settings) }
+    val showStore by lazy { ShowStore(RemoteFile(httpClient, showsDataUrl), DownloadCache(settings, "showCache")) }
 }

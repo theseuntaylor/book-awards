@@ -23,7 +23,7 @@ struct HomeView: View {
                             } header: {
                                 Text(String(group.year))
                                     .font(.headingFont(.title3))
-                                    .foregroundStyle(Color.brand)
+                                    .foregroundStyle(ThemeColor.primary)
                             }
                         }
                         Section {
