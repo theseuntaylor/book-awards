@@ -51,6 +51,8 @@ fun BookScreen(
                 BookNominationItem(entry)
             }
 
+            item { WhereToBuySection(nomination) }
+
             item { AboutSection(bookInfo) }
 
             val otherBooks = allNominations.otherBooksByAuthor(nomination)
