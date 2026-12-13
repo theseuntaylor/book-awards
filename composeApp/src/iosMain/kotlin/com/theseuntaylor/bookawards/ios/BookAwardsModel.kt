@@ -53,7 +53,8 @@ class BookAwardsModel {
     private val showStore = AppDependencies.showStore
     private val showList = AppDependencies.showList
     private val showReminders = ShowReminderScheduler(IosAnnouncementNotifier(), AppDependencies.showReminderPreferences)
-    private val today = today()
+    // Read fresh each time, so a list left open overnight moves on a day (AppModel redraws at midnight).
+    private val today get() = today()
 
     fun observeNominations(onChange: (List<Nomination>?) -> Unit): Subscription =
         Subscription(scope.launch { store.nominations.collect(onChange) })

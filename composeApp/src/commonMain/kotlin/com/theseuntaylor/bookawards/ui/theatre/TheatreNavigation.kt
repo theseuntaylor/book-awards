@@ -2,6 +2,8 @@ package com.theseuntaylor.bookawards.ui.theatre
 
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -18,10 +20,12 @@ import com.theseuntaylor.bookawards.data.Show
 import com.theseuntaylor.bookawards.data.ShowStatus
 import com.theseuntaylor.bookawards.data.showsLaunchMessage
 import com.theseuntaylor.bookawards.data.showsMessage
+import com.theseuntaylor.bookawards.data.timeUntilTomorrow
 import com.theseuntaylor.bookawards.data.today
 import com.theseuntaylor.bookawards.notifications.ShowRemindersState
 import com.theseuntaylor.bookawards.notifications.rememberShowReminders
 import com.theseuntaylor.bookawards.rememberDataRefresh
+import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -39,9 +43,16 @@ class TheatreState internal constructor(
 ) {
     val shows by shows
     val statuses by statuses
-    val today = today()
+    /** Moved on at midnight by [rememberTheatreState], so a list left open overnight stays right. */
+    var today by mutableStateOf(today())
+        internal set
     var hiddenVenues by mutableStateOf(emptySet<String>())
     var likelyToWatchOnly by mutableStateOf(false)
+
+    fun clearFilters() {
+        hiddenVenues = emptySet()
+        likelyToWatchOnly = false
+    }
 }
 
 /** Loads and refreshes the listings and keeps reminders in step. Only called when the theatre flag is on. */
@@ -50,9 +61,16 @@ fun rememberTheatreState(snackbarHostState: SnackbarHostState): TheatreState {
     val store = AppDependencies.showStore
     val shows = store.shows.collectAsState()
     val statuses = AppDependencies.showList.all.collectAsState()
-    val refresh = rememberDataRefresh(store, snackbarHostState, { it.showsMessage() }, { it.showsLaunchMessage() })
+    val refresh = rememberDataRefresh(store, snackbarHostState, { it.showsMessage() }, { it.showsLaunchMessage() }, holdLaunchMessage = true)
     val reminders = rememberShowReminders(snackbarHostState, shows.value, statuses.value)
-    return remember(shows, statuses, refresh, reminders) { TheatreState(shows, statuses, refresh, reminders) }
+    val state = remember(shows, statuses, refresh, reminders) { TheatreState(shows, statuses, refresh, reminders) }
+    LaunchedEffect(state) {
+        while (true) {
+            delay(timeUntilTomorrow())
+            state.today = today()
+        }
+    }
+    return state
 }
 
 /** The Theatre tab and the show screen it opens. */
@@ -78,13 +96,26 @@ fun NavGraphBuilder.theatreDestinations(
             onToggleReminders = { theatre.reminders.toggle(theatre.shows.orEmpty(), theatre.statuses) },
             refreshing = theatre.refresh.refreshing,
             onRefresh = theatre.refresh::refreshNow,
+            // Held from launch so it isn't shown over Home; shown when this tab is, or as soon as it arrives here.
+            launchMessage = theatre.refresh.pendingLaunchMessage,
+            takeLaunchMessage = theatre.refresh::takePendingLaunchMessage,
+            onClearFilters = theatre::clearFilters,
             snackbarHostState = snackbarHostState,
             bottomBar = bottomBar
         )
     }
     composable<ShowRoute> { entry ->
         val id = entry.toRoute<ShowRoute>().showId
-        val show = theatre.shows?.find { it.id == id } ?: return@composable
+        val shows = theatre.shows
+        // A refresh can drop the show while it's open: keep showing the copy we had rather than a blank screen.
+        var lastSeen by remember { mutableStateOf<Show?>(null) }
+        val show = shows?.find { it.id == id } ?: lastSeen
+        if (show == null) {
+            // Never seen (say, restored after the listing was dropped): there's nothing to show, so go back.
+            if (shows != null) LaunchedEffect(Unit) { navController.popBackStack() }
+            return@composable
+        }
+        SideEffect { lastSeen = show }
         ShowScreen(
             show = show,
             today = theatre.today,

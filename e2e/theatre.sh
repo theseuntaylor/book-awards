@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# E2E: the Theatre tab lists the picks first and the rest by section, hides finished runs, tags the curated picks "Likely to watch"
-# and filters to them, filters by venue (West End listings grouped), saves a status, schedules reminders for
+# E2E: the launch's new-shows message waits for the Theatre tab, which lists the picks first and the rest by section, hides finished runs, tags the curated picks "Likely to watch"
+# and filters to them, filters by venue (West End listings grouped), says when filters hide everything and clears them, saves a status, schedules reminders for
 # it, and opens the venue's page to book. Then, rebuilt with the theatreEnabled flag off, there is no tab, no
 # request for shows, and the reminders scheduled while it was on are gone.
 # Usage: e2e/theatre.sh [device-serial]   (defaults to the only connected device)
@@ -96,7 +96,13 @@ adb shell pm grant "$APP" android.permission.POST_NOTIFICATIONS 2>/dev/null || t
 adb shell am start -W -n "$APP/.MainActivity" >/dev/null
 
 wait_for 'text="Theatre"' 15 || fail "the Theatre tab never appeared"
+# The launch check finds the served shows new, but its message waits for the Theatre tab instead of covering Home.
+for _ in $(seq 1 10); do [[ -s "$REQUESTS" ]] && break; sleep 1; done
+sleep 3
+capture 0-home-after-launch
+grep -qE 'text="[0-9]+ new shows?"' "$OUT/0-home-after-launch.xml" && fail "the new shows message appeared on Home"
 tap 'text="Theatre"'
+wait_for 'text="[0-9]+ new shows?"' 8 || { capture 0-no-shows-message; fail "the new shows message didn't appear on the Theatre tab"; }
 wait_for 'text="E2E On Now"' 15 || { capture 0-no-test-data; fail "the served test shows never appeared (see requests.log)"; }
 capture 1-sections
 grep -q 'text="E2E Ended"' "$OUT/1-sections.xml" && fail "a show that ended yesterday is still listed"
@@ -152,6 +158,17 @@ grep -q 'text="E2E On Now"' "$OUT/2-filtered.xml" || fail "hiding E2E Studio als
 tap_topmost 'text="E2E Studio"'
 wait_for 'text="E2E Opening Soon"' 5 || fail "showing E2E Studio again didn't bring its show back"
 
+# Filters that hide every show say so and offer a way out, rather than claiming there are no shows.
+tap_topmost 'text="Likely to watch"'
+sleep 1
+tap_topmost 'text="E2E Playhouse"'
+wait_for 'text="No shows match your filters"' 5 || { capture 2-all-filtered; fail "hiding every show didn't point to the filters"; }
+capture 2-all-filtered
+grep -q 'text="No shows listed right now"' "$OUT/2-all-filtered.xml" && fail "the empty state blamed the data, not the filters"
+tap 'text="Clear filters"'
+wait_for 'text="E2E Opening Soon"' 5 || fail "Clear filters didn't bring the shows back"
+grep -q 'text="E2E On Now"' <<<"$(dump_ui)" || fail "Clear filters didn't bring the picks back"
+
 tap 'text="E2E Later"'
 wait_for 'content-desc="Back"' 5 || fail "tapping a show didn't open its screen"
 wait_for 'text="E2E note for E2E Later"' 5 || fail "the show screen doesn't show why it's listed"
@@ -195,4 +212,4 @@ adb shell dumpsys jobscheduler >"$OUT/jobscheduler-flag-off.txt"
 left=$(grep -cE "^ *JOB .*@$APP/androidx.work" "$OUT/jobscheduler-flag-off.txt" || true)
 (( left == 0 )) || fail "$left show reminders are still scheduled with the flag off"
 
-echo "PASS: picks first then sections in order, finished run hidden, picks tagged and filterable, West End grouped, venue filter, Want to see saved and shown, $jobs reminders scheduled, Book tickets opens the venue page; with the flag off, no tab, no shows request and no reminders left" | tee "$OUT/result.txt"
+echo "PASS: new shows message held for the tab, filters-hid-everything state cleared, picks first then sections in order, finished run hidden, picks tagged and filterable, West End grouped, venue filter, Want to see saved and shown, $jobs reminders scheduled, Book tickets opens the venue page; with the flag off, no tab, no shows request and no reminders left" | tee "$OUT/result.txt"

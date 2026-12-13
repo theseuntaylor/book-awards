@@ -21,10 +21,18 @@ class DataRefresh internal constructor(
     private val scope: CoroutineScope,
     private val snackbarHostState: SnackbarHostState,
     private val describe: (RefreshOutcome) -> String,
-    private val describeOnLaunch: (RefreshOutcome) -> String?
+    private val describeOnLaunch: (RefreshOutcome) -> String?,
+    private val holdLaunchMessage: Boolean
 ) {
     var refreshing by mutableStateOf(false)
         private set
+
+    /** The launch check's message, kept for its own screen when [holdLaunchMessage] is set. */
+    var pendingLaunchMessage by mutableStateOf<String?>(null)
+        private set
+
+    /** Hands over the held launch message, once. */
+    fun takePendingLaunchMessage(): String? = pendingLaunchMessage.also { pendingLaunchMessage = null }
 
     fun refreshNow() {
         if (refreshing) return
@@ -37,7 +45,8 @@ class DataRefresh internal constructor(
     }
 
     internal suspend fun start() {
-        store.start()?.let(describeOnLaunch)?.let { snackbarHostState.showSnackbar(it) }
+        val message = store.start()?.let(describeOnLaunch) ?: return
+        if (holdLaunchMessage) pendingLaunchMessage = message else snackbarHostState.showSnackbar(message)
     }
 }
 
@@ -46,10 +55,11 @@ fun rememberDataRefresh(
     store: RefreshingStore,
     snackbarHostState: SnackbarHostState,
     describe: (RefreshOutcome) -> String = { it.message() },
-    describeOnLaunch: (RefreshOutcome) -> String? = { it.launchMessage() }
+    describeOnLaunch: (RefreshOutcome) -> String? = { it.launchMessage() },
+    holdLaunchMessage: Boolean = false
 ): DataRefresh {
     val scope = rememberCoroutineScope()
-    val refresh = remember(store, snackbarHostState) { DataRefresh(store, scope, snackbarHostState, describe, describeOnLaunch) }
+    val refresh = remember(store, snackbarHostState) { DataRefresh(store, scope, snackbarHostState, describe, describeOnLaunch, holdLaunchMessage) }
     LaunchedEffect(refresh) { refresh.start() }
     return refresh
 }

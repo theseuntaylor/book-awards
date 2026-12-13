@@ -1,6 +1,7 @@
 package com.theseuntaylor.bookawards.ui.theatre
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -20,9 +21,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -34,6 +40,7 @@ import com.theseuntaylor.bookawards.data.upcoming
 import com.theseuntaylor.bookawards.data.venues
 import com.theseuntaylor.bookawards.data.withoutVenues
 import com.theseuntaylor.bookawards.ui.common.FilterTopBar
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.datetime.LocalDate
 
 /** Upcoming London theatre, with the curated picks first, then on now, opening in the next month, and later. */
@@ -52,11 +59,19 @@ fun TheatreScreen(
     onToggleReminders: () -> Unit,
     refreshing: Boolean,
     onRefresh: () -> Unit,
+    launchMessage: String?,
+    takeLaunchMessage: () -> String?,
+    onClearFilters: () -> Unit,
     snackbarHostState: SnackbarHostState,
     bottomBar: @Composable () -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val running = shows?.upcoming(today).orEmpty()
+    // Watched as state, not as a key: taking the message clears it, and restarting on that would dismiss the snackbar.
+    val pendingMessage by rememberUpdatedState(launchMessage)
+    LaunchedEffect(Unit) {
+        snapshotFlow { pendingMessage }.filterNotNull().collect { takeLaunchMessage()?.let { snackbarHostState.showSnackbar(it) } }
+    }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -92,8 +107,17 @@ fun TheatreScreen(
                 val groups = running.withoutVenues(hiddenVenues).theatreSections(today, likelyToWatchOnly)
                 if (groups.isEmpty()) {
                     // Scrollable so pull to refresh still works on an empty list.
-                    Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(32.dp), contentAlignment = Alignment.TopCenter) {
-                        Text("No shows listed right now", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Column(
+                        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(32.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        if (running.isEmpty()) {
+                            Text("No shows listed right now", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        } else {
+                            // The shows are there; the filters hid them all.
+                            Text("No shows match your filters", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            TextButton(onClick = onClearFilters) { Text("Clear filters") }
+                        }
                     }
                 } else {
                     LazyColumn(contentPadding = PaddingValues(bottom = 16.dp + padding.calculateBottomPadding())) {

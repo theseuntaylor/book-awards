@@ -25,9 +25,12 @@ final class AppModel: ObservableObject {
     /// Off by default: every show is listed, with the curated picks tagged.
     @Published var likelyToWatchOnly = false
     @Published private(set) var showRemindersOn: Bool
+    /// The launch check's "N new shows", held until the Theatre tab is on screen rather than shown over Home.
+    @Published private(set) var pendingShowsMessage: String?
 
     private let shared = BookAwardsModel()
     private var subscriptions: [Subscription] = []
+    private var dayChangeObserver: NSObjectProtocol?
 
     init() {
         remindersOn = shared.remindersEnabled
@@ -37,11 +40,16 @@ final class AppModel: ObservableObject {
         if theatreEnabled {
             subscriptions.append(shared.observeShows { [weak self] in self?.shows = $0 })
             subscriptions.append(shared.observeShowStatuses { [weak self] in self?.showStatuses = $0 })
+            // Sections and date labels depend on today's date; redraw when it changes with the app open.
+            dayChangeObserver = NotificationCenter.default.addObserver(forName: .NSCalendarDayChanged, object: nil, queue: .main) { [weak self] _ in
+                Task { @MainActor in self?.objectWillChange.send() }
+            }
         }
     }
 
     deinit {
         subscriptions.forEach { $0.cancel() }
+        if let dayChangeObserver { NotificationCenter.default.removeObserver(dayChangeObserver) }
     }
 
     var homeYears: [YearGroup] {
@@ -72,7 +80,7 @@ final class AppModel: ObservableObject {
 
     func start() async {
         if let message = try? await shared.start() { show(message) }
-        if theatreEnabled, let message = try? await shared.startShows() { show(message) }
+        if theatreEnabled, let message = try? await shared.startShows() { pendingShowsMessage = message }
     }
 
     // MARK: Theatre
@@ -99,6 +107,19 @@ final class AppModel: ObservableObject {
 
     func setStatus(_ status: ShowStatus?, for show: Show) {
         shared.setShowStatus(show: show, status: status)
+    }
+
+    func showPendingShowsMessage() {
+        guard let message = pendingShowsMessage else { return }
+        pendingShowsMessage = nil
+        show(message)
+    }
+
+    var showFiltersActive: Bool { likelyToWatchOnly || !hiddenVenues.isEmpty }
+
+    func clearShowFilters() {
+        likelyToWatchOnly = false
+        hiddenVenues = []
     }
 
     func refreshShows() async {

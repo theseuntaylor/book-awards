@@ -19,7 +19,7 @@ struct VenueFilterMenu: View {
         .accessibilityLabel("Filter shows")
     }
 
-    private var filtering: Bool { model.likelyToWatchOnly || !model.hiddenVenues.isEmpty }
+    private var filtering: Bool { model.showFiltersActive }
 
     private func shown(_ venue: String) -> Binding<Bool> {
         Binding(

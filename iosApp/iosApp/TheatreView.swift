@@ -4,6 +4,7 @@ import ComposeApp
 /// Upcoming London theatre, with the curated picks first, then on now, opening in the next month, and later.
 struct TheatreView: View {
     @EnvironmentObject private var model: AppModel
+    @State private var onScreen = false
 
     var body: some View {
         NavigationStack {
@@ -13,10 +14,19 @@ struct TheatreView: View {
                 } else if model.theatreSections.isEmpty {
                     // A scroll view so pull to refresh still works on an empty list.
                     ScrollView {
-                        Text("No shows listed right now")
-                            .foregroundStyle(.secondary)
-                            .padding(.top, 32)
-                            .frame(maxWidth: .infinity)
+                        VStack(spacing: 12) {
+                            if model.theatreVenues.isEmpty {
+                                Text("No shows listed right now")
+                                    .foregroundStyle(.secondary)
+                            } else {
+                                // The shows are there; the filters hid them all.
+                                Text("No shows match your filters")
+                                    .foregroundStyle(.secondary)
+                                Button("Clear filters") { model.clearShowFilters() }
+                            }
+                        }
+                        .padding(.top, 32)
+                        .frame(maxWidth: .infinity)
                     }
                 } else {
                     List {
@@ -47,6 +57,14 @@ struct TheatreView: View {
                 }
             }
             .navigationDestination(for: Show.self) { ShowView(show: $0) }
+            .onAppear {
+                onScreen = true
+                model.showPendingShowsMessage()
+            }
+            .onDisappear { onScreen = false }
+            .onChange(of: model.pendingShowsMessage) { _ in
+                if onScreen { model.showPendingShowsMessage() }
+            }
         }
     }
 }
