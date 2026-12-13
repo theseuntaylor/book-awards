@@ -284,6 +284,7 @@ e2e/library.sh             # Home shows only recent years; Library shelves scrol
 e2e/shows-pipeline.sh      # theatre: unit tests, then a live run of every source, checking what would publish
 e2e/theatre.sh [serial]    # Theatre tab: picks first, sections, ended runs hidden, Likely to watch tag and filter, West End grouping, venue filter, status, reminders, booking link; then nothing of it with the flag off
 e2e/ios.sh [udid]          # iOS: the same journeys on a simulator via XCUITest, Theatre on served test shows (-showsDataUrl, Debug only), then no Theatre tab with the flag off; screenshots exported
+e2e/award-sections.sh android|ios <device>  # Maestro (.maestro/award-sections*.yaml): Home's award headings per year, in order, none left empty by the filter; JUnit reports and screenshots saved
 ```
 
 `theatre.sh` and `ios.sh` set the theatre flag themselves, on and then off, whatever your own setting is.

@@ -3,6 +3,7 @@ package com.theseuntaylor.bookawards.ios
 import com.theseuntaylor.bookawards.AppDependencies
 import com.theseuntaylor.bookawards.FeatureFlags
 import com.theseuntaylor.bookawards.data.Award
+import com.theseuntaylor.bookawards.data.AwardGroup
 import com.theseuntaylor.bookawards.data.BookInfo
 import com.theseuntaylor.bookawards.data.Nomination
 import com.theseuntaylor.bookawards.data.ReadingStatus
@@ -13,6 +14,7 @@ import com.theseuntaylor.bookawards.data.currentYear
 import com.theseuntaylor.bookawards.data.filterByAwards
 import com.theseuntaylor.bookawards.data.forHome
 import com.theseuntaylor.bookawards.data.forLibrary
+import com.theseuntaylor.bookawards.data.groupByAward
 import com.theseuntaylor.bookawards.data.launchMessage
 import com.theseuntaylor.bookawards.data.message
 import com.theseuntaylor.bookawards.data.nominationsForBook
@@ -34,7 +36,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 
-data class YearGroup(val year: Int, val nominations: List<Nomination>)
+data class YearGroup(val year: Int, val nominations: List<Nomination>) {
+    /** The year's books under one heading per award, in the list's order. */
+    val awards: List<AwardGroup> get() = nominations.groupByAward()
+}
 
 class Subscription internal constructor(private val job: Job) {
     fun cancel() = job.cancel()

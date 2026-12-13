@@ -15,9 +15,12 @@ struct HomeView: View {
                     List {
                         ForEach(model.homeYears, id: \.year) { group in
                             Section {
-                                ForEach(group.nominations, id: \.self) { nomination in
-                                    NavigationLink(value: nomination) {
-                                        NominationRow(nomination: nomination, readingStatus: model.readingStatus(of: nomination))
+                                ForEach(group.awards, id: \.award) { awardGroup in
+                                    AwardHeading(award: awardGroup.award)
+                                    ForEach(awardGroup.nominations, id: \.self) { nomination in
+                                        NavigationLink(value: nomination) {
+                                            NominationRow(nomination: nomination, readingStatus: model.readingStatus(of: nomination))
+                                        }
                                     }
                                 }
                             } header: {

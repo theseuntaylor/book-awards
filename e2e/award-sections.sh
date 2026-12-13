@@ -37,12 +37,11 @@ case $PLATFORM in
         "${ANDROID_HOME:?set ANDROID_HOME}/platform-tools/adb" -s "$DEVICE" shell am force-stop com.android.cli.interact.instrumentation
         ;;
     ios)
-        (cd iosApp && xcodegen generate --quiet)
         xcodebuild build -project iosApp/iosApp.xcodeproj -scheme iosAppE2E \
-            -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$OUT/build" -quiet >"$OUT/xcodebuild.log" 2>&1 \
+            -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath iosApp/build/e2e -quiet >"$OUT/xcodebuild.log" 2>&1 \
             || fail "the iOS build failed; see $OUT/xcodebuild.log"
         xcrun simctl boot "$DEVICE" 2>/dev/null || true
-        xcrun simctl install "$DEVICE" "$(find "$OUT/build/Build/Products" -maxdepth 2 -name '*.app' ! -name '*Runner*' | head -1)"
+        xcrun simctl install "$DEVICE" "$(find iosApp/build/e2e/Build/Products -maxdepth 2 -name '*.app' ! -name '*Runner*' | head -1)"
         ;;
     *) fail "unknown platform $PLATFORM" ;;
 esac
@@ -64,7 +63,7 @@ def walk(node):
     a = node.get("attributes", {})
     text = a.get("text") or a.get("accessibilityText") or ""
     m = re.findall(r"\d+", a.get("bounds", ""))
-    if text and len(m) == 4:
+    if text and len(m) == 4 and "scroll bar" not in (a.get("accessibilityText") or ""):  # iOS reports its position as text
         labels.append((int(m[1]), int(m[0]), text.strip()))
     for child in node.get("children", []):
         walk(child)

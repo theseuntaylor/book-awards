@@ -10,9 +10,6 @@ struct NominationRow: View {
             BookThumbnail(url: nomination.coverThumbnailUrl)
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(nomination.award.displayName)
-                        .font(.bodyFont(.caption, medium: true))
-                        .foregroundStyle(.secondary)
                     Text(nomination.title)
                     HStack(spacing: 6) {
                         Text(nomination.author)

@@ -31,10 +31,12 @@ appId: com.theseuntaylor.bookawards
     direction: DOWN
     timeout: 30000
 - takeScreenshot: 3-home-pulitzer
-# Back to the top for the wrapper's layout check (the Booker heading, not the filter chip above the list).
-- scrollUntilVisible:
-    element:
-      text: "Booker Prize"
-      below: "20[0-9]{2}"
-    direction: UP
-    timeout: 30000
+# Back to the top for the wrapper's layout check. Swipes, because a pinned year header keeps the next
+# year's Booker heading "below a year" too, so scrolling until one is visible stops too soon.
+- repeat:
+    times: 5
+    commands:
+      - swipe:
+          direction: DOWN
+          duration: 300
+- waitForAnimationToEnd
