@@ -2,13 +2,8 @@ package com.theseuntaylor.bookawards.data
 
 import com.theseuntaylor.bookawards.resources.Res
 import kotlin.time.Clock
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
-import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.atStartOfDayIn
-import kotlinx.datetime.plus
 import kotlinx.datetime.todayIn
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -54,10 +49,3 @@ fun parseShows(text: String): ShowsData {
 suspend fun loadBundledShowsText(): String = Res.readBytes("files/shows.json").decodeToString()
 
 fun today(): LocalDate = Clock.System.todayIn(TimeZone.currentSystemDefault())
-
-/** How long until local midnight (plus a second, to land safely in the new day), for lists left open overnight. */
-fun timeUntilTomorrow(): Duration {
-    val zone = TimeZone.currentSystemDefault()
-    val now = Clock.System.now()
-    return Clock.System.todayIn(zone).plus(DatePeriod(days = 1)).atStartOfDayIn(zone) - now + 1.seconds
-}

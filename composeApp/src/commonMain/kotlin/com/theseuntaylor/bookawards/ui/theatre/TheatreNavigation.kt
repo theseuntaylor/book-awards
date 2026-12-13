@@ -20,11 +20,11 @@ import com.theseuntaylor.bookawards.data.Show
 import com.theseuntaylor.bookawards.data.ShowStatus
 import com.theseuntaylor.bookawards.data.showsLaunchMessage
 import com.theseuntaylor.bookawards.data.showsMessage
-import com.theseuntaylor.bookawards.data.timeUntilTomorrow
 import com.theseuntaylor.bookawards.data.today
 import com.theseuntaylor.bookawards.notifications.ShowRemindersState
 import com.theseuntaylor.bookawards.notifications.rememberShowReminders
 import com.theseuntaylor.bookawards.rememberDataRefresh
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 
@@ -43,7 +43,7 @@ class TheatreState internal constructor(
 ) {
     val shows by shows
     val statuses by statuses
-    /** Moved on at midnight by [rememberTheatreState], so a list left open overnight stays right. */
+    /** Moved on after midnight by [rememberTheatreState], so a list left open overnight stays right. */
     var today by mutableStateOf(today())
         internal set
     var hiddenVenues by mutableStateOf(emptySet<String>())
@@ -64,10 +64,13 @@ fun rememberTheatreState(snackbarHostState: SnackbarHostState): TheatreState {
     val refresh = rememberDataRefresh(store, snackbarHostState, { it.showsMessage() }, { it.showsLaunchMessage() }, holdLaunchMessage = true)
     val reminders = rememberShowReminders(snackbarHostState, shows.value, statuses.value)
     val state = remember(shows, statuses, refresh, reminders) { TheatreState(shows, statuses, refresh, reminders) }
+    // Checked every minute rather than with one delay until midnight: delays pause while the phone sleeps, so a
+    // long one could land hours late, while this catches up within a minute of waking.
     LaunchedEffect(state) {
         while (true) {
-            delay(timeUntilTomorrow())
-            state.today = today()
+            delay(1.minutes)
+            val now = today()
+            if (now != state.today) state.today = now
         }
     }
     return state
