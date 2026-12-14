@@ -97,7 +97,9 @@ wait_for() {
 scroll_to() {
     for _ in $(seq 1 "$2"); do
         labels | grep -qE "$1" && return 0
-        adb shell input swipe 540 1800 540 700 400
+        # Slow enough not to fling: a fling can carry the list past the label between looks, or move it
+        # after the look and before the tap.
+        adb shell input swipe 540 1700 540 900 1000
         sleep 1
     done
     return 1
