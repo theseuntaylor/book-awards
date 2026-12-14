@@ -1,0 +1,1780 @@
+{
+  "generatedAt": "2026-12-11T18:24:40.605Z",
+  "shows": [
+    {
+      "id": "bush:attention",
+      "title": "ATTENTION",
+      "credits": "Co-created by Jules Head and Georgia Bruce",
+      "venue": "Bush Theatre (Studio)",
+      "endDate": "2026-12-23",
+      "url": "https://www.bushtheatre.co.uk/event/attention/",
+      "imageUrl": "https://www.bushtheatre.co.uk/wp-content/uploads/2026/10/BushTheatre_Attention_DigitalRollout_CloseUp_Website_1920x1080px-900x600.jpg",
+      "startDate": null
+    },
+    {
+      "id": "bush:global-majority",
+      "title": "Global Majority",
+      "credits": "By Chris Fung",
+      "venue": "Bush Theatre (Holloway Theatre)",
+      "endDate": "2027-01-16",
+      "url": "https://www.bushtheatre.co.uk/event/global-majority/",
+      "imageUrl": "https://www.bushtheatre.co.uk/wp-content/uploads/2026/06/BushTheatre_GlobalMajority_DigitalRollout_CloseUp_Website_1920x1080px-900x600.jpg",
+      "startDate": null
+    },
+    {
+      "id": "olt:the-mousetrap-92715",
+      "title": "The Mousetrap",
+      "venue": "St Martin's Theatre",
+      "startDate": "1952-11-25",
+      "endDate": "2027-07-17",
+      "url": "https://officiallondontheatre.com/show/the-mousetrap-92715/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2008/04/MT-SEPT26-SOLT-1200x600px-copy.jpg",
+      "description": "The Mousetrap at St Martin's Theatre is a production of one of Agatha Christie's most chilling novels. Book tickets today from Official London Theatre!"
+    },
+    {
+      "id": "olt:the-phantom-of-the-opera-98504",
+      "title": "Phantom Of The Opera",
+      "venue": "His Majesty’s Theatre",
+      "startDate": "1986-10-09",
+      "endDate": "2027-10-02",
+      "url": "https://officiallondontheatre.com/show/the-phantom-of-the-opera-98504/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2008/04/SOLT_1200x600-A_AW.jpg",
+      "description": "The world-renowned & haunting Phantom Of The Opera Musical, is on sale for His Majesty's Theatre. Buy tickets now on Official London Theatre."
+    },
+    {
+      "id": "olt:disneys-the-lion-king-92712",
+      "title": "Disney’s The Lion King",
+      "venue": "Lyceum Theatre",
+      "startDate": "1999-09-24",
+      "endDate": "2027-12-19",
+      "url": "https://officiallondontheatre.com/show/disneys-the-lion-king-92712/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2008/04/1200-x-600-1.jpg",
+      "description": "One of the West End's longest-running shows, the musical of Disney's The Lion King is at the Lyceum Theatre. Buy The Lion King Musical London tickets now."
+    },
+    {
+      "id": "olt:les-miserables-76782",
+      "title": "Les Misérables",
+      "venue": "Sondheim Theatre",
+      "startDate": "2004-04-03",
+      "endDate": "2027-10-02",
+      "url": "https://officiallondontheatre.com/show/les-miserables-76782/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2008/04/MIS_Updated-Ticket-Agent_1200x600_1_AW-2-1.jpg",
+      "description": "Get the world's longest-running musical, Les Misérables tickets on sale for the Sondheim Theatre. Buy Les Misérables musical tickets online today."
+    },
+    {
+      "id": "olt:wicked-73606",
+      "title": "Wicked",
+      "venue": "Apollo Victoria Theatre",
+      "startDate": "2006-09-07",
+      "endDate": "2027-05-30",
+      "url": "https://officiallondontheatre.com/show/wicked-73606/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2008/04/Wicked-2025-10-TKTSBanner-600x1200-56210SA-Vis2-1-1-1.jpg",
+      "description": "Based on The Wonderful Wizard of Oz, shop Wicked tickets for the Apollo Victoria Theatre. Shop the musical Wicked tickets online now with OLT."
+    },
+    {
+      "id": "olt:matilda-the-musical-116048",
+      "title": "Matilda The Musical",
+      "venue": "Cambridge Theatre",
+      "startDate": "2011-10-25",
+      "endDate": "2027-09-05",
+      "url": "https://officiallondontheatre.com/show/matilda-the-musical-116048/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2011/05/1200-x-600-1.png",
+      "description": "Based on Roald Dahl's novel, the award-winning musical Matilda, London tickets on sale for the Cambridge Theatre. Shop Matilda tickets with OLT."
+    },
+    {
+      "id": "olt:mamma-mia-148257",
+      "title": "Mamma Mia!",
+      "venue": "Novello Theatre",
+      "startDate": "2012-09-06",
+      "endDate": "2027-10-02",
+      "url": "https://officiallondontheatre.com/show/mamma-mia-148257/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2012/07/MM-2026-10-xmas26-jetski-BB-63101SGA-SOLT-1200x600-1.jpg",
+      "description": "After two decades, the Mamma Mia musical is still one of the West End's most loved shows. Book Mamma Mia tickets today to enjoy this classic Abba tribute."
+    },
+    {
+      "id": "olt:the-book-of-mormon-157833",
+      "title": "The Book Of Mormon",
+      "venue": "Prince of Wales Theatre",
+      "startDate": "2013-02-25",
+      "endDate": "2027-04-17",
+      "url": "https://officiallondontheatre.com/show/the-book-of-mormon-157833/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2012/10/679593575-bom_nov24_solt_socialassets_saleslisting_1200x600-2-1.jpg",
+      "description": "Written by Trey Parker & Matt Stone the Book of Mormon musical takes pops at everything! Reserve The Book Of Mormon tickets today for a show like no other."
+    },
+    {
+      "id": "olt:the-play-that-goes-wrong-228430",
+      "title": "The Play That Goes Wrong",
+      "venue": "Duchess Theatre",
+      "startDate": "2014-09-03",
+      "endDate": "2028-01-30",
+      "url": "https://officiallondontheatre.com/show/the-play-that-goes-wrong-228430/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2014/05/PT26078_OLT_1200x600pxls.jpg",
+      "description": "The Play That Goes Wrong London features riotous escapades and a laugh a minute. Get your The Play That Goes Wrong Tickets now for a night of fun."
+    },
+    {
+      "id": "olt:harry-potter-and-the-cursed-child-tickets-347931",
+      "title": "Harry Potter And The Cursed Child",
+      "venue": "Palace Theatre",
+      "startDate": "2016-06-07",
+      "endDate": "2027-09-05",
+      "url": "https://officiallondontheatre.com/show/harry-potter-and-the-cursed-child-tickets-347931/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/HP-1200x600-1.jpg",
+      "description": "It was always difficult being Harry Potter and it isn’t much easier now that he is an overworked employee of the Ministry of Magic, a husband and father."
+    },
+    {
+      "id": "olt:witness-for-the-prosecution-397188",
+      "title": "Witness For The Prosecution",
+      "venue": "London County Hall",
+      "startDate": "2017-10-04",
+      "endDate": "2027-09-19",
+      "url": "https://officiallondontheatre.com/show/witness-for-the-prosecution-397188/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2017/06/8320_116_WFTP_OLT_1200x600px.jpg",
+      "description": "Looking for Agatha Christie Theatre tickets? Reserve your tickets for Witness For The Prosecution - a gripping courtroom drama - at OLT today."
+    },
+    {
+      "id": "olt:hamilton-tickets-366811",
+      "title": "Hamilton",
+      "venue": "Victoria Palace Theatre",
+      "startDate": "2017-12-06",
+      "endDate": "2027-10-02",
+      "url": "https://officiallondontheatre.com/show/hamilton-tickets-366811/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2016/06/Hamilton_p7wpox-1-1.jpg",
+      "description": "See this award-winning musical based on America's founding father Alexander Hamilton's life. Buy Hamilton tickets for the Victoria Palace Theatre now."
+    },
+    {
+      "id": "olt:magic-mike-live-111418847",
+      "title": "Magic Mike Live",
+      "venue": "Hippodrome Casino",
+      "startDate": "2018-11-28",
+      "endDate": "2028-01-02",
+      "url": "https://officiallondontheatre.com/show/magic-mike-live-111418847/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2019/07/MML-202602-BBs-SOLT-1200x600-2.jpg",
+      "description": "Magic Mike Live at the Hippodrome Casino offers a night like no other. Magic Mike Live London promises a show that has it all, so grab your tickets now!"
+    },
+    {
+      "id": "olt:six-vaudeville-theatre-111428236",
+      "title": "Six",
+      "venue": "Vaudeville Theatre",
+      "startDate": "2021-09-27",
+      "endDate": "2027-11-28",
+      "url": "https://officiallondontheatre.com/show/six-vaudeville-theatre-111428236/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2021/07/SIX26045_SOLT_1200x600pxls.jpg",
+      "description": "The crowning glory of the West End, Broadway and beyond, history is about to get over-throne in the homegrown hit musical sensation, Six!"
+    },
+    {
+      "id": "olt:moulin-rouge-the-musical-tickets-111421793",
+      "title": "Moulin Rouge! The Musical",
+      "venue": "Piccadilly Theatre",
+      "startDate": "2021-11-12",
+      "endDate": "2027-07-03",
+      "url": "https://officiallondontheatre.com/show/moulin-rouge-the-musical-tickets-111421793/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2020/02/MR-JAN25-BBs-SOLT-1200x600-2.jpg",
+      "description": "Looking for Moulin Rouge The Musical tickets? Make reservations for Moulin Rouge! The Musical to enjoy this much-loved show while it's playing in London."
+    },
+    {
+      "id": "olt:cabaret-111429752",
+      "title": "Cabaret",
+      "venue": "Playhouse Theatre",
+      "startDate": "2021-11-15",
+      "endDate": "2028-04-01",
+      "url": "https://officiallondontheatre.com/show/cabaret-111429752/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2021/11/1200x600-2-1.jpg",
+      "description": "Cabaret at the Kit Cat Club at the Playhouse Theatre is one of London's most talked about shows. Buy tickets for Cabaret and enjoy this legendary musical."
+    },
+    {
+      "id": "olt:operation-mincemeat-111449209",
+      "title": "Operation Mincemeat",
+      "venue": "Fortune Theatre",
+      "startDate": "2023-05-09",
+      "endDate": "2027-05-29",
+      "url": "https://officiallondontheatre.com/show/operation-mincemeat-111449209/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2025/05/operation-mincemeat-2-1.jpg",
+      "description": "Operation Mincemeat is the fast-paced, hilarious and unbelievable true story of the twisted secret mission that won us World War II."
+    },
+    {
+      "id": "olt:showstopper-111424735",
+      "title": "Showstopper! The Improvised Musical",
+      "venue": "Cambridge Theatre",
+      "startDate": "2023-05-19",
+      "endDate": "2027-07-26",
+      "url": "https://officiallondontheatre.com/show/showstopper-111424735/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2020/10/1200x600_osh9mo-1-1.jpg",
+      "description": "A brand-new musical comedy is created live in front of your very eyes at each performance of this multi award-winning show."
+    },
+    {
+      "id": "olt:stranger-things-first-shadow-111441218",
+      "title": "Stranger Things: The First Shadow",
+      "venue": "Phoenix Theatre",
+      "startDate": "2023-11-17",
+      "endDate": "2026-12-23",
+      "url": "https://officiallondontheatre.com/show/stranger-things-first-shadow-111441218/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2023/06/PRJONE26_Q4_008_SOLT-1200x600_AW.jpg",
+      "description": "This gripping new adventure will take you right back to the beginning of the Stranger Things story – and may hold the key to the end. Tickets now on sale."
+    },
+    {
+      "id": "olt:hadestown-111440588",
+      "title": "Hadestown",
+      "venue": "Lyric Theatre",
+      "startDate": "2024-02-10",
+      "endDate": "2027-12-12",
+      "url": "https://officiallondontheatre.com/show/hadestown-111440588/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2023/08/1200-x-600.jpg",
+      "description": "Welcome to Hadestown, where a song can change your fate. Buy tickets on Official London Theatre for the West End premiere of Hadestown."
+    },
+    {
+      "id": "olt:come-alive-111446665",
+      "title": "Come Alive! The Greatest Showman Circus Spectacular",
+      "venue": "Empress Museum, Earls Court, SW6 1TT",
+      "startDate": "2024-09-23",
+      "endDate": "2027-08-29",
+      "url": "https://officiallondontheatre.com/show/come-alive-111446665/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2024/10/Come_Alive_1200x600_dapybu-2-1.jpg",
+      "description": "A spectacular show where circus meets musical theatre in this brand-new live event inspired by the 20th Century Fox Motion Picture."
+    },
+    {
+      "id": "olt:devil-wears-prada-111442287",
+      "title": "The Devil Wears Prada",
+      "venue": "Dominion Theatre",
+      "startDate": "2024-10-24",
+      "endDate": "2027-09-25",
+      "url": "https://officiallondontheatre.com/show/devil-wears-prada-111442287/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2023/09/DWP-2026-10-TeriHatcherMiranda-BBs-SOLT-1200x600-1.jpg",
+      "description": "The catwalk is out for the launch of The Devil Wears Prada, a new musical, based on the blockbuster film and bestselling novel. Tickets on sale now."
+    },
+    {
+      "id": "olt:titanique-111446286",
+      "title": "Titaníque",
+      "venue": "Criterion Theatre",
+      "startDate": "2024-12-09",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/titanique-111446286/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2024/09/TQE516-AgentClosingAsset-1200x600-1.jpg",
+      "description": "When the music of Céline Dion collides with Oscar-winning film Titanic, you get Titaníque, in this hysterical musical fantasia."
+    },
+    {
+      "id": "olt:oliver-111446304",
+      "title": "Oliver!",
+      "venue": "Gielgud Theatre",
+      "startDate": "2024-12-14",
+      "endDate": "2027-03-14",
+      "url": "https://officiallondontheatre.com/show/oliver-111446304/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2024/09/Oliver-1200x600-1.jpg",
+      "description": "The Olivier, Tony and Oscar-winning masterpiece vividly brings to life Dickens’ ever-popular story of the boy who asked for more."
+    },
+    {
+      "id": "olt:neighbour-totoro-tickets-111433417",
+      "title": "My Neighbour Totoro",
+      "venue": "Gillian Lynne Theatre",
+      "startDate": "2025-03-08",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/neighbour-totoro-tickets-111433417/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2022/04/MNT-202609-Ends3Jan-SOLT-1200x600-1.jpg",
+      "description": "Experience the enchanting tale of My Neighbour Totoro at Gillian Lynne Theatre! Don't miss this theatrical event. Book now for an unforgettable journey!"
+    },
+    {
+      "id": "olt:austentatious-improvised-jane-austen-novel-111436863",
+      "title": "Austentatious: An Improvised Jane Austen Novel",
+      "venue": "Vaudeville Theatre",
+      "startDate": "2025-03-24",
+      "endDate": "2027-07-05",
+      "url": "https://officiallondontheatre.com/show/austentatious-improvised-jane-austen-novel-111436863/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2022/09/S_T_Aust_Official_Ldn_NEW_IMAGE_1200x600_ptysfq-1-1.jpg",
+      "description": "Austentatious is an improvised Jane Austen novel and a smash-hit comedy to boot. Book Austentatious London tickets today for a night of historical comedy."
+    },
+    {
+      "id": "olt:paddington-musical-111449012",
+      "title": "Paddington The Musical",
+      "venue": "Savoy Theatre",
+      "startDate": "2025-11-01",
+      "endDate": "2028-02-13",
+      "url": "https://officiallondontheatre.com/show/paddington-musical-111449012/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/01/SOLT__1200x600.jpg",
+      "description": "Paddington The Musical is jam-packed with irresistible songs, dazzling choreography – and of course, marmalade sandwiches."
+    },
+    {
+      "id": "olt:the-hunger-games-on-stage-111466358",
+      "title": "The Hunger Games: On Stage",
+      "venue": "Troubadour Canary Wharf Theatre",
+      "startDate": "2025-11-10",
+      "endDate": "2027-03-28",
+      "url": "https://officiallondontheatre.com/show/the-hunger-games-on-stage-111466358/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2025/11/THG_OLT-DIGI-ASSETS_NOV25_1200x600-1.jpg",
+      "description": "Follow the journey of fearless heroine Katniss Everdeen as she defies the odds in this gripping tale of courage, hope and unbreakable human spirit."
+    },
+    {
+      "id": "olt:oh-mary-111465023",
+      "title": "Oh, Mary!",
+      "venue": "Trafalgar Theatre",
+      "startDate": "2025-12-03",
+      "endDate": "2027-06-05",
+      "url": "https://officiallondontheatre.com/show/oh-mary-111465023/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2025/10/Oh-Mary-1.jpeg",
+      "description": "Oh, Mary! is an uproariously dark comedy about a miserable, suffocated Mary Todd Lincoln in the weeks leading up to Abraham Lincoln’s assassination. Unrequited yearning, alcoholism, and suppressed desires abound in this 80-minute one-act play that finally examines the forgotten life and dreams of M…"
+    },
+    {
+      "id": "olt:paranormal-activity-111466203",
+      "title": "Paranormal Activity",
+      "venue": "Ambassadors Theatre",
+      "startDate": "2025-12-05",
+      "endDate": "2027-06-05",
+      "url": "https://officiallondontheatre.com/show/paranormal-activity-111466203/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2025/11/MM_PA_2025032_SOLT_Digital_1200x600-500kb-1.jpg",
+      "description": "James and Lou move from Chicago to London to escape their past, but they soon discover that places aren’t haunted, people are…"
+    },
+    {
+      "id": "olt:avenue-q-111466206",
+      "title": "Avenue Q",
+      "venue": "Shaftesbury Theatre",
+      "startDate": "2026-03-20",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/avenue-q-111466206/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2025/11/8782_02_AveQ_SOLT_1200x600px_OPT3.jpg",
+      "description": "Irreverent and irresistible, Avenue Q is the mischievous and charming musical full of infectious songs and loveable characters that will leave you smiling for days."
+    },
+    {
+      "id": "olt:beetlejuice-the-musical-111465049",
+      "title": "Beetlejuice The Musical",
+      "venue": "Prince Edward Theatre",
+      "startDate": "2026-05-20",
+      "endDate": "2027-01-02",
+      "url": "https://officiallondontheatre.com/show/beetlejuice-the-musical-111465049/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2025/09/BJ-2026-09-bb-NewCreative-62401SGA-SOLT-1200x600-1.jpg",
+      "description": "Meet Lydia Deetz, a strange and unusual teenager sharing her home with a pair of newly-deads and the demonic ghost with the most, Beetlejuice. He's dead trouble, but if you really want to feel alive, just say his name three times…"
+    },
+    {
+      "id": "olt:sinatra-the-musical-111469026",
+      "title": "Sinatra The Musical",
+      "venue": "Aldwych Theatre",
+      "startDate": "2026-06-03",
+      "endDate": "2027-04-10",
+      "url": "https://officiallondontheatre.com/show/sinatra-the-musical-111469026/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/02/SIN26_Q3_010_Post-Opening-Tickets-Agent-buttons_SOLT_1200x600px_AW.jpg",
+      "description": "It is New Year’s Eve, 1942, and a skinny 27-year-old Italian-American singer is about to step onto the stage of New York City’s Paramount Theatre and give a performance that will change music history. But as Frank Sinatra’s voice captures a nation, his heart is torn between his wife, Nancy, and mov…"
+    },
+    {
+      "id": "olt:the-standard-of-living-111474083",
+      "title": "The Standard Of Living",
+      "venue": "Theatre Royal Haymarket",
+      "startDate": "2026-09-21",
+      "endDate": "2026-12-12",
+      "url": "https://officiallondontheatre.com/show/the-standard-of-living-111474083/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/TSOL26_Q3_007_New-concept-ticket-agent-buttons_SOLT_1200x600_AW.jpg",
+      "description": "The Standard Of Living is a thrilling, funny and deeply moving portrait of a man who dared to imagine something better."
+    },
+    {
+      "id": "olt:hay-fever-111474197",
+      "title": "Hay Fever",
+      "venue": "Wyndham's Theatre",
+      "startDate": "2026-09-22",
+      "endDate": "2026-12-12",
+      "url": "https://officiallondontheatre.com/show/hay-fever-111474197/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/8677_07_HF_OLT_1200x600.jpg",
+      "description": "Last year, Judith retired from her life-on-stage. Already, she misses the applause."
+    },
+    {
+      "id": "olt:into-the-woods-111473840",
+      "title": "Into The Woods",
+      "venue": "Noël Coward Theatre",
+      "startDate": "2026-09-22",
+      "endDate": "2027-01-09",
+      "url": "https://officiallondontheatre.com/show/into-the-woods-111473840/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/ITW26_Q3_036_Updated-ticket-buttons_SOLT_1200x600px_AW.jpg",
+      "description": "We all know how the story begins. But what happens after it ends?"
+    },
+    {
+      "id": "olt:rent-111473523",
+      "title": "Rent",
+      "venue": "The Tom Stoppard Theatre",
+      "startDate": "2026-09-26",
+      "endDate": "2027-09-04",
+      "url": "https://officiallondontheatre.com/show/rent-111473523/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/05/6a0740e541c80e555922bed5_RENT_ATG_ON-SALE-ASSETS-MAY26_1920x1080-TITLE-TREATMENT.jpg",
+      "description": "Thirty years after it redefined musical theatre, Jonathan Larson‘s groundbreaking musical RENT bursts back onto the West End at the Duke of York’s Theatre in a bold new production directed by Luke Sheppard (& Juliet, Paddington The Musical) and starring Gaten Matarazzo (Stranger Things) as Mark…"
+    },
+    {
+      "id": "olt:the-cherry-orchard-111472380",
+      "title": "The Cherry Orchard",
+      "venue": "Harold Pinter Theatre",
+      "startDate": "2026-10-03",
+      "endDate": "2027-01-09",
+      "url": "https://officiallondontheatre.com/show/the-cherry-orchard-111472380/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/04/TCO26_Q3_004_1200x600px_AW.jpg",
+      "description": "When Lyubov Ranevskaya (Kristin Scott Thomas) returns to her childhood estate after years abroad, she finds her family home and beloved cherry orchard under threat."
+    },
+    {
+      "id": "olt:derren-brown-only-human-111474491",
+      "title": "Derren Brown: Only Human",
+      "venue": "Apollo Theatre",
+      "startDate": "2026-10-10",
+      "endDate": "2027-01-30",
+      "url": "https://officiallondontheatre.com/show/derren-brown-only-human-111474491/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/Derren-Brown_-Only-Human-1200x600-Mark-Nolan.jpg",
+      "description": "Derren Brown's new live show of mind-reading and psychological illusion is at the Apollo Theatre until 30 January 2027. Tickets from £28."
+    },
+    {
+      "id": "olt:high-school-musical-111473306",
+      "title": "High School Musical",
+      "venue": "Troubadour Wembley Park Theatre",
+      "startDate": "2026-10-12",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/high-school-musical-111473306/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/05/1200x600_SOLT.jpg",
+      "description": "Join Troy, Gabriella and the students of East High as they navigate first love, friendships and self-discovery, all while juggling classes, basketball games, auditions and the expectations of their peers."
+    },
+    {
+      "id": "olt:the-lives-of-others-111473908",
+      "title": "The Lives Of Others",
+      "venue": "Adelphi Theatre",
+      "startDate": "2026-10-14",
+      "endDate": "2027-01-09",
+      "url": "https://officiallondontheatre.com/show/the-lives-of-others-111473908/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/TLOO26_Q4_029_Post-Opening-Venue-Buttons_1200x600px_AW.jpg",
+      "description": "1984. East Germany. A writer and an actor are placed under state surveillance. From the attic above their apartment, their Stasi man listens for evidence of subversion. But to observe a life is to risk changing your own."
+    },
+    {
+      "id": "olt:jesus-christ-superstar-111470377",
+      "title": "Jesus Christ Superstar",
+      "venue": "Drury Lane, Theatre Royal",
+      "startDate": "2026-10-16",
+      "endDate": "2027-01-09",
+      "url": "https://officiallondontheatre.com/show/jesus-christ-superstar-111470377/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/03/8490_82_JCS_OLT_1200x600.jpg",
+      "description": "The award-winning production of Jesus Christ Superstar comes to the iconic London Palladium this Summer, starring Sam Ryder as Jesus and six star actors sharing the role of King Herod."
+    },
+    {
+      "id": "olt:ceilidh-111474916",
+      "title": "Ceilidh",
+      "venue": "Shoreditch Town Hall",
+      "startDate": "2026-10-22",
+      "endDate": "2027-02-28",
+      "url": "https://officiallondontheatre.com/show/ceilidh-111474916/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/07/Ceilidh_SOLT_1200x600.png",
+      "description": "Ceilidh is a brand new musical that invites you to step into the heart of one of Scotland's oldest and most beloved traditions. It’s a gathering of songs, stories and dances, all while sharing a dram or two along the way. Led by a lively caller, you’ll be swept up in a whirlwind of music and memor…"
+    },
+    {
+      "id": "olt:room-broom-111445705",
+      "title": "Room On The Broom",
+      "venue": "Lyric Theatre",
+      "startDate": "2026-10-27",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/room-broom-111445705/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2024/07/ROTB_OLT_1200x600px.jpg",
+      "description": "The witch and her cat are travelling on their broomstick when they pick up some hitch-hikers. But this broomstick’s not meant for five!"
+    },
+    {
+      "id": "olt:speculations-111477147",
+      "title": "Speculations",
+      "venue": "Marylebone Theatre",
+      "startDate": "2026-10-30",
+      "endDate": "2027-01-17",
+      "url": "https://officiallondontheatre.com/show/speculations-111477147/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/SPECULATIONS-new-artwork_1200-x-600.jpg",
+      "description": "Marilyn Monroe. John F. Kennedy. Lee Harvey Oswald. Three deaths that shook America. One woman who refused to stop asking questions."
+    },
+    {
+      "id": "olt:tosca-111473033",
+      "title": "Tosca",
+      "venue": "London Coliseum",
+      "startDate": "2026-10-30",
+      "endDate": "2026-12-11",
+      "url": "https://officiallondontheatre.com/show/tosca-111473033/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/05/1200x600_tosca.jpg",
+      "description": "Puccini’s classic thriller unfolds in a world of desire, fear and resistance, where nothing feels safe and every choice has consequences."
+    },
+    {
+      "id": "olt:julius-caesar-111474968",
+      "title": "Julius Caesar",
+      "venue": "Sam Wanamaker Playhouse",
+      "startDate": "2026-11-06",
+      "endDate": "2027-02-14",
+      "url": "https://officiallondontheatre.com/show/julius-caesar-111474968/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/07/SeeTickets_1200x600_Globe_JuliusCaesar.jpg",
+      "description": "Take your place as a citizen of Rome, and experience Shakespeare’s epic thriller Julius Caesar in the intimate, candlelit Sam Wanamaker Playhouse."
+    },
+    {
+      "id": "almeida:desire-under-the-elms",
+      "title": "Desire Under the Elms",
+      "venue": "Almeida Theatre",
+      "startDate": "2026-11-10",
+      "endDate": "2026-12-23",
+      "url": "https://almeida.co.uk/whats-on/desire-under-the-elms/",
+      "imageUrl": "https://images.almeida.co.uk/uploads/2025/05/DUTE-Website-3.jpg?resize=640%2C400"
+    },
+    {
+      "id": "olt:nine-night-111473746",
+      "title": "Nine Night",
+      "venue": "Kiln Theatre",
+      "startDate": "2026-11-12",
+      "endDate": "2027-01-02",
+      "url": "https://officiallondontheatre.com/show/nine-night-111473746/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/1200x600-11.jpg",
+      "description": "When Gloria passes, her family gathers for the traditional Jamaican Nine Night. As more and more mourners gather bringing rum and curry and complaints, tensions build, and the family must face some uncomfortable truths.",
+      "note": "Natasha Gordon's play about a Jamaican family's Nine Night wake",
+      "likelyToWatch": true
+    },
+    {
+      "id": "olt:pride-111469360",
+      "title": "Pride",
+      "venue": "The Bridge Theatre",
+      "startDate": "2026-11-12",
+      "endDate": "2027-05-08",
+      "url": "https://officiallondontheatre.com/show/pride-111469360/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/02/PRIDE26_Q4_040_Post-Opening-Ticket-Agent-Buttons_SOLT_1200x600.jpg",
+      "description": "Fierce, funny and full of heart, Pride is based on the award-winning film which tells the inspiring true story of two threatened communities coming together."
+    },
+    {
+      "id": "olt:sophies-surprise-christmas-party-111477902",
+      "title": "Sophie’s Surprise Christmas Party",
+      "venue": "Underbelly Boulevard",
+      "startDate": "2026-11-13",
+      "endDate": "2027-01-10",
+      "url": "https://officiallondontheatre.com/show/sophies-surprise-christmas-party-111477902/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/OLT_Sophie_s-Surprise_1200x600px@144dpi.jpg",
+      "description": "Each night, one lucky audience member will be chosen to become Sophie – the guest of honour at the centre of the action. Along the way, expect visits from the craziest Christmas characters you’ve ever seen. The ghosts of Christmas Past, Present and Future will appear, but not as you’ve seen them be…"
+    },
+    {
+      "id": "olt:cinderella-111478903",
+      "title": "Cinderella",
+      "venue": "Lyric Hammersmith",
+      "startDate": "2026-11-14",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/cinderella-111478903/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/CINDERELLA_PressShot_A4_LS_noTT1200X600.jpg",
+      "description": "Written by Joel Horwood and directed by Robin Belfield, expect show-stopping songs, side-splitting comedy, and that classic Lyric twist."
+    },
+    {
+      "id": "olt:club-nvrlnd-111477915",
+      "title": "Club Nvrlnd",
+      "venue": "The Vaults Theatre",
+      "startDate": "2026-11-14",
+      "endDate": "2027-01-31",
+      "url": "https://officiallondontheatre.com/show/club-nvrlnd-111477915/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/CNL012-Agent-Assets-OLT-1200x600-FINAL.jpg",
+      "description": "When runaway bride Wendy Darling stumbles back into Peter's world, she's forced to question everything she thought she wanted. Offered the chance to rewrite her story, Wendy's thrown back into a world of intoxicating fun and reckless adventure. Peter Pan is throwing London’s greatest night out: a …"
+    },
+    {
+      "id": "olt:peter-pan-111468368",
+      "title": "Peter Pan",
+      "venue": "Polka Theatre",
+      "startDate": "2026-11-14",
+      "endDate": "2027-01-24",
+      "url": "https://officiallondontheatre.com/show/peter-pan-111468368/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/01/1200-x-600-PP.jpg",
+      "description": "Join Peter and Wendy on an awfully big adventure in a quest to never grow up. Joined by the mischievous Lost Boys and feisty fairy Tink, can they work together to defeat the formidable Captain James Hook, who’s determined to take Peter’s sword and rule over Neverland once and for all?"
+    },
+    {
+      "id": "olt:santas-first-christmas-111477710",
+      "title": "Santa’s First Christmas",
+      "venue": "Unicorn Theatre",
+      "startDate": "2026-11-14",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/santas-first-christmas-111477710/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/UNICORN_Santas-First-Christmas_1200x600.png",
+      "description": "Santa spends every Christmas Eve spreading joy around the world. He's so busy that he never gets the chance to celebrate himself - but this year his loyal, big-hearted elves are on a mission to give him the best Christmas ever. With a huge tree, lots of tasty treats and plenty of festive cheer, San…"
+    },
+    {
+      "id": "olt:one-day-the-musical-111474125",
+      "title": "One Day – The Musical",
+      "venue": "Garrick Theatre",
+      "startDate": "2026-11-17",
+      "endDate": "2027-03-14",
+      "url": "https://officiallondontheatre.com/show/one-day-the-musical-111474125/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/One-Day-v2-1200-x-600.jpg",
+      "description": "A breathtaking new musical based on the global bestselling novel Emma walks into Dexter’s life on the night of their graduation. One unsuspecting day that changesthem both forever. But where will they be on this day next year? And the year after that? Andevery year that follows? As Em and Dex’s liv…"
+    },
+    {
+      "id": "olt:cinderella-buttons-undone-111476093",
+      "title": "Cinderella: Buttons Undone",
+      "venue": "Charing Cross Theatre",
+      "startDate": "2026-11-21",
+      "endDate": "2027-01-09",
+      "url": "https://officiallondontheatre.com/show/cinderella-buttons-undone-111476093/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/08/SEE_1200x600.png",
+      "description": "Don't miss the hilarious return of London's best alternative Christmas show from award-winning adult panto queens He's Behind You!"
+    },
+    {
+      "id": "stratford-east:robin-hood",
+      "title": "Robin Hood and the Merry Mandem",
+      "venue": "Stratford East",
+      "startDate": "2026-11-21",
+      "endDate": "2027-01-02",
+      "url": "https://www.stratfordeast.com/whats-on/robin-hood/",
+      "imageUrl": "https://images.stratfordeast.com/production/files/2026/Robin-Hood-and-the-Merry-Mandem/Event-Header-1920-x-1440-2.png?w=400&h=300&q=100&auto=format&fit=crop&dm=1790603312&s=ab0090c1769c6476dff41e7b54a9c521",
+      "description": "Family"
+    },
+    {
+      "id": "olt:the-snowman-111476363",
+      "title": "The Snowman",
+      "venue": "Peacock Theatre",
+      "startDate": "2026-11-21",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/the-snowman-111476363/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/08/snowman-1200x600-1.jpg",
+      "description": "Step into your cosiest pyjamas and embrace your inner child with this magical family adventure for the young, and young at heart."
+    },
+    {
+      "id": "olt:dick-whittington-and-his-cat-111476632",
+      "title": "Dick Whittington And His Cat",
+      "venue": "King's Head Theatre",
+      "startDate": "2026-11-22",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/dick-whittington-and-his-cat-111476632/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/DW-1200-x-600-px.png",
+      "description": "Back for its third year, North London’s favourite panto is sure to bring festive cheer for all the family."
+    },
+    {
+      "id": "olt:ebony-scrooge-zoonation-111450058",
+      "title": "Ebony Scrooge",
+      "venue": "Sadler's Wells East",
+      "startDate": "2026-11-24",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/ebony-scrooge-zoonation-111450058/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/07/ebony-scrooge-1200x600-1.jpg",
+      "description": "Ebony Scrooge: ZooNation's hip hop take on A Christmas Carol returns to Sadler's Wells East, 24 Nov–3 Jan. A festive dance treat for ages 7+. Tickets from £18.",
+      "note": "Dannielle 'Rhimes' Lecointe's hip hop Christmas Carol, with music by Mikey J Asante",
+      "likelyToWatch": true
+    },
+    {
+      "id": "olt:sherlock-holmes-and-the-12-days-of-christmas-111477663",
+      "title": "Sherlock Holmes And The 12 Days Of Christmas",
+      "venue": "Alexandra Palace Theatre",
+      "startDate": "2026-11-24",
+      "endDate": "2027-01-17",
+      "url": "https://officiallondontheatre.com/show/sherlock-holmes-and-the-12-days-of-christmas-111477663/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/8741_18_SHERLOCK_Socials_1920x1080_V3-1.jpg",
+      "description": "West End stars are dropping dead in Victorian London. Catch the festive whodunnit at Alexandra Palace Theatre, 24 Nov–17 Jan. Tickets from £21.36."
+    },
+    {
+      "id": "olt:wind-in-the-willows-111477265",
+      "title": "The Wind In The Willows",
+      "venue": "Rose Theatre",
+      "startDate": "2026-11-25",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/wind-in-the-willows-111477265/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/1200x600-1.jpg",
+      "description": "Get cosy, gather round the tree and listen to Mole’s tale - of how four friends saved not only the Wild Wood, but Christmas itself."
+    },
+    {
+      "id": "olt:dick-whittington-adults-only-111476635",
+      "title": "Dick Whittington: Adults Only",
+      "venue": "King's Head Theatre",
+      "startDate": "2026-11-26",
+      "endDate": "2027-01-02",
+      "url": "https://officiallondontheatre.com/show/dick-whittington-adults-only-111476635/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/DW-1200-x-600-px-1.png",
+      "description": "Making a triumphant return for its third year - what story could be better for a naughty panto adventure than that of Dick and his pussycat?"
+    },
+    {
+      "id": "olt:adriana-mater-111473016",
+      "title": "Adriana Mater",
+      "venue": "London Coliseum",
+      "startDate": "2026-11-28",
+      "endDate": "2026-12-12",
+      "url": "https://officiallondontheatre.com/show/adriana-mater-111473016/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/05/1200x600_adriana.jpg",
+      "description": "In a world shaped by war, Kaija Saariaho’s opera, Adriana Mater finds hope where it seems impossible."
+    },
+    {
+      "id": "olt:pinocchio-111475023",
+      "title": "Pinocchio",
+      "venue": "Shakespeare's Globe",
+      "startDate": "2026-11-28",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/pinocchio-111475023/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/07/OLT_1200x600_Globe_Pinocchio_26.jpg",
+      "description": "Dreaming of a life beyond his traditional town, restless maverick Geppetto makes a magical wooden puppet called Pinocchio."
+    },
+    {
+      "id": "olt:matthew-bournes-cinderella-111476743",
+      "title": "Matthew Bourne’s Cinderella",
+      "venue": "Sadler's Wells",
+      "startDate": "2026-12-01",
+      "endDate": "2027-01-17",
+      "url": "https://officiallondontheatre.com/show/matthew-bournes-cinderella-111476743/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/8429_120_CIND_NA_SOLT_1200x600px.jpg",
+      "description": "New Adventures return to Sadler's Wells this Christmas with the 30th Anniversary celebration of one of their most popular and beloved productions."
+    },
+    {
+      "id": "olt:jack-and-the-beanstalk-111477429",
+      "title": "Jack And The Beanstalk",
+      "venue": "Emerald Theatre",
+      "startDate": "2026-12-02",
+      "endDate": "2027-01-10",
+      "url": "https://officiallondontheatre.com/show/jack-and-the-beanstalk-111477429/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/Jack_landscape_plain1200x600.jpg",
+      "description": "Rude, crude and not for prudes (or children!!), this is a very adult, very hilarious, very demure pantomime."
+    },
+    {
+      "id": "olt:miss-bennet-christmas-at-pemberley-111476422",
+      "title": "Miss Bennet: Christmas At Pemberley",
+      "venue": "Park Theatre",
+      "startDate": "2026-12-02",
+      "endDate": "2027-01-10",
+      "url": "https://officiallondontheatre.com/show/miss-bennet-christmas-at-pemberley-111476422/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/08/Miss-Bennet-1200x600-1.png",
+      "description": "This Christmas, return to the world of Pride And Prejudice… but from an entirely different perspective."
+    },
+    {
+      "id": "olt:stick-man-111448268",
+      "title": "Stick Man",
+      "venue": "Bloomsbury Theatre",
+      "startDate": "2026-12-03",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/stick-man-111448268/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2025/03/1200x600-Stick-Man-2.jpg",
+      "description": "Stick Man is back in town! What starts off as a morning jog becomes quite the misadventure for Stick Man."
+    },
+    {
+      "id": "olt:the-little-match-girl-111473713",
+      "title": "The Little Match Girl",
+      "venue": "Wilton's Music Hall",
+      "startDate": "2026-12-03",
+      "endDate": "2027-01-02",
+      "url": "https://officiallondontheatre.com/show/the-little-match-girl-111473713/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/TLMG-OLT-1200x600-1.jpg",
+      "description": "Enter the enchanting world of The Little Match Girl this Christmas in the uniquely stunning setting of Wilton's Music Hall."
+    },
+    {
+      "id": "olt:peppa-pigs-big-family-show-111448875",
+      "title": "Peppa Pig’s Big Family Show!",
+      "venue": "Theatre Royal Haymarket",
+      "startDate": "2026-12-04",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/peppa-pigs-big-family-show-111448875/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2025/04/PPBFS-SOLT-1200x600-1.jpg",
+      "description": "Peppa Pig, Mummy Pig, Daddy Pig & George all need your help to get everything ready for the new arrival. There’s so much to do – will they finish in time?"
+    },
+    {
+      "id": "olt:feeling-afraid-as-if-something-terrible-is-going-to-happen-111479487",
+      "title": "Feeling Afraid As If Something Terrible Is Going To Happen",
+      "venue": "The Other Palace",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-20",
+      "url": "https://officiallondontheatre.com/show/feeling-afraid-as-if-something-terrible-is-going-to-happen-111479487/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/12/FeelingAfraid_OLT_Newsletter_1200x600-2.jpg",
+      "description": "Marcelo Dos Santos‘ Fringe First Award-winning hit returns to London for the first time in three years."
+    },
+    {
+      "id": "olt:potted-panto-111449808",
+      "title": "Potted Panto",
+      "venue": "Apollo Theatre",
+      "startDate": "2026-12-06",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/potted-panto-111449808/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/PottedPanto_1200x600px-1.jpg",
+      "description": "The West End’s longest running pantomime returns to the East End for a third season due to popular demand this Christmas!"
+    },
+    {
+      "id": "olt:yippee-ki-yay-111478466",
+      "title": "Yippee Ki Yay",
+      "venue": "Riverside Studios",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-19",
+      "url": "https://officiallondontheatre.com/show/yippee-ki-yay-111478466/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/YKY-Hero_1200x600px.jpg",
+      "description": "Acclaimed retelling of classic film Die Hard from Richard Marsh."
+    },
+    {
+      "id": "olt:the-smartest-giant-in-town-111473985",
+      "title": "The Smartest Giant In Town",
+      "venue": "St Martin's Theatre",
+      "startDate": "2026-12-09",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/the-smartest-giant-in-town-111473985/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/TSGIT-1200x600-1.jpg",
+      "description": "The Smartest Giant In Town"
+    },
+    {
+      "id": "olt:choir-of-man-tickets-111429032",
+      "title": "The Choir Of Man",
+      "venue": "The Arts at Marble Arch",
+      "startDate": "2026-12-10",
+      "endDate": "2027-02-14",
+      "url": "https://officiallondontheatre.com/show/choir-of-man-tickets-111429032/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/8797_01_COM_1200x600.jpg",
+      "description": "Looking for The Choir Of Man tickets London? Book The Choir Of Man tickets for the best night in your local that you've ever had at London Arts Theatre."
+    },
+    {
+      "id": "royal-court:monument",
+      "title": "Monument",
+      "credits": "Written by Rhys Warrington. Directed by Francesca Goodridge",
+      "venue": "Royal Court Theatre",
+      "startDate": "2026-12-11",
+      "endDate": "2027-01-23",
+      "url": "https://royalcourttheatre.com/events/monument",
+      "imageUrl": "https://royalcourt-theatre.transforms.svdcdn.com/production/2026-Season/MONUMENT_DSC1039.jpg?w=400&h=247&q=100&auto=format&fit=crop&dm=1796916739&s=428564de6defb75c9e97875d44c113cf"
+    },
+    {
+      "id": "royal-court:afronauts",
+      "title": "The Afronauts",
+      "credits": "Written by Ryan Calais Cameron. Co-directed by Ryan Calais Cameron and Monique Touko.",
+      "venue": "Royal Court Theatre",
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-19",
+      "url": "https://royalcourttheatre.com/events/afronauts",
+      "imageUrl": "https://royalcourt-theatre.transforms.svdcdn.com/production/2026-Season/TheAfronauts/Afronauts-PROD-00143.jpg?w=400&h=247&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.4957&fp-y=0.6302&dm=1795000651&s=d3185ead3fec269a962744c6b47f7b08",
+      "note": "Written by Ryan Calais Cameron",
+      "likelyToWatch": true
+    },
+    {
+      "id": "olt:the-animals-come-to-the-table-111474982",
+      "title": "The Animals Come To The Table",
+      "venue": "Sam Wanamaker Playhouse",
+      "startDate": "2026-12-11",
+      "endDate": "2027-01-24",
+      "url": "https://officiallondontheatre.com/show/the-animals-come-to-the-table-111474982/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/07/SeeTickets_1200x600_Globe_TheAnimalsCometotheTable.jpg",
+      "description": "Funny, furious and unsettling, The Animals Come to the Table imagines the moment the earth finally answers back."
+    },
+    {
+      "id": "olt:cirque-alice-111477273",
+      "title": "Cirque Alice",
+      "venue": "Southbank Centre",
+      "startDate": "2026-12-12",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/cirque-alice-111477273/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/CIRQUE_ALICE_2026_SOLT_1200x600_01.png",
+      "description": "Cirque Alice is a joyous acrobatic adventure filled with breathtaking twists, astonishing, gravity-defying feats and unforgettable performances."
+    },
+    {
+      "id": "olt:father-christmas-needs-a-wee-111445732",
+      "title": "Father Christmas Needs A Wee!",
+      "venue": "The Arts at Marble Arch",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-24",
+      "url": "https://officiallondontheatre.com/show/father-christmas-needs-a-wee-111445732/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2024/07/1200w_x_600h_FCNAW_vgxmos-1.jpg",
+      "description": "Book tickets for Father Christmas Needs a Wee! at Arts Theatre, London. A hilarious family musical filled with festive fun & laughter. Get your tickets now!"
+    },
+    {
+      "id": "bush:alt-b-talking-people-matchmakers",
+      "title": "ALT B: Talking People – Matchmakers",
+      "credits": "Talking People",
+      "venue": "Bush Theatre (Holloway Theatre)",
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "url": "https://www.bushtheatre.co.uk/event/alt-b-talking-people-matchmakers/",
+      "imageUrl": "https://www.bushtheatre.co.uk/wp-content/uploads/2026/11/Zhaleh-ALT-B-Website-image-size-900x600.jpg"
+    },
+    {
+      "id": "olt:liza-pulman-and-joestiloe-hooray-for-holly-111478742",
+      "title": "Liza Pulman And Joe Stilgoe: Hooray For Holly",
+      "venue": "Lyric Hammersmith",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-15",
+      "url": "https://officiallondontheatre.com/show/liza-pulman-and-joestiloe-hooray-for-holly-111478742/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/Hooray-for-Holly_1200-x-600.jpg",
+      "description": "Liza Pulman & Joe Stilgoe tear the wrapping off the festive season in a joyous romp through some of the best loved songs of our movie-musical lives."
+    },
+    {
+      "id": "olt:west-end-musical-christmas-111475567",
+      "title": "West End Musical Christmas",
+      "venue": "Lyric Theatre",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-14",
+      "url": "https://officiallondontheatre.com/show/west-end-musical-christmas-111475567/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/07/West-End-Musical-Christmas-1200x600-1.jpg",
+      "description": "The West End’s number one concert series returns to the Lyric Theatre for its biggest and most magical festive celebration yet. This Christmas, a surprise cast of the West End’s biggest stars will take to the stage for an unforgettable evening of music and festive cheer, to get audiences well and t…"
+    },
+    {
+      "id": "royal-court:directors-night-the-afronauts",
+      "title": "The Afronauts - Directors' Night",
+      "venue": "Royal Court Theatre",
+      "startDate": "2026-12-15",
+      "endDate": "2026-12-15",
+      "url": "https://royalcourttheatre.com/events/directors-night-the-afronauts",
+      "imageUrl": "https://royalcourt-theatre.transforms.svdcdn.com/production/2026-Season/TheAfronauts/Afronauts-PROD-07005.jpg?w=400&h=247&q=100&auto=format&fit=crop&dm=1794999993&s=c7ff7ee7e92ede09f8d5f2380b66a289"
+    },
+    {
+      "id": "olt:bill-bailey-vaudevillean-111470391",
+      "title": "Bill Bailey: Vaudevillean",
+      "venue": "Theatre Royal Haymarket",
+      "startDate": "2026-12-16",
+      "endDate": "2027-02-06",
+      "url": "https://officiallondontheatre.com/show/bill-bailey-vaudevillean-111470391/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/03/BillBailey_LoveTheatreFinal_1200x600.jpg",
+      "description": "Bill Bailey returns with a show that celebrates this great tradition, as the versatile multi-instrumental, multi-lingual, purveyor of humour and musical prowess, who could lay claim to being perhaps the foremost practitioner of this great tradition…"
+    },
+    {
+      "id": "stratford-east:robin-who-a-thiefs-honour-young-ensemble",
+      "title": "Robin Who? A Thief's Honour",
+      "venue": "Stratford East",
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-16",
+      "url": "https://www.stratfordeast.com/whats-on/robin-who-a-thiefs-honour-young-ensemble/",
+      "imageUrl": "https://images.stratfordeast.com/production/files/2026/Young-Ensemble-Robin-Who/Website-Page-Header-2560x1080.png?w=400&h=300&q=100&auto=format&fit=crop&dm=1795447604&s=ef89dc4950ba55efc6269fc68d6bde9c",
+      "description": "Young Ensemble"
+    },
+    {
+      "id": "olt:nutcracker-111448557",
+      "title": "Nutcracker",
+      "venue": "London Coliseum",
+      "startDate": "2026-12-17",
+      "endDate": "2027-01-10",
+      "url": "https://officiallondontheatre.com/show/nutcracker-111448557/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2025/03/Nutcracker-1200x600-1-1.jpg",
+      "description": "It’s Christmas Eve in Edwardian London. Clara and her mother are shopping at a sweets & delights emporium where she meets an enchanted Nutcracker doll."
+    },
+    {
+      "id": "olt:taylor-mac-holiday-sauce-111478940",
+      "title": "Taylor Mac: Holiday Sauce",
+      "venue": "Soho Theatre Walthamstow",
+      "startDate": "2026-12-17",
+      "endDate": "2026-12-23",
+      "url": "https://officiallondontheatre.com/show/taylor-mac-holiday-sauce-111478940/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/Taylor-Mac_1200x600.png",
+      "description": "Ibsen Award Winner and Pulitzer Prize finalist Taylor Mac is back at Soho after 15 years taking on the holidays to celebrate the season in all of its dysfunction."
+    },
+    {
+      "id": "olt:christmas-carol-goes-wrong-111474261",
+      "title": "Christmas Carol Goes Wrong",
+      "venue": "Wyndham's Theatre",
+      "startDate": "2026-12-18",
+      "endDate": "2027-01-23",
+      "url": "https://officiallondontheatre.com/show/christmas-carol-goes-wrong-111474261/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/CCGW26043_OLT_1200x600pxls.jpg",
+      "description": "What a bunch of Dickens The Cornley Amateur Drama Society return with tidings of chaos and joy, ready to tackle the Charles Dickens’ classic, A Christmas Carol. Christmas Carol Goes Wrong is returning to the West End following a sold out run at London’s Apollo Theatre. Do not miss this Christmas tr…"
+    },
+    {
+      "id": "olt:the-nutcracker-and-the-mouse-king-111478695",
+      "title": "The Nutcracker And The Mouse King",
+      "venue": "Soho Theatre Walthamstow",
+      "startDate": "2026-12-22",
+      "endDate": "2027-01-03",
+      "url": "https://officiallondontheatre.com/show/the-nutcracker-and-the-mouse-king-111478695/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/Nutcracker_1200-x-600-px.jpg",
+      "description": "This Christmas, Olivier Award-winning theatre company Little Bulb reimagining of The Nutcracker as a fun-filled, magical, musical quest."
+    },
+    {
+      "id": "olt:black-colour-voice-111447857",
+      "title": "Black Is The Color Of My Voice",
+      "venue": "Garrick Theatre",
+      "startDate": "2027-01-11",
+      "endDate": "2027-01-18",
+      "url": "https://officiallondontheatre.com/show/black-colour-voice-111447857/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2025/02/BITCOMV_1200x600-1.jpg",
+      "description": "Apphia Campbell’s acclaimed play follows a successful singer and civil rights activist as she seeks redemption after the untimely death of her father.",
+      "note": "Apphia Campbell's play inspired by the life of Nina Simone",
+      "likelyToWatch": true
+    },
+    {
+      "id": "olt:the-captain-111479212",
+      "title": "The Captain",
+      "venue": "Park Theatre",
+      "startDate": "2027-01-12",
+      "endDate": "2027-01-23",
+      "url": "https://officiallondontheatre.com/show/the-captain-111479212/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/The-Captain-1200x600-1.png",
+      "description": "From the writer of the totally sold-out smash hit one-man show Jimmy, comes The Captain. The story of the first man to swim the English Channel."
+    },
+    {
+      "id": "royal-court:directors-night-monument",
+      "title": "Monument - Directors' Night",
+      "venue": "Royal Court Theatre",
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-13",
+      "url": "https://royalcourttheatre.com/events/directors-night-monument",
+      "imageUrl": "https://royalcourt-theatre.transforms.svdcdn.com/production/2026-Season/Monument2500x1000.jpg?w=400&h=247&q=100&auto=format&fit=crop&dm=1761569988&s=15ada3985305a65cd8afbec3fbd7f08a"
+    },
+    {
+      "id": "olt:jimmy-111479233",
+      "title": "Jimmy",
+      "venue": "Park Theatre",
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-23",
+      "url": "https://officiallondontheatre.com/show/jimmy-111479233/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/12/1200x600-2.jpg",
+      "description": "Adam Riches brings his critically acclaimed, smash hit one-man show about Jimmy Connors back to Park200 for six nights only."
+    },
+    {
+      "id": "olt:romeo-juliet-111470135",
+      "title": "Romeo & Juliet",
+      "venue": "London Coliseum",
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-24",
+      "url": "https://officiallondontheatre.com/show/romeo-juliet-111470135/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/03/romeojuliet-banner.jpg",
+      "description": "Renaissance Italy, city of Verona. Tensions run high between the Montagues and the Capulets as the families stand on the brink of violence. Against the backdrop of simmering hatred, fate intervenes: love blooms across the divide. Romeo Montague and Juliet Capulet fall desperately in love. Can young…"
+    },
+    {
+      "id": "almeida:three-and-a-bit",
+      "title": "Three and a Bit",
+      "venue": "Almeida Theatre",
+      "startDate": "2027-01-14",
+      "endDate": "2027-03-13",
+      "url": "https://almeida.co.uk/whats-on/three-and-a-bit/",
+      "imageUrl": "https://images.almeida.co.uk/uploads/2026/10/800x450_v1.png?resize=640%2C400"
+    },
+    {
+      "id": "olt:the-seagull-111474965",
+      "title": "The Seagull",
+      "venue": "Sam Wanamaker Playhouse",
+      "startDate": "2027-01-15",
+      "endDate": "2027-04-10",
+      "url": "https://officiallondontheatre.com/show/the-seagull-111474965/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/07/SeeTickets_1200x600_The-Seagull.jpg",
+      "description": "The characters: An actress, her lover, her playwright son and an aspiring performer. The setting: a house by a lake."
+    },
+    {
+      "id": "royal-court:purpose",
+      "title": "Purpose",
+      "credits": "By Branden Jacobs-Jenkins. Directed by Phylicia Rashad.",
+      "venue": "Royal Court Theatre",
+      "startDate": "2027-01-16",
+      "endDate": "2027-02-27",
+      "url": "https://royalcourttheatre.com/events/purpose",
+      "imageUrl": "https://royalcourt-theatre.transforms.svdcdn.com/production/2027/WEBSITE-IMAGES/1000x618_-4.png?w=400&h=247&q=100&auto=format&fit=crop&dm=1793187706&s=318986015c5fcc30d25f68bbc622cf44",
+      "note": "Branden Jacobs-Jenkins's play about a Black American political dynasty, directed by Phylicia Rashad",
+      "likelyToWatch": true
+    },
+    {
+      "id": "olt:august-osage-county-111475259",
+      "title": "August: Osage County",
+      "venue": "Noël Coward Theatre",
+      "startDate": "2027-01-18",
+      "endDate": "2027-04-18",
+      "url": "https://officiallondontheatre.com/show/august-osage-county-111475259/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/07/August-Osage-County1200x600-Anne-Tharby.jpg",
+      "description": "The Pulitzer Prize and Tony Award-winning sensation, August: Osage County arrives in the West End starring Lesley Manville & Anna Maxwell Martin."
+    },
+    {
+      "id": "olt:the-guilty-111478069",
+      "title": "The Guilty",
+      "venue": "Harold Pinter Theatre",
+      "startDate": "2027-01-18",
+      "endDate": "2027-04-03",
+      "url": "https://officiallondontheatre.com/show/the-guilty-111478069/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/TG26_Q4_004_Ticket-Agent-Buttons_SOLT_1200x600.jpg",
+      "description": "Russell Tovey is troubled police officer Joe, stuck on desk duties, who takes a desperate 999 call from Emily. As he scrambles to decode fragmented clues from a woman in danger, a heart-stopping thriller unfolds. In a night filled with unsettling twists, Joe has a mounting sense that nothing is qui…"
+    },
+    {
+      "id": "olt:wild-about-you-111474561",
+      "title": "Wild About You",
+      "venue": "Charing Cross Theatre",
+      "startDate": "2027-01-18",
+      "endDate": "2027-04-10",
+      "url": "https://officiallondontheatre.com/show/wild-about-you-111474561/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/WAY2026-Agents_See5_1200-x-600px.jpg",
+      "description": "On the day of his high school graduation party, Billy, a young man feeling at odds with his future before it has even begun."
+    },
+    {
+      "id": "olt:dirty-dancing-the-classic-story-on-stage-111477501",
+      "title": "Dirty Dancing – The Classic Story On Stage",
+      "venue": "Prince Edward Theatre",
+      "startDate": "2027-01-19",
+      "endDate": "2027-04-24",
+      "url": "https://officiallondontheatre.com/show/dirty-dancing-the-classic-story-on-stage-111477501/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/Dirty-Dancing-1200x600-1.png",
+      "description": "Baby and Johnny are back in the West End for 15 weeks only. Dirty Dancing at the Prince Edward Theatre from 19 Jan 2027. Tickets from £28."
+    },
+    {
+      "id": "bush:ripples",
+      "title": "Ripples",
+      "credits": "By Tafadzwa Muchenje and Rosaleen MacPherson",
+      "venue": "Bush Theatre (Studio)",
+      "startDate": "2027-01-21",
+      "endDate": "2027-02-27",
+      "url": "https://www.bushtheatre.co.uk/event/ripples/",
+      "imageUrl": "https://www.bushtheatre.co.uk/wp-content/uploads/2026/06/BushTheatre_Ripples_DigitalRollout_CloseUp_SocialMediaAssets_1920x1080px-1-1-900x600.jpg"
+    },
+    {
+      "id": "stratford-east:dial-medicine-for-murder",
+      "title": "Dial Medicine For Murder",
+      "venue": "Stratford East",
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-23",
+      "url": "https://www.stratfordeast.com/whats-on/dial-medicine-for-murder/",
+      "imageUrl": "https://images.stratfordeast.com/production/files/2026/One-Nighters/Event-Header-1920-x-1440-4_2026-12-04-144054_hchc.png?w=400&h=300&q=100&auto=format&fit=crop&dm=1796395254&s=3578b2314d1ffd73f52c5dfff3a2be25",
+      "description": "Talk"
+    },
+    {
+      "id": "stratford-east:hmd_schools_theatre_project",
+      "title": "Holocaust Memorial Day: Schools' Theatre Project",
+      "venue": "Stratford East",
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-25",
+      "url": "https://www.stratfordeast.com/whats-on/hmd_schools_theatre_project/",
+      "imageUrl": "https://images.stratfordeast.com/production/files/2026/Here-There-Are-Blueberries/Untitled-1920-x-1080-px.jpg?w=400&h=300&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.6489&fp-y=0.4749&dm=1793358236&s=fc943d772f3bc7880d659c1856761fc0"
+    },
+    {
+      "id": "olt:uncle-glens-menagerie-111479388",
+      "title": "Uncle Glen’s Menagerie",
+      "venue": "Duchess Theatre",
+      "startDate": "2027-01-25",
+      "endDate": "2027-06-14",
+      "url": "https://officiallondontheatre.com/show/uncle-glens-menagerie-111479388/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/12/OLT_1200x600.jpg",
+      "description": "The sell-out theatrical comedy experience with a cult following is now playing in the West End."
+    },
+    {
+      "id": "olt:spitfire-girls-111477606",
+      "title": "Spitfire Girls",
+      "venue": "Park Theatre",
+      "startDate": "2027-01-27",
+      "endDate": "2027-02-27",
+      "url": "https://officiallondontheatre.com/show/spitfire-girls-111477606/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/Spitfire-Girls-1200x600-1.jpg",
+      "description": "New Year’s Eve, 1959. Decades after answering the call, two women separated by the war meet again as the rain hammers down on the windows of The Spitfire pub. As we hear their story, we’re transported back to a time when female pioneers defied expectations and soared through the skies."
+    },
+    {
+      "id": "olt:redcliffe-111478329",
+      "title": "Redcliffe",
+      "venue": "Criterion Theatre",
+      "startDate": "2027-01-28",
+      "endDate": "2027-04-17",
+      "url": "https://officiallondontheatre.com/show/redcliffe-111478329/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/Rdclff_OLT_1200x600.jpg",
+      "description": "William, a man from humble beginnings, is swept up in a hurricane of passion and danger when he meets Richard, a sailor visiting the town. As suspicion grows and prejudice threatens to tear them apart, William and Richard must decide how much they are willing to risk for the chance to live and love…"
+    },
+    {
+      "id": "olt:mark-thompsons-spectacular-science-show-111479343",
+      "title": "Mark Thompson’s Spectacular Science Show",
+      "venue": "The Arts at Marble Arch",
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-31",
+      "url": "https://officiallondontheatre.com/show/mark-thompsons-spectacular-science-show-111479343/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/12/1200x600-MT.jpg",
+      "description": "You think science is boring? Think again - this is science like you've never seen before!"
+    },
+    {
+      "id": "olt:john-proctor-is-the-villain-111468726",
+      "title": "John Proctor Is The Villain",
+      "venue": "Wyndham's Theatre",
+      "startDate": "2027-02-02",
+      "endDate": "2027-04-24",
+      "url": "https://officiallondontheatre.com/show/john-proctor-is-the-villain-111468726/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/01/John-Proctor_1200-x-600px-2-Anne-Tharby.png",
+      "description": "Five young women running on pop music, optimism, and fury are about to shed light on the darkest secrets in their small town. A story about girlhood, power, and questioning the narratives we’ve been taught."
+    },
+    {
+      "id": "olt:the-legend-of-georgia-mcbride-111478699",
+      "title": "The Legend Of Georgia McBride",
+      "venue": "@sohoplace",
+      "startDate": "2027-02-02",
+      "endDate": "2027-05-15",
+      "url": "https://officiallondontheatre.com/show/the-legend-of-georgia-mcbride-111478699/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/TLOGM26_Q4_004_2600x1300_V1-scaled.jpg",
+      "description": "The Legend Of Georgia McBride, a hilarious and heartwarming comedy about identity, transformation and the courage to embrace the unexpected."
+    },
+    {
+      "id": "olt:la-traviata-111473028",
+      "title": "La Traviata",
+      "venue": "London Coliseum",
+      "startDate": "2027-02-03",
+      "endDate": "2027-03-13",
+      "url": "https://officiallondontheatre.com/show/la-traviata-111473028/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/05/1200x600_traviata-1.jpg",
+      "description": "At the heart of Parisian society, the beautiful and celebrated Violetta turns away from her glittering life when she falls in love with Alfredo."
+    },
+    {
+      "id": "stratford-east:noises-off",
+      "title": "Noises Off",
+      "venue": "Stratford East",
+      "startDate": "2027-02-05",
+      "endDate": "2027-03-13",
+      "url": "https://www.stratfordeast.com/whats-on/noises-off/",
+      "imageUrl": "https://images.stratfordeast.com/production/files/2027/Noises-Off/NoisesOffCast-Social-Title_1920-x-1440px.jpg?w=400&h=300&q=100&auto=format&fit=crop&dm=1796901662&s=3fc882f82d7b9d2e3802d4572d88b657",
+      "description": "Play"
+    },
+    {
+      "id": "royal-court:man-to-man-berliner-ensemble",
+      "title": "Man to Man (Berliner Ensemble)",
+      "credits": "Written by Manfred Karge, translated by Anthony Vivis, revised by Stephen Unwin. Directed by Stephen Unwin",
+      "venue": "Royal Court Theatre",
+      "startDate": "2027-02-09",
+      "endDate": "2027-02-14",
+      "url": "https://royalcourttheatre.com/events/man-to-man-berliner-ensemble",
+      "imageUrl": "https://royalcourt-theatre.transforms.svdcdn.com/production/2026-Season/2500x1000.jpg?w=400&h=247&q=100&auto=format&fit=crop&dm=1761566843&s=b2f0adf83d7fa955b8d34f91e8db6db0"
+    },
+    {
+      "id": "olt:mog-forgetful-cat-111440780",
+      "title": "Mog The Forgetful Cat",
+      "venue": "Rose Theatre",
+      "startDate": "2027-02-11",
+      "endDate": "2027-02-21",
+      "url": "https://officiallondontheatre.com/show/mog-forgetful-cat-111440780/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2023/05/MOG_1200X600.png",
+      "description": "Mog is a very forgetful cat. She forgets that she has a cat flap, she forgets that she’s already eaten her supper, and she forgets that cats don’t have eggs for breakfast every day. Bother that cat!"
+    },
+    {
+      "id": "olt:billy-elliot-the-musical-111472396",
+      "title": "Billy Elliot The Musical",
+      "venue": "Adelphi Theatre",
+      "startDate": "2027-02-12",
+      "endDate": "2027-07-31",
+      "url": "https://officiallondontheatre.com/show/billy-elliot-the-musical-111472396/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/04/BE26_Q3_029_Updated-TA-Buttons-SOLT-1200x600-V2.jpg",
+      "description": "Set in a northern town during the miners’ strike of 1984/5, the show follows Billy’s journey from the boxing ring to the ballet class, where he discovers a passion for dance that will change his life forever."
+    },
+    {
+      "id": "bush:insane-asylum-seekers-2026",
+      "title": "Insane Asylum Seekers",
+      "credits": "By Laith Elzubaidi",
+      "venue": "Bush Theatre (Holloway Theatre)",
+      "startDate": "2027-02-12",
+      "endDate": "2027-03-20",
+      "url": "https://www.bushtheatre.co.uk/event/insane-asylum-seekers-2026/",
+      "imageUrl": "https://www.bushtheatre.co.uk/wp-content/uploads/2026/06/BushTheatre_InsaneAsylumSeekers_Website_1920x1080px-900x600.jpg"
+    },
+    {
+      "id": "olt:now-you-see-me-live-111471661",
+      "title": "Now You See Me Live",
+      "venue": "Troubadour Wembley Park Theatre",
+      "startDate": "2027-02-12",
+      "endDate": "2027-09-05",
+      "url": "https://officiallondontheatre.com/show/now-you-see-me-live-111471661/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/04/NYSM26_Q4_017_TB-Announcement-Ticket-Agent-Buttons_Updated-Image-LTD-1200x600-AW-Copy.jpg",
+      "description": "The worldwide spectacle Now You See Me Live returns to London, taking up residency at Troubadour Wembley Park Theatre from 12 February."
+    },
+    {
+      "id": "olt:the-love-book-111478315",
+      "title": "The Love Book",
+      "venue": "Sadler's Wells East",
+      "startDate": "2027-02-12",
+      "endDate": "2027-02-20",
+      "url": "https://officiallondontheatre.com/show/the-love-book-111478315/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/love-book-1200x600-1.jpg",
+      "description": "1950s, a young couple arrives in Britain as part of the Windrush Generation. Adrift in an unknown world, they have little to their name except the love they share.",
+      "note": "Jade Hackett's Windrush love story, set to the music of Omar Lyefook",
+      "likelyToWatch": true
+    },
+    {
+      "id": "olt:breaking-the-waves-111473023",
+      "title": "Breaking The Waves",
+      "venue": "London Coliseum",
+      "startDate": "2027-02-13",
+      "endDate": "2027-02-25",
+      "url": "https://officiallondontheatre.com/show/breaking-the-waves-111473023/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/05/1200x600_waves.jpg",
+      "description": "This hauntingly beautiful opera explores faith, heartbreak and loss with unflinching emotional intensity."
+    },
+    {
+      "id": "olt:patti-lupone-matters-of-the-heart-111478862",
+      "title": "Patti LuPone – Matters Of The Heart",
+      "venue": "London Coliseum",
+      "startDate": "2027-02-14",
+      "endDate": "2027-02-15",
+      "url": "https://officiallondontheatre.com/show/patti-lupone-matters-of-the-heart-111478862/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/Patti-Venue-2000x1000-1-1.jpg",
+      "description": "Three-time Tony Award winner Patti LuPone will perform her critically acclaimed theatrical concert Matters Of The Heart at the London Coliseum."
+    },
+    {
+      "id": "olt:little-dancer-111477425",
+      "title": "Little Dancer",
+      "venue": "Theatre Royal Haymarket",
+      "startDate": "2027-02-15",
+      "endDate": "2027-03-27",
+      "url": "https://officiallondontheatre.com/show/little-dancer-111477425/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/MM_LD_2026008_OLT_Digital_1200x600.jpg",
+      "description": "Little Dancer is the story of a girl with impossible dreams and the man who immortalised her, Edgar Degas."
+    },
+    {
+      "id": "olt:the-white-factory-111479909",
+      "title": "The White Factory",
+      "venue": "Marylebone Theatre",
+      "startDate": "2027-02-18",
+      "endDate": "2027-05-02",
+      "url": "https://officiallondontheatre.com/show/the-white-factory-111479909/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/12/1200x600-TWF.jpg",
+      "description": "Spanning decades,The White Factory is a gripping, heart-wrenching story of love, betrayal, survival and the terrible choices we make to stay alive."
+    },
+    {
+      "id": "royal-court:were-gonna-kill-billy",
+      "title": "We're Gonna Kill Billy",
+      "credits": "By Alex Medland. Directed by Aneesha Srinivasan.",
+      "venue": "Royal Court Theatre",
+      "startDate": "2027-02-18",
+      "endDate": "2027-03-27",
+      "url": "https://royalcourttheatre.com/events/were-gonna-kill-billy",
+      "imageUrl": "https://royalcourt-theatre.transforms.svdcdn.com/production/2027/WEBSITE-IMAGES/1000x618_-6.png?w=400&h=247&q=100&auto=format&fit=crop&dm=1793187704&s=61ed22a6a88198f5468fca6f78ab6fe7"
+    },
+    {
+      "id": "olt:king-john-111474972",
+      "title": "King John",
+      "venue": "Sam Wanamaker Playhouse",
+      "startDate": "2027-02-20",
+      "endDate": "2027-04-10",
+      "url": "https://officiallondontheatre.com/show/king-john-111474972/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/07/SeeTickets_1200x600_Globe_KingJohn.jpg",
+      "description": "Richard the Lionheart is dead. England’s most beloved monarch. Now it’s John’s turn."
+    },
+    {
+      "id": "olt:ballet-icons-gala-111474681",
+      "title": "Ballet Icons Gala 2027",
+      "venue": "London Coliseum",
+      "startDate": "2027-02-21",
+      "endDate": "2027-02-22",
+      "url": "https://officiallondontheatre.com/show/ballet-icons-gala-111474681/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/BIG-2000-х1000.jpg",
+      "description": "After a stellar 20th anniversary celebration and a host of five-star reviews, the Ballet Icons Gala enters its third decade"
+    },
+    {
+      "id": "olt:the-popinjay-cavalier-111478626",
+      "title": "The Popinjay Cavalier",
+      "venue": "Phoenix Theatre",
+      "startDate": "2027-02-23",
+      "endDate": "2027-06-13",
+      "url": "https://officiallondontheatre.com/show/the-popinjay-cavalier-111478626/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/TPC26_Q4_013_Ticket-Agent-Buttons_SOLT_AWTPC26_Q4_013_Ticket-Agent-Buttons_SOLT_1200x600.jpg",
+      "description": "The Popinjay Cavalier is coming to the West End: a new comedy written and directed by Quentin Tarantino and starring Sacha Baron Cohen."
+    },
+    {
+      "id": "national-theatre:mr-loverman",
+      "title": "Mr Loverman",
+      "credits": "Based on the novel by Bernardine Evaristo. Adapted by Natasha Gordon. Directed by Paulette Randall",
+      "venue": "National Theatre (Lyttelton Theatre)",
+      "startDate": "2027-02-25",
+      "endDate": "2027-04-24",
+      "url": "https://www.nationaltheatre.org.uk/productions/mr-loverman/",
+      "imageUrl": "https://images.nationaltheatre.org.uk/uploads/2026/09/Mr-Loverman-National-Theatre-1500x1500-1.jpg?resize=600%2C600",
+      "note": "Natasha Gordon's adaptation of Bernardine Evaristo's novel, directed by Paulette Randall",
+      "likelyToWatch": true
+    },
+    {
+      "id": "olt:an-iliad-111479354",
+      "title": "An Iliad",
+      "venue": "Rose Theatre",
+      "startDate": "2027-02-27",
+      "endDate": "2027-03-27",
+      "url": "https://officiallondontheatre.com/show/an-iliad-111479354/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/12/An_Iliad_1200X600.jpg",
+      "description": "Laced with humour and wit, and supported by a chorus of live musicians, this is a radical take on the oldest surviving Western tale."
+    },
+    {
+      "id": "olt:mojo-111477609",
+      "title": "Mojo",
+      "venue": "Park Theatre",
+      "startDate": "2027-03-04",
+      "endDate": "2027-04-10",
+      "url": "https://officiallondontheatre.com/show/mojo-111477609/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/Mojo-1200x600-1.png",
+      "description": "Jez Butterworth's Olivier-winning black comedy of 1950s Soho gangland is revived at Park Theatre, 4 March–10 April 2027. Tickets from £18."
+    },
+    {
+      "id": "olt:trial-by-jury-the-zoo-111473035",
+      "title": "Trial By Jury & The Zoo",
+      "venue": "London Coliseum",
+      "startDate": "2027-03-04",
+      "endDate": "2027-03-12",
+      "url": "https://officiallondontheatre.com/show/trial-by-jury-the-zoo-111473035/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/05/1200x600_trial.jpg",
+      "description": "Trial By Jury & The Zoo come together in this wildly entertaining pairing. Acting as the prequel and sequel to the same ill fated love story."
+    },
+    {
+      "id": "bush:until-i-find-you",
+      "title": "Until I Find You",
+      "credits": "Co-created by Vicky Araico & Nir Paldi",
+      "venue": "Bush Theatre (Studio)",
+      "startDate": "2027-03-05",
+      "endDate": "2027-04-03",
+      "url": "https://www.bushtheatre.co.uk/event/until-i-find-you/",
+      "imageUrl": "https://www.bushtheatre.co.uk/wp-content/uploads/2026/12/untilifindyou-digitalassets_website_1920-x-1080-1-900x600.jpg"
+    },
+    {
+      "id": "olt:berlin-111473748",
+      "title": "Berlin",
+      "venue": "Kiln Theatre",
+      "startDate": "2027-03-10",
+      "endDate": "2027-04-17",
+      "url": "https://officiallondontheatre.com/show/berlin-111473748/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/1200x600-max-500kb-OLT_TKTS_Kids-Week_Sale-Listing.jpg",
+      "description": "One night, two lives and a past that refuses to leave."
+    },
+    {
+      "id": "olt:the-notebook-a-new-musical-111478138",
+      "title": "The Notebook – A New Musical",
+      "venue": "Shaftesbury Theatre",
+      "startDate": "2027-03-10",
+      "endDate": "2027-12-11",
+      "url": "https://officiallondontheatre.com/show/the-notebook-a-new-musical-111478138/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/NB26_Q4_006_Ticket-Agent-Buttons_SOLT_AW1200x600.jpg",
+      "description": "Meet Allie and Noah. Born into two different worlds. Pulled apart, but always finding a way back. Theirs is a love story that lasts a lifetime. A story of dancing in the rain, the almost kiss and keeping the faith every single day."
+    },
+    {
+      "id": "olt:murder-in-the-cathedral-111479506",
+      "title": "Murder In The Cathedral",
+      "venue": "Apollo Theatre",
+      "startDate": "2027-03-11",
+      "endDate": "2027-04-18",
+      "url": "https://officiallondontheatre.com/show/murder-in-the-cathedral-111479506/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/12/75f7226b-2c28-4d79-870d-4f69f680b60e-2.jpg",
+      "description": "1170. A nation divided. Once the best of friends, King Henry II and his Archbishop, Thomas Becket, are now mortal enemies."
+    },
+    {
+      "id": "royal-court:the-apology",
+      "title": "The Apology",
+      "credits": "by V (formerly known as Eve Ensler). Directed Simon McBurney.",
+      "venue": "Royal Court Theatre",
+      "startDate": "2027-03-19",
+      "endDate": "2027-04-24",
+      "url": "https://royalcourttheatre.com/events/the-apology",
+      "imageUrl": "https://royalcourt-theatre.transforms.svdcdn.com/production/2027/WEBSITE-IMAGES/1000x618_-2.png?w=400&h=247&q=100&auto=format&fit=crop&dm=1793187707&s=356d2e685617f6a1eff399725d89085e"
+    },
+    {
+      "id": "almeida:american-psycho-marble-arch",
+      "title": "American Psycho: Marble Arch",
+      "venue": "Almeida Theatre",
+      "startDate": "2027-03-22",
+      "url": "https://almeida.co.uk/whats-on/american-psycho-marble-arch/",
+      "imageUrl": "https://images.almeida.co.uk/uploads/2025/05/americanpsycho-digitalformats_1600-x-800.jpg?resize=640%2C400"
+    },
+    {
+      "id": "almeida:beyond-caring",
+      "title": "Beyond Caring",
+      "venue": "Almeida Theatre",
+      "startDate": "2027-03-22",
+      "endDate": "2027-05-22",
+      "url": "https://almeida.co.uk/whats-on/beyond-caring/",
+      "imageUrl": "https://images.almeida.co.uk/uploads/2026/10/theinequalities-digitalrollout-Hind_800-x-450.jpg?resize=640%2C400"
+    },
+    {
+      "id": "olt:legally-blonde-the-musical-111477225",
+      "title": "Legally Blonde The Musical",
+      "venue": "London Coliseum",
+      "startDate": "2027-03-22",
+      "endDate": "2027-05-22",
+      "url": "https://officiallondontheatre.com/show/legally-blonde-the-musical-111477225/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/8761_06_LB_OLT_1200x600.jpg",
+      "description": "Legally Blonde The Musical, is back in fashion with a huge new production on London’s biggest stage. What? Like it’s hard?"
+    },
+    {
+      "id": "almeida:the-inequalities-trilogy",
+      "title": "The Inequalities",
+      "venue": "Almeida Theatre",
+      "startDate": "2027-03-22",
+      "endDate": "2027-05-22",
+      "url": "https://almeida.co.uk/whats-on/the-inequalities-trilogy/",
+      "imageUrl": "https://images.almeida.co.uk/uploads/2026/10/theinequalities-digitalrollout-Lila_1920-x-1080.jpg?resize=640%2C400"
+    },
+    {
+      "id": "olt:death-note-the-musical-111470448",
+      "title": "Death Note The Musical",
+      "venue": "Barbican Theatre",
+      "startDate": "2027-03-23",
+      "endDate": "2027-05-15",
+      "url": "https://officiallondontheatre.com/show/death-note-the-musical-111470448/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/03/1.-Landscape-Artwork.jpg",
+      "description": "When brilliant student Light Yagami discovers a notebook with the power to determine who lives and who dies, his mission to reshape society quickly spirals out of control and attracts the attention of the elusive and ruthless detective L. What begins as justice descends into obsession and forces bo…"
+    },
+    {
+      "id": "almeida:faith-hope-and-charity",
+      "title": "Faith, Hope and Charity",
+      "venue": "Almeida Theatre",
+      "startDate": "2027-03-30",
+      "endDate": "2027-05-22",
+      "url": "https://almeida.co.uk/whats-on/faith-hope-and-charity/",
+      "imageUrl": "https://images.almeida.co.uk/uploads/2026/10/theinequalities-digitalrollout-Patrice_1920-x-1080.jpg?resize=640%2C400"
+    },
+    {
+      "id": "olt:my-first-ballet-cinderella-111479594",
+      "title": "My First Ballet: Cinderella",
+      "venue": "Peacock Theatre",
+      "startDate": "2027-04-01",
+      "endDate": "2027-04-11",
+      "url": "https://officiallondontheatre.com/show/my-first-ballet-cinderella-111479594/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/12/MFB-2027-1200x600-1.jpg",
+      "description": "An enchanting ballet experience for children aged 3+."
+    },
+    {
+      "id": "stratford-east:talking-in-tongues",
+      "title": "Talking In Tongues",
+      "venue": "Stratford East",
+      "startDate": "2027-04-01",
+      "endDate": "2027-05-01",
+      "url": "https://www.stratfordeast.com/whats-on/talking-in-tongues/",
+      "imageUrl": "https://images.stratfordeast.com/production/files/2027/Talking-In-Tongues/talking_agents_1920_1440-copy.jpg?w=400&h=300&q=100&auto=format&fit=crop&dm=1793278515&s=a7cc7f1a1f9f8b719144b26cc0bdbcbc",
+      "description": "Play",
+      "note": "Written by Winsome Pinnock, directed by Jade Lewis",
+      "likelyToWatch": true
+    },
+    {
+      "id": "almeida:love",
+      "title": "LOVE",
+      "venue": "Almeida Theatre",
+      "startDate": "2027-04-06",
+      "endDate": "2027-05-22",
+      "url": "https://almeida.co.uk/whats-on/love/",
+      "imageUrl": "https://images.almeida.co.uk/uploads/2026/10/theinequalities-digitalrollout-Kev_1920-x-1080.jpg?resize=640%2C400"
+    },
+    {
+      "id": "olt:carmen-111479598",
+      "title": "Carmen",
+      "venue": "Sadler's Wells",
+      "startDate": "2027-04-07",
+      "endDate": "2027-04-17",
+      "url": "https://officiallondontheatre.com/show/carmen-111479598/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/12/Carmen-2027-1200x600-1.jpg",
+      "description": "In this reimagined version, choreographer Johan Inger takes audiences deep into the passions and dark undercurrents of the original story."
+    },
+    {
+      "id": "olt:the-history-boys-111478178",
+      "title": "The History Boys",
+      "venue": "Theatre Royal Haymarket",
+      "startDate": "2027-04-10",
+      "endDate": "2027-07-24",
+      "url": "https://officiallondontheatre.com/show/the-history-boys-111478178/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/The-History-Boys-2026-1200x600-1.jpg",
+      "description": "Loved by a generation, The History Boys tracks the course of eight schoolboys at an all-boys Grammar School in Sheffield, as they navigate sex, school politics and their teachers’ intellectual battle of wills. Subversive, poignant and deeply funny, The History Boys explores sexuality, adolescence …"
+    },
+    {
+      "id": "olt:ballad-lines-111478878",
+      "title": "Ballad Lines",
+      "venue": "The Other Palace",
+      "startDate": "2027-04-11",
+      "endDate": "2027-07-04",
+      "url": "https://officiallondontheatre.com/show/ballad-lines-111478878/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/Untitled-1-1.jpg",
+      "description": "Following a sell-out run at Southwark Playhouse, Ballad Lines comes to The Other Palace, in April 2027 for a limited season starring Carrie Hope Fletcher."
+    },
+    {
+      "id": "olt:gianni-schicchi-or-where-theres-a-will-111479218",
+      "title": "Gianni Schicchi (Or Where There’s A Will)",
+      "venue": "Park Theatre",
+      "startDate": "2027-04-14",
+      "endDate": "2027-05-08",
+      "url": "https://officiallondontheatre.com/show/gianni-schicchi-or-where-theres-a-will-111479218/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/1200x600.png",
+      "description": "OperaUpClose present a new version of a classic, rewritten by Hannah Kumari & re-orchestrated by"
+    },
+    {
+      "id": "olt:frankenstein-111476918",
+      "title": "Frankenstein",
+      "venue": "Rose Theatre",
+      "startDate": "2027-04-16",
+      "endDate": "2027-05-08",
+      "url": "https://officiallondontheatre.com/show/frankenstein-111476918/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/F1.jpg",
+      "description": "A scientist creates life in the laboratory and unleashes forces he cannot control. Nothing will ever be the same. It’s the future. It’s the past. It’s now."
+    },
+    {
+      "id": "olt:amadeus-111474474",
+      "title": "Amadeus",
+      "venue": "Noël Coward Theatre",
+      "startDate": "2027-04-17",
+      "endDate": "2027-08-07",
+      "url": "https://officiallondontheatre.com/show/amadeus-111474474/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/Amadeus_1200-x-600px-11-Anne-Tharby.png",
+      "description": "Fuelled by some of the greatest music ever written, Amadeus is an electrifying story of ambition, faith, and the unbearable cost of greatness - where talent battles genius, devotion turns to betrayal, and man dares to challenge God."
+    },
+    {
+      "id": "olt:twist-of-fate-111478961",
+      "title": "Twist Of Fate",
+      "venue": "Charing Cross Theatre",
+      "startDate": "2027-04-17",
+      "endDate": "2027-07-10",
+      "url": "https://officiallondontheatre.com/show/twist-of-fate-111478961/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/TOF_SOLT_1200x600.jpg",
+      "description": "Twist Of Fate is a spirited, unpredictable new musical, with an irresistible electrifying score."
+    },
+    {
+      "id": "royal-court:war-face",
+      "title": "War Face",
+      "credits": "By Georgie Dettmer, created with the company. Directed by Jess Edwards.",
+      "venue": "Royal Court Theatre",
+      "startDate": "2027-04-22",
+      "endDate": "2027-05-01",
+      "url": "https://royalcourttheatre.com/events/war-face",
+      "imageUrl": "https://royalcourt-theatre.transforms.svdcdn.com/production/2027/WEBSITE-IMAGES/1000x618_-5.png?w=400&h=247&q=100&auto=format&fit=crop&dm=1793187705&s=579e3fa055b1c062f66677442f90c47e"
+    },
+    {
+      "id": "olt:damage-control-111479888",
+      "title": "Damage Control",
+      "venue": "Kiln Theatre",
+      "startDate": "2027-05-05",
+      "endDate": "2027-06-12",
+      "url": "https://officiallondontheatre.com/show/damage-control-111479888/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/12/DAMAGE-CONTROL_OLT_ASSETS_AW_1200x600.jpg",
+      "description": "The world premiere of Sophie Ellerby’s Damage Control examines power and family in the digital age, where privacy is optional and scrutiny is constant."
+    },
+    {
+      "id": "olt:the-traitors-acts-of-betrayal-111477468",
+      "title": "The Traitors – Acts Of Betrayal",
+      "venue": "Gillian Lynne Theatre",
+      "startDate": "2027-05-11",
+      "endDate": "2027-07-31",
+      "url": "https://officiallondontheatre.com/show/the-traitors-acts-of-betrayal-111477468/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/TT-OLT-1200x600-1.jpg",
+      "description": "A world of paranoia, betrayal and shifting alliances, The Traitors - Acts of Betrayal is a dramatic exploration of the sliding doors of fate, where nothing is certain, and no one is safe."
+    },
+    {
+      "id": "olt:miss-saigon-111474529",
+      "title": "Miss Saigon",
+      "venue": "Prince Edward Theatre",
+      "startDate": "2027-05-13",
+      "endDate": "2028-01-08",
+      "url": "https://officiallondontheatre.com/show/miss-saigon-111474529/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/06/Miss-Saigon_1200-x-600px-7-Anne-Tharby.png",
+      "description": "In the last days of the Vietnam War, 17 year-old Kim is forced to work in a Saigon bar run by a notorious character known as The Engineer."
+    },
+    {
+      "id": "royal-court:the-briar-patch",
+      "title": "The Briar Patch",
+      "credits": "By Ciara Elizabeth Smyth. Directed by David Byrne.",
+      "venue": "Royal Court Theatre",
+      "startDate": "2027-05-14",
+      "endDate": "2027-06-26",
+      "url": "https://royalcourttheatre.com/events/the-briar-patch",
+      "imageUrl": "https://royalcourt-theatre.transforms.svdcdn.com/production/2027/WEBSITE-IMAGES/1000x618_-3.png?w=400&h=247&q=100&auto=format&fit=crop&dm=1793187707&s=e093b985b0e68d3a390efb78c8ce7b70"
+    },
+    {
+      "id": "stratford-east:uncle-vanya",
+      "title": "Uncle Vanya",
+      "venue": "Stratford East",
+      "startDate": "2027-05-19",
+      "endDate": "2027-06-19",
+      "url": "https://www.stratfordeast.com/whats-on/uncle-vanya/",
+      "imageUrl": "https://images.stratfordeast.com/production/files/2027/Uncle-Vanya/UncleVanya_1440-x-1080_V3.jpg?w=400&h=300&q=100&auto=format&fit=crop&dm=1796994316&s=e2fe76faf19f588d15097342954c9dd3",
+      "description": "Play"
+    },
+    {
+      "id": "olt:singin-in-the-rain-111477617",
+      "title": "Singin’ In The Rain",
+      "venue": "Sadler's Wells",
+      "startDate": "2027-06-02",
+      "endDate": "2027-07-03",
+      "url": "https://officiallondontheatre.com/show/singin-in-the-rain-111477617/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/SITR057_Tour_TicketAgentAssets_LTD_V1_1200-x-600.jpg",
+      "description": "The classic Hollywood musical makes a splash at Sadler's Wells, 2 June–3 July 2027, with 14,000 litres of rain on stage. Tickets from £18."
+    },
+    {
+      "id": "olt:charlie-and-the-chocolate-factory-111476525",
+      "title": "Charlie And The Chocolate Factory",
+      "venue": "London Coliseum",
+      "startDate": "2027-06-04",
+      "endDate": "2027-09-18",
+      "url": "https://officiallondontheatre.com/show/charlie-and-the-chocolate-factory-111476525/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/SOLT_1200x600px_V1.jpg",
+      "description": "Join Charlie Bucket on the adventure of a lifetime as he steps through the factory gates into a spectacular world of chocolate rivers, Oompa-Loompas, extraordinary inventions and delicious surprises around every corner."
+    },
+    {
+      "id": "royal-court:working-men",
+      "title": "Working Men",
+      "credits": "By Benjamin Kuffuor",
+      "venue": "Royal Court Theatre",
+      "startDate": "2027-06-04",
+      "endDate": "2027-07-10",
+      "url": "https://royalcourttheatre.com/events/working-men",
+      "imageUrl": "https://royalcourt-theatre.transforms.svdcdn.com/production/2027/WEBSITE-IMAGES/1000x618_-7.png?w=400&h=247&q=100&auto=format&fit=crop&dm=1793187703&s=3d8418c71774c6177e885fc00eac8da9"
+    },
+    {
+      "id": "olt:fiddler-on-the-roof-75252",
+      "title": "Fiddler On The Roof",
+      "venue": "Barbican Theatre",
+      "startDate": "2027-06-10",
+      "endDate": "2027-09-05",
+      "url": "https://officiallondontheatre.com/show/fiddler-on-the-roof-75252/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2008/04/FOTR_SOLT_ASSETS_DEC26_1200x600.jpg",
+      "description": "Don't miss Fiddler On The Roof musical at The Barbican. Join Tevye's journey of tradition and change. Book your tickets now!"
+    },
+    {
+      "id": "olt:mother-courage-and-her-children-111469258",
+      "title": "Mother Courage And Her Children",
+      "venue": "Shakespeare's Globe",
+      "startDate": "2027-06-10",
+      "endDate": "2027-07-17",
+      "url": "https://officiallondontheatre.com/show/mother-courage-and-her-children-111469258/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/02/OLT_1200x600_Globe_Mother-Courage-2027.jpg",
+      "description": "Mother Courage drags her cart through a wasteland stripped bare by greed and conflict - a profiteer, a survivor, and a mother. She’s learnt to make a living from war, and she’ll sell whatever’s left of humanity to keep herself and her children alive."
+    },
+    {
+      "id": "olt:the-quiet-revolution-of-laurent-clerc-111477681",
+      "title": "The Quiet Revolution Of Laurent Clerc",
+      "venue": "Park Theatre",
+      "startDate": "2027-07-09",
+      "endDate": "2027-08-07",
+      "url": "https://officiallondontheatre.com/show/the-quiet-revolution-of-laurent-clerc-111477681/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/Laurent-Clerc-1200x600-1.png",
+      "description": "A ferocious, funny new play about Deaf pioneer Laurent Clerc, told in sign language, English, French and captions. Park Theatre, 9 July–7 Aug 2027."
+    },
+    {
+      "id": "olt:lee-mead-twenty-years-in-technicolour-111478869",
+      "title": "Lee Mead: Twenty Years In Technicolour",
+      "venue": "Adelphi Theatre",
+      "startDate": "2027-07-11",
+      "endDate": "2027-07-12",
+      "url": "https://officiallondontheatre.com/show/lee-mead-twenty-years-in-technicolour-111478869/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/lee-mead-twenty-years-in-technicolour1200x600.jpg",
+      "description": "Lee Mead is coming home to the Adelphi Theatre, returning to the stage where it all began, and bringing music, memories, and stories with him."
+    },
+    {
+      "id": "olt:nevermore-111477801",
+      "title": "Nevermore",
+      "venue": "Charing Cross Theatre",
+      "startDate": "2027-07-19",
+      "endDate": "2027-10-09",
+      "url": "https://officiallondontheatre.com/show/nevermore-111477801/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/NEVERMORE_LONDON_THEATRE_DISTRICT_1200x600_FINAL.jpg",
+      "description": "One rainy night in Richmond, Virginia, Edgar Allan Poe boards a steamship bound for New York. He will never reach his destination, but his voyage will take him into the depths of memory and imagination toward the discovery that, of all the twisted tales he ever told, his darkest story was his own."
+    },
+    {
+      "id": "olt:the-truth-111470212",
+      "title": "The Truth",
+      "venue": "Theatre Royal Haymarket",
+      "startDate": "2027-07-29",
+      "endDate": "2027-10-16",
+      "url": "https://officiallondontheatre.com/show/the-truth-111470212/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/10/TheTruth_2027_OLT_1200-x-600.jpg",
+      "description": "Stephen Mangan stars in The Truth, the comedy of lies that sold out at the Apollo. Back at Theatre Royal Haymarket from 29 July 2027. Tickets from £33."
+    },
+    {
+      "id": "olt:ballet-shoes-111449136",
+      "title": "Ballet Shoes",
+      "venue": "Sadler's Wells",
+      "startDate": "2027-08-25",
+      "endDate": "2027-09-11",
+      "url": "https://officiallondontheatre.com/show/ballet-shoes-111449136/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2025/05/BalletShoes_1200x600px_OLT_Sadlers.jpg",
+      "description": "In a crumbling house full of dinosaur bones and fossils, three adopted sisters – Pauline, Petrova and Posy – are learning who they are and dreaming about what they want to be. Under the watchful eyes and guidance of their new guardians and some unlikely lodgers, they fight to pursue their individua…"
+    },
+    {
+      "id": "olt:swan-lake-111476620",
+      "title": "Swan Lake",
+      "venue": "London Coliseum",
+      "startDate": "2027-09-21",
+      "endDate": "2027-09-25",
+      "url": "https://officiallondontheatre.com/show/swan-lake-111476620/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/09/SLGC-SEE-onsale-1200x600-1.jpg",
+      "description": "Prince Siegfried’s heart is captured by Odette, a princess cursed to live as a swan by day. Their fates entwine in a battle against evil."
+    },
+    {
+      "id": "olt:its-a-sin-111478359",
+      "title": "It’s A Sin",
+      "venue": "Sadler's Wells",
+      "startDate": "2027-10-05",
+      "endDate": "2027-10-16",
+      "url": "https://officiallondontheatre.com/show/its-a-sin-111478359/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/IAS044_Tour_SOLT_DigiAssets_V1_1200-x-600.jpg",
+      "description": "Rambert’s new dance work It’s A Sin is inspired by the TV series by Russell T Davies, directed and choreographed by Benoit Swan Pouffer."
+    },
+    {
+      "id": "olt:the-humans-111478678",
+      "title": "The Humans",
+      "venue": "Theatre Royal Haymarket",
+      "startDate": "2027-10-30",
+      "endDate": "2028-01-29",
+      "url": "https://officiallondontheatre.com/show/the-humans-111478678/",
+      "imageUrl": "https://officiallondontheatre.com/app/uploads/2026/11/8825_04_TH_LTD_1200x600.jpg",
+      "description": "Matt Smith stars in this dazzling new theatrical adventure by Jack Thorne based on the novel by international bestselling author Matt Haig."
+    },
+    {
+      "id": "stratford-east:jack-and-the-beanstalk",
+      "title": "Jack and the Beanstalk",
+      "venue": "Stratford East",
+      "startDate": "2027-11-20",
+      "endDate": "2027-12-31",
+      "url": "https://www.stratfordeast.com/whats-on/jack-and-the-beanstalk/",
+      "imageUrl": "https://images.stratfordeast.com/production/files/2027/Jack-and-the-Beanstalk/Newsletter-size.jpg?w=400&h=300&q=100&auto=format&fit=crop&dm=1793627914&s=6eba17f40f558e08ce042e35724200a8",
+      "description": "Family"
+    },
+    {
+      "id": "royal-court:afterbirth",
+      "title": "Afterbirth",
+      "credits": "by Nina Segal. Directed by Maria Aberg.",
+      "venue": "Royal Court Theatre",
+      "startDate": "2028-01-15",
+      "endDate": "2028-02-26",
+      "url": "https://royalcourttheatre.com/events/afterbirth",
+      "imageUrl": "https://royalcourt-theatre.transforms.svdcdn.com/production/2027/WEBSITE-IMAGES/1000x618.png?w=400&h=247&q=100&auto=format&fit=crop&dm=1793187708&s=87fc4df4de9419b54b8cb74b7aa5b891"
+    }
+  ]
+}

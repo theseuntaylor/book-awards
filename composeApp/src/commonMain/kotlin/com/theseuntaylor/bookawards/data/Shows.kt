@@ -30,7 +30,9 @@ data class Show(
     val imageUrl: String? = null,
     val description: String? = null,
     /** Why it's listed, written when it was curated. */
-    val note: String? = null
+    val note: String? = null,
+    /** Picked in data/shows-curated.json; everything else is published so you can browse it. */
+    val likelyToWatch: Boolean = false
 )
 
 data class ShowsData(val generatedAt: String?, val shows: List<Show>)

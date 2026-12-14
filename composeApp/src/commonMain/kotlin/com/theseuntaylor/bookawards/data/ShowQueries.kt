@@ -5,6 +5,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
 
 enum class ShowSection(val label: String) {
+    LIKELY_TO_WATCH("Likely to watch"),
     ON_NOW("On now"),
     OPENING_SOON("Opening soon"),
     LATER("Later")
@@ -37,14 +38,35 @@ fun List<Show>.sections(today: LocalDate): List<ShowGroup> {
     }
 }
 
+/**
+ * The Theatre tab's list: the picks first in their own section, then everything else by date. Filtered to only
+ * the picks, they're grouped by date instead, since one section would just repeat the filter.
+ */
+fun List<Show>.theatreSections(today: LocalDate, likelyToWatchOnly: Boolean): List<ShowGroup> {
+    val (picks, others) = partition { it.likelyToWatch }
+    if (likelyToWatchOnly) return picks.sections(today)
+    if (picks.isEmpty()) return others.sections(today)
+    // In the order their date sections would list them: what's closing first, then what's opening.
+    val ordered = picks.sections(today).flatMap { it.shows }
+    return listOf(ShowGroup(ShowSection.LIKELY_TO_WATCH, ordered)) + others.sections(today)
+}
+
 /** The theatre without the space: "National Theatre (Olivier Theatre)" is "National Theatre". */
 val Show.venueName: String get() = venue.substringBefore(" (").trim()
 
-fun List<Show>.venues(): List<String> = map { it.venueName }.distinct().sorted()
+/** Official London Theatre's listings span about 70 West End and fringe venues, so the filter groups them. */
+const val WEST_END_AND_OTHER = "West End & other"
+
+/** The venue as the filter shows it: our own sources by name, Official London Theatre's (`olt:` IDs) as one group. */
+val Show.filterVenue: String get() = if (id.startsWith("olt:")) WEST_END_AND_OTHER else venueName
+
+/** Alphabetical, with the West End group last. */
+fun List<Show>.venues(): List<String> =
+    map { it.filterVenue }.distinct().sortedWith(compareBy<String> { it == WEST_END_AND_OTHER }.thenBy { it })
 
 /** Filters by venues hidden rather than shown, so a venue new to the data appears without anyone opting in. */
 fun List<Show>.withoutVenues(hidden: Set<String>): List<Show> =
-    if (hidden.isEmpty()) this else filter { it.venueName !in hidden }
+    if (hidden.isEmpty()) this else filter { it.filterVenue !in hidden }
 
 private val monthAbbreviations = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 

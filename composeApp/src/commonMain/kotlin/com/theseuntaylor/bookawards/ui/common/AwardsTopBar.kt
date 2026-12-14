@@ -27,6 +27,25 @@ fun AwardsTopBar(
     scrollBehavior: TopAppBarScrollBehavior,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
+    FilterTopBar(title, scrollBehavior, actions) {
+        AwardFilterRow(
+            selectedAwards = selectedAwards,
+            onToggle = onToggleAward,
+            winnersOnly = winnersOnly,
+            onToggleWinners = onToggleWinners
+        )
+    }
+}
+
+/** A top app bar with a row of filter chips under it, tinted together when content scrolls beneath. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FilterTopBar(
+    title: String,
+    scrollBehavior: TopAppBarScrollBehavior,
+    actions: @Composable RowScope.() -> Unit = {},
+    filters: @Composable () -> Unit
+) {
     val barColor by animateColorAsState(
         if (scrollBehavior.state.overlappedFraction > 0.01f) {
             MaterialTheme.colorScheme.surfaceContainer
@@ -45,12 +64,7 @@ fun AwardsTopBar(
                     scrolledContainerColor = Color.Transparent
                 )
             )
-            AwardFilterRow(
-                selectedAwards = selectedAwards,
-                onToggle = onToggleAward,
-                winnersOnly = winnersOnly,
-                onToggleWinners = onToggleWinners
-            )
+            filters()
         }
     }
 }

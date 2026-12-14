@@ -8,7 +8,7 @@ struct BookSection<Content: View>: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title)
                 .font(.headingFont(.title3, medium: true))
-                .foregroundStyle(Color.brand)
+                .foregroundStyle(ThemeColor.primary)
             content
         }
     }
