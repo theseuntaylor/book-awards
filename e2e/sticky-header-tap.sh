@@ -26,7 +26,7 @@ sleep 1.5
 
 before=$(dump_ui)
 echo "$before" >"$OUT/before-tap.xml"
-header_bounds=$(echo "$before" | grep -o 'text="20[0-9][0-9]"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]')
+header_bounds=$(echo "$before" | grep -o 'text="20[0-9][0-9][^"]*"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]')
 if [[ -z "$header_bounds" ]]; then
     echo "FAIL: no year header on screen" | tee "$OUT/result.txt"
     exit 1

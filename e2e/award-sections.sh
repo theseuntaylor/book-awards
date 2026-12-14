@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# E2E: Home groups each year's books under a heading per award ("Booker Prize", then its books), instead of
-# repeating the award on every row.
+# E2E: Home heads each award's books in a year with "<year> (<award>)", e.g. "2026 (Booker Prize)", instead
+# of a year heading and repeating the award on every row.
 #
 # Ways this can fail, each checked below:
-#   1. A year has no award headings: its first entry is a book.
-#   2. Rows still repeat the award name, so it shows many times per year instead of once.
-#   3. An award's books are split, so its heading shows twice in one year.
-#   4. Headings come out of order against the list's sort (Booker, National Book Award, Pulitzer).
+#   1. The old layout is back: a heading that is just a year, or just an award name.
+#   2. Rows still repeat the award name.
+#   3. One year's award shows under two headings (its books are split).
+#   4. Headings come out of order: years newest first, then Booker, National Book Award, Pulitzer.
 #   5. A heading has no books under it (left behind when the filter hides that award).
 #   6. Tapping a heading opens a book.
 #   7. The other awards' headings are missing further down.
@@ -74,32 +74,33 @@ seen, rows = set(), []
 for y, x, text in labels:  # one entry per label, top to bottom (iOS reports some twice)
     if (y, text) not in seen:
         seen.add((y, text)); rows.append((y, text))
-years = [i for i, (_, t) in enumerate(rows) if re.fullmatch(r"20\d\d", t)]
-problems = []
-if not years:
-    problems.append("no year on screen")
+HEADING = re.compile(r"(20\d\d) \((.+)\)")
+first = next((i for i, (_, t) in enumerate(rows) if HEADING.fullmatch(t)), None)
+problems, headings = [], []
+if first is None:
+    problems.append("no '<year> (<award>)' heading on screen")
 else:
-    rows = rows[years[0]:]  # the list only, below the top bar and filter chips
-    current_year, awards_in_year = None, []
-    previous = None
+    rows = rows[first:]  # the list only, below the top bar and filter chips
     for i, (_, t) in enumerate(rows):
+        m = HEADING.fullmatch(t)
         if re.fullmatch(r"20\d\d", t):
-            current_year, awards_in_year = t, []
-            nxt = next((r for _, r in rows[i + 1:]), None)
-            if nxt is not None and nxt not in AWARDS:
-                problems.append(f"{t} starts with '{nxt}', not an award heading")          # 1
+            problems.append(f"a plain '{t}' year heading")                                     # 1
         elif t in AWARDS:
-            if t == hidden:
-                problems.append(f"{t} heading shows although it's filtered out")             # 5
-            if t in awards_in_year:
-                problems.append(f"{t} shows more than once in {current_year}")              # 2, 3
-            elif awards_in_year and AWARDS.index(t) < AWARDS.index(awards_in_year[-1]):
-                problems.append(f"{t} comes after {awards_in_year[-1]} in {current_year}")  # 4
-            awards_in_year.append(t)
-            if i + 1 < len(rows) and (rows[i + 1][1] in AWARDS or re.fullmatch(r"20\d\d", rows[i + 1][1])):
-                problems.append(f"{t} in {current_year} has no books under it")             # 5
-    if not any(t in AWARDS for _, t in rows):
-        problems.append("no award heading in the list")
+            problems.append(f"'{t}' shows on its own, as a subheading or on a row")              # 1, 2
+        elif m:
+            year, award = int(m.group(1)), m.group(2)
+            if award not in AWARDS:
+                problems.append(f"'{t}' names an unknown award")
+                continue
+            if award == hidden:
+                problems.append(f"'{t}' shows although {award} is filtered out")               # 5
+            if (year, award) in headings:
+                problems.append(f"'{t}' shows twice")                                            # 3
+            elif headings and (year, -AWARDS.index(award)) > (headings[-1][0], -AWARDS.index(headings[-1][1])):
+                problems.append(f"'{t}' comes after '{headings[-1][0]} ({headings[-1][1]})'")     # 4
+            headings.append((year, award))
+            if i + 1 < len(rows) and HEADING.fullmatch(rows[i + 1][1]):
+                problems.append(f"'{t}' has no books under it")                                  # 5
 open(sys.argv[1].rsplit("/", 1)[0] + "/check.txt", "w").write("; ".join(problems))
 sys.exit(1 if problems else 0)
 PY

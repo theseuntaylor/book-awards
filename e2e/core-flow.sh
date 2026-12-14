@@ -34,13 +34,13 @@ wait_for() {
 adb shell pm clear "$APP" >/dev/null
 adb shell am start -W -n "$APP/.MainActivity" >/dev/null
 
-wait_for 'text="20[0-9][0-9]"' 15 || fail "the list never showed a year"
+wait_for 'text="20[0-9][0-9][^"]*"' 15 || fail "the list never showed a year"
 capture 1-list
 
 # The first tappable row below the topmost year header is the newest book.
 # (uiautomator doesn't list sticky headers in screen order, so sort by position.)
 list=$(cat "$OUT/1-list.xml")
-header_bottom=$(grep -o 'text="20[0-9][0-9]"[^>]*bounds="[^"]*"' <<<"$list" | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]' |
+header_bottom=$(grep -o 'text="20[0-9][0-9][^"]*"[^>]*bounds="[^"]*"' <<<"$list" | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]' |
     tr '[],' '   ' | sort -n -k2 | head -1 | awk '{ print $4 }')
 row=$(grep -o 'clickable="true"[^>]*bounds="[^"]*"' <<<"$list" | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]' |
     awk -v min="$header_bottom" -F'[][,]' '$3 >= min { print; exit }')

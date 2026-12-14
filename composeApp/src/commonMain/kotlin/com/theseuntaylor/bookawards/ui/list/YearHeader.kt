@@ -9,12 +9,24 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.theseuntaylor.bookawards.data.Award
 
+/** The pinned heading for one award's books in a year, e.g. "2026 (Booker Prize)". */
 @Composable
-internal fun YearHeader(year: Int) {
+internal fun YearHeader(year: Int, award: Award) {
     Text(
-        text = year.toString(),
+        // The award 2sp smaller than the year.
+        text = buildAnnotatedString {
+            append(year.toString())
+            withStyle(SpanStyle(fontSize = (MaterialTheme.typography.headlineSmall.fontSize.value - 2).sp)) {
+                append(" (${award.displayName})")
+            }
+        },
         style = MaterialTheme.typography.headlineSmall,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier

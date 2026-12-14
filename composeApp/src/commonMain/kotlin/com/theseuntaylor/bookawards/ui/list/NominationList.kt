@@ -35,13 +35,11 @@ internal fun NominationList(
         modifier = modifier,
         contentPadding = PaddingValues(bottom = 16.dp + bottomInset)
     ) {
+        // One pinned heading per year and award, e.g. "2026 (Booker Prize)", in the list's order.
         nominations.groupBy { it.year }.forEach { (year, nominationsForYear) ->
-            stickyHeader(key = year) {
-                YearHeader(year)
-            }
             nominationsForYear.groupByAward().forEach { group ->
-                item(key = "$year|${group.award.name}") {
-                    AwardHeader(group.award)
+                stickyHeader(key = "$year|${group.award.name}") {
+                    YearHeader(year, group.award)
                 }
                 items(group.nominations, key = { it.id }) { nomination ->
                     NominationListItem(
