@@ -1,0 +1,83 @@
+# Opens every running show in the Theatre list, in list order, and checks its page: once the image has loaded, the
+# status menu and Book tickets are fully on screen (a wide image once pushed the page sideways).
+# Run by e2e/maestro-ios-every-show.sh, which passes SHOWS_DATA_URL and SHOWS: a JSON list of
+# {"title": <regex for the row's title>, "name": <title>} in the order the list shows them.
+appId: com.theseuntaylor.bookawards
+name: Every show page fits the screen (iOS)
+---
+- launchApp:
+    clearState: true
+    arguments:
+      showsDataUrl: ${SHOWS_DATA_URL}
+- tapOn: "Theatre"
+- extendedWaitUntil:
+    visible: "Likely to watch"
+    timeout: 20000
+- evalScript: ${output.shows = JSON.parse(SHOWS); output.i = 0}
+- repeat:
+    while:
+      true: ${output.i < output.shows.length}
+    commands:
+      - evalScript: ${output.title = output.shows[output.i].title; output.name = output.shows[output.i].name; output.shot = 'show-' + ('00' + (output.i + 1)).slice(-3)}
+      - runFlow:
+          file: ios-find-show.yaml
+          env:
+            TITLE: ${output.title}
+          label: "Open ${output.name}"
+      # A row under the sticky section header or the floating tab bar may take no tap: nudge the list and retry.
+      - runFlow:
+          when:
+            notVisible:
+              id: "show-status"
+          label: "Retry ${output.name} from nearer the middle"
+          commands:
+            - swipe:
+                start: 50%, 40%
+                end: 50%, 60%
+            - runFlow:
+                file: ios-find-show.yaml
+                env:
+                  TITLE: ${output.title}
+      - runFlow:
+          when:
+            notVisible:
+              id: "show-status"
+          label: "Retry ${output.name} from higher up"
+          commands:
+            - swipe:
+                start: 50%, 60%
+                end: 50%, 40%
+            - runFlow:
+                file: ios-find-show.yaml
+                env:
+                  TITLE: ${output.title}
+      - assertVisible:
+          id: "show-status"
+          label: "${output.name}: the show page opened"
+      # The image box's id turns from show-image-loading to show-image once the picture has loaded.
+      - extendedWaitUntil:
+          visible:
+            id: "show-image"
+          # Some venue images are over 1 MB and take a while.
+          timeout: 60000
+          label: "${output.name}: the image loaded"
+      - scrollUntilVisible:
+          element:
+            id: "show-status"
+          visibilityPercentage: 100
+          timeout: 2000
+          label: "${output.name}: the status menu fits the screen"
+      - scrollUntilVisible:
+          element:
+            id: "book-tickets"
+          visibilityPercentage: 100
+          timeout: 2000
+          label: "${output.name}: Book tickets fits the screen"
+      - takeScreenshot: ${output.shot}
+      - tapOn:
+          id: "BackButton"
+          label: "Back to the list"
+      - evalScript: ${output.i = output.i + 1}
+- assertTrue:
+    condition: ${output.i == output.shows.length}
+    label: "Opened every show"
