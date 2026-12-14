@@ -1,0 +1,23 @@
+# Used by buy-links.yaml: taps the shop SHOP under "Where to buy", screenshots the browser as SHOT and comes
+# back to the book. On iOS it also checks Safari opened SITE (a regex matching its address bar). On Android the
+# wrapper checks the opened links from the device log, which has the full URL.
+appId: com.theseuntaylor.bookawards
+---
+- assertVisible: ${SHOP}
+- tapOn: ${SHOP}
+- waitForAnimationToEnd:
+    timeout: 5000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: ${SITE}
+          timeout: 15000
+- takeScreenshot: ${SHOT}
+# Back to the app without restarting it. The book screen still being there shows the app didn't crash.
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: Where to buy
+    timeout: 10000
