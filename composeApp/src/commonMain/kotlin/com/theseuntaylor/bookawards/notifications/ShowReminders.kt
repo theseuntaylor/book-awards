@@ -91,6 +91,17 @@ class ShowReminderScheduler(
             "Notifications are turned off for Book Awards in system settings"
         }
 
+    /**
+     * For builds with the theatre flag off: drops reminders an earlier build scheduled. The bell's setting
+     * stays, so a later build with the flag on schedules them again.
+     */
+    fun cancelScheduled() {
+        val ids = preferences.scheduledIds
+        if (ids.isEmpty()) return
+        notifier.cancel(ids)
+        preferences.scheduledIds = emptyList()
+    }
+
     /** Call whenever shows or statuses change. Returns how many reminders are scheduled. */
     fun reschedule(shows: List<Show>, statuses: Map<String, ShowStatus>): Int {
         if (!enabled) return 0
