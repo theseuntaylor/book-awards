@@ -22,13 +22,13 @@ final class BookAwardsUITests: XCTestCase {
     func testHomeLibraryAndBook() {
         // 1. Home: recent years only, ending with a link to the Library.
         XCTAssertTrue(app.navigationBars["Book Awards"].waitForExistence(timeout: 20))
-        XCTAssertTrue(app.staticTexts[String(firstHomeYear + 2)].waitForExistence(timeout: 10), "no current-year section on Home")
+        XCTAssertTrue(homeHeading(firstHomeYear + 2).waitForExistence(timeout: 10), "no current-year section on Home")
         screenshot("1-home")
 
         let libraryLink = app.buttons["Earlier years are in the Library"]
         for _ in 0..<60 where !libraryLink.isHittable { app.swipeUp(velocity: .fast) }
         XCTAssertTrue(libraryLink.isHittable, "Home never reached the Library link")
-        XCTAssertFalse(app.staticTexts[String(firstHomeYear - 1)].exists, "Home shows \(firstHomeYear - 1)")
+        XCTAssertFalse(homeHeading(firstHomeYear - 1).exists, "Home shows \(firstHomeYear - 1)")
         screenshot("2-home-end")
 
         // 2. The link opens the Library, starting with the year before Home's window, with covers loading.
@@ -136,7 +136,7 @@ final class BookAwardsUITests: XCTestCase {
     /// e2e/ios.sh runs this on a build with the theatre flag off, which is also the default build.
     func testTheatreFlagOff() {
         XCTAssertTrue(app.tabBars.buttons["Library"].waitForExistence(timeout: 20))
-        XCTAssertTrue(app.staticTexts[String(firstHomeYear + 2)].waitForExistence(timeout: 10), "no current-year section on Home")
+        XCTAssertTrue(homeHeading(firstHomeYear + 2).waitForExistence(timeout: 10), "no current-year section on Home")
         // Long enough for the launch fetch of shows to have happened if it was going to.
         sleep(5)
         XCTAssertFalse(app.tabBars.buttons["Theatre"].exists, "the Theatre tab shows with the flag off")
@@ -157,6 +157,11 @@ final class BookAwardsUITests: XCTestCase {
         let item = menuItems(label).firstMatch
         XCTAssertTrue(item.waitForExistence(timeout: 5), "no \(label) in the filter menu")
         return item
+    }
+
+    /// A Home heading for the year, e.g. "2026 (Booker Prize)".
+    private func homeHeading(_ year: Int) -> XCUIElement {
+        app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "\(year) (")).firstMatch
     }
 
     private func screenshot(_ name: String) {

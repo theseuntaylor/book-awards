@@ -14,7 +14,7 @@
 		16A322BA4DE124FD50FCA6B9 /* ThemeColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9112614A76869A8AC7A9F1 /* ThemeColor.swift */; };
 		22EA1CB33A17DCC6FC82406D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F543015C899423D4B01CEB2E /* Assets.xcassets */; };
 		24C3132A5AE1B9AB6E6F8E05 /* WinnerChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 073E52D946F032EEC6A8A87E /* WinnerChip.swift */; };
-		E2CC309D7B67126602CA1449 /* AwardHeading.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0819C328BE9E56D1F890486 /* AwardHeading.swift */; };
+		E2CC309D7B67126602CA1449 /* YearAwardHeading.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0819C328BE9E56D1F890486 /* YearAwardHeading.swift */; };
 		2D24714B3747BE4E50DCDE22 /* ShowStatusMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD370F200A704009D1E91B8 /* ShowStatusMenu.swift */; };
 		307C2654CD5972A25FB7FD87 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668CECA83ACC03A83C85A623 /* iOSApp.swift */; };
 		38932A1527C89C7E7BBC21A5 /* LikelyToWatchChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881AE9F40A23DAEF4387BCBE /* LikelyToWatchChip.swift */; };
@@ -54,7 +54,7 @@
 /* Begin PBXFileReference section */
 		00E68F58D3B8CD96DE8F13C4 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		073E52D946F032EEC6A8A87E /* WinnerChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WinnerChip.swift; sourceTree = "<group>"; };
-		B0819C328BE9E56D1F890486 /* AwardHeading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardHeading.swift; sourceTree = "<group>"; };
+		B0819C328BE9E56D1F890486 /* YearAwardHeading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearAwardHeading.swift; sourceTree = "<group>"; };
 		0D87E1213D667F2006F43C5B /* ReadingStatusMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingStatusMenu.swift; sourceTree = "<group>"; };
 		1186A77727A4B985C12BEB86 /* BookHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookHeaderView.swift; sourceTree = "<group>"; };
 		17B4A265B4DE139603CCFF68 /* BookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookView.swift; sourceTree = "<group>"; };
@@ -123,7 +123,7 @@
 				4D868B11D4BC020767A8CC0F /* ToastView.swift */,
 				8100B6EEB01E5D63880DFE08 /* VenueFilterMenu.swift */,
 				073E52D946F032EEC6A8A87E /* WinnerChip.swift */,
-				B0819C328BE9E56D1F890486 /* AwardHeading.swift */,
+				B0819C328BE9E56D1F890486 /* YearAwardHeading.swift */,
 				610FADB4763DA65795B7042C /* YearShelfView.swift */,
 			);
 			path = iosApp;
@@ -308,7 +308,7 @@
 				55DEA8B101B2225D572E57D0 /* ToastView.swift in Sources */,
 				DB0E2B7427EFF0DF69692064 /* VenueFilterMenu.swift in Sources */,
 				24C3132A5AE1B9AB6E6F8E05 /* WinnerChip.swift in Sources */,
-				E2CC309D7B67126602CA1449 /* AwardHeading.swift in Sources */,
+				E2CC309D7B67126602CA1449 /* YearAwardHeading.swift in Sources */,
 				C750B38E76A2A77DA9D003B2 /* YearShelfView.swift in Sources */,
 				307C2654CD5972A25FB7FD87 /* iOSApp.swift in Sources */,
 			);

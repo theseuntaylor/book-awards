@@ -45,9 +45,9 @@ enum BrandFont {
 }
 
 extension Font {
-    /// Android's display, headline and title roles.
-    static func headingFont(_ style: Font.TextStyle, medium: Bool = false) -> Font {
-        brand("heading", style, medium)
+    /// Android's display, headline and title roles; `smallerBy` points below the style's size.
+    static func headingFont(_ style: Font.TextStyle, medium: Bool = false, smallerBy: CGFloat = 0) -> Font {
+        brand("heading", style, medium, smallerBy)
     }
 
     /// Android's body and label roles.
@@ -55,12 +55,13 @@ extension Font {
         brand("body", style, medium)
     }
 
-    private static func brand(_ role: String, _ style: Font.TextStyle, _ medium: Bool) -> Font {
+    private static func brand(_ role: String, _ style: Font.TextStyle, _ medium: Bool, _ smallerBy: CGFloat = 0) -> Font {
+        let size = UIFont.preferredFont(forTextStyle: style.uiTextStyle).pointSize - smallerBy
         guard let name = BrandFont.name(role, medium: medium) else {
-            return .system(style, weight: medium ? .medium : .regular)
+            return smallerBy == 0 ? .system(style, weight: medium ? .medium : .regular) : .system(size: size, weight: medium ? .medium : .regular)
         }
         // relativeTo keeps Dynamic Type scaling.
-        return .custom(name, size: UIFont.preferredFont(forTextStyle: style.uiTextStyle).pointSize, relativeTo: style)
+        return .custom(name, size: size, relativeTo: style)
     }
 }
 

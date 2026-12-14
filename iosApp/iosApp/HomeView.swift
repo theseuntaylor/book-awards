@@ -13,20 +13,18 @@ struct HomeView: View {
                     ProgressView()
                 } else {
                     List {
+                        // One pinned heading per year and award, e.g. "2026 (Booker Prize)".
                         ForEach(model.homeYears, id: \.year) { group in
-                            Section {
-                                ForEach(group.awards, id: \.award) { awardGroup in
-                                    AwardHeading(award: awardGroup.award)
+                            ForEach(group.awards, id: \.award) { awardGroup in
+                                Section {
                                     ForEach(awardGroup.nominations, id: \.self) { nomination in
                                         NavigationLink(value: nomination) {
                                             NominationRow(nomination: nomination, readingStatus: model.readingStatus(of: nomination))
                                         }
                                     }
+                                } header: {
+                                    YearAwardHeading(year: group.year, award: awardGroup.award)
                                 }
-                            } header: {
-                                Text(String(group.year))
-                                    .font(.headingFont(.title3))
-                                    .foregroundStyle(ThemeColor.primary)
                             }
                         }
                         Section {
