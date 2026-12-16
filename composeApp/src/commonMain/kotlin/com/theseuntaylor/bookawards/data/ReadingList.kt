@@ -39,7 +39,9 @@ class ReadingList(private val settings: Settings) {
     private fun save() = settings.putString(KEY, Json.encodeToString(statuses.value))
 
     private fun load(): Map<String, ReadingStatus> =
-        settings.getStringOrNull(KEY)?.let { Json.decodeFromString<Map<String, ReadingStatus>>(it) }.orEmpty()
+        // Unreadable data (e.g. a status from a newer version) starts empty instead of crashing at launch.
+        settings.getStringOrNull(KEY)?.let { runCatching { Json.decodeFromString<Map<String, ReadingStatus>>(it) }.getOrNull() }
+            .orEmpty()
 
     private companion object {
         const val KEY = "readingStatuses"
