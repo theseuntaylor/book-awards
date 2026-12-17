@@ -36,8 +36,9 @@ class DataRefresh internal constructor(
 
     fun refreshNow() {
         if (refreshing) return
+        // Set before launching: a second tap can come before the coroutine runs.
+        refreshing = true
         scope.launch {
-            refreshing = true
             val outcome = store.refresh()
             refreshing = false
             snackbarHostState.showSnackbar(describe(outcome))
