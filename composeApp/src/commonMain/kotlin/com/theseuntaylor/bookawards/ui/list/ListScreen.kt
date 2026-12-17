@@ -32,6 +32,8 @@ fun ListScreen(
     nominations: List<Nomination>?,
     selectedAwards: Set<Award>,
     onToggleAward: (Award) -> Unit,
+    winnersOnly: Boolean,
+    onToggleWinners: () -> Unit,
     readingStatuses: Map<String, ReadingStatus>,
     onOpenNomination: (Nomination) -> Unit,
     onOpenLibrary: () -> Unit,
@@ -53,6 +55,8 @@ fun ListScreen(
                 title = "Book Awards",
                 selectedAwards = selectedAwards,
                 onToggleAward = onToggleAward,
+                winnersOnly = winnersOnly,
+                onToggleWinners = onToggleWinners,
                 scrollBehavior = scrollBehavior,
                 actions = {
                     IconButton(onClick = onToggleReminders) {
@@ -80,7 +84,7 @@ fun ListScreen(
                 modifier = Modifier.padding(top = padding.calculateTopPadding())
             ) {
                 NominationList(
-                    nominations = nominations.filterByAwards(selectedAwards),
+                    nominations = nominations.filterByAwards(selectedAwards, winnersOnly),
                     readingStatuses = readingStatuses,
                     onOpenNomination = onOpenNomination,
                     bottomInset = padding.calculateBottomPadding(),

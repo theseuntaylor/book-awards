@@ -11,6 +11,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var nominations: [Nomination]?
     @Published private(set) var readingStatuses: [String: ReadingStatus] = [:]
     @Published var selectedAwards = Set(AppModel.allAwards)
+    @Published var winnersOnly = false
     @Published private(set) var remindersOn: Bool
     @Published private(set) var toast: String?
 
@@ -54,12 +55,12 @@ final class AppModel: ObservableObject {
 
     var homeYears: [YearGroup] {
         guard let nominations else { return [] }
-        return shared.homeYears(all: nominations, awards: selectedAwards)
+        return shared.homeYears(all: nominations, awards: selectedAwards, winnersOnly: winnersOnly)
     }
 
     var libraryShelves: [YearGroup] {
         guard let nominations else { return [] }
-        return shared.libraryShelves(all: nominations, awards: selectedAwards)
+        return shared.libraryShelves(all: nominations, awards: selectedAwards, winnersOnly: winnersOnly)
     }
 
     func nominations(for book: Nomination) -> [Nomination] {

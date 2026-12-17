@@ -1,8 +1,9 @@
 # Book Awards
 
 A Kotlin Multiplatform (Compose Multiplatform) app for browsing books nominated for
-literary awards, with a filter to pick which awards to show. **Home** lists the current year and the
-two before it; the **Library** tab shelves every earlier year as a sideways-scrolling row of covers
+literary awards, with a filter to pick which awards to show and a Winners chip (a "Winners only" menu
+item on iOS) to show only the books that won. **Home** lists the current year and the two before it;
+the **Library** tab shelves every earlier year as a sideways-scrolling row of covers
 (`HOME_YEARS` in `data/YearWindow.kt`). Tap a book for its cover, description, every nomination it
 received and links to search for it at Waterstones, Amazon and Daunt Books; mark it Want to read / Reading / Read; and turn on the bell to get a notification on award
 announcement days. The **Theatre** tab (behind a feature flag, off by default) lists upcoming London theatre (on now, opening within 30
@@ -283,6 +284,8 @@ e2e/pipeline.sh            # rebuilds the dataset from live sources and checks a
 e2e/library.sh             # Home shows only recent years; Library shelves scroll, show covers, open books
 e2e/buy-links.sh <serial>  # a book's Where to buy links open each shop's search for it, encoded correctly
 e2e/maestro-buy-links.sh android [serial] | ios <udid>  # the same with Maestro (e2e/maestro/buy-links.yaml), on Android and iOS
+e2e/winners-filter.sh      # the Winners chip hides every non-winner on Home and in the Library
+e2e/maestro-winners-filter.sh android [serial] | ios <udid>  # the same with Maestro (e2e/maestro/winners-filter.yaml), on Android and iOS
 e2e/shows-pipeline.sh      # theatre: unit tests, then a live run of every source, checking what would publish
 e2e/theatre.sh [serial]    # Theatre tab: picks first, sections, ended runs hidden, Likely to watch tag and filter, West End grouping, venue filter, status, reminders, booking link; then nothing of it with the flag off
 e2e/ios.sh [udid]          # iOS: the same journeys on a simulator via XCUITest, Theatre on served test shows (-showsDataUrl, Debug only), then no Theatre tab with the flag off; screenshots exported

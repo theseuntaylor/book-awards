@@ -1,0 +1,78 @@
+# The Winners filter hides every book that didn't win, on Home and in the Library, and switching it off
+# brings them back. Runs through e2e/maestro-winners-filter.sh.
+#
+# Ways this can fail:
+#   1. There's no Winners filter.
+#   2. Turning it on leaves a Shortlist, Longlist, Finalist or Nominee book anywhere on Home.
+#   3. It hides the winners too.
+#   4. The Library doesn't keep the filter, or shows a non-winner with it on.
+#   5. Turning it off doesn't bring the other books back.
+# The scrolls are slow drags of less than a screen, so no row goes past between two checks.
+appId: com.theseuntaylor.bookawards
+env:
+  NOT_WINNER: '(Shortlist|Longlist|Finalist|Nominee)'
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: '20[0-9]{2}'
+    timeout: 20000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible: Winners
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: Filter awards
+- takeScreenshot: 1-home
+
+# Without the filter, Home has books that didn't win (otherwise the checks below prove nothing).
+- extendedWaitUntil:
+    visible: ${NOT_WINNER}
+    timeout: 10000
+
+# With it, Home lists winners only, all the way down to the Library link.
+- runFlow: winners-toggle.yaml
+- assertNotVisible: ${NOT_WINNER}
+- assertVisible: Winner
+- takeScreenshot: 2-home-winners
+- repeat:
+    times: 40
+    while:
+      notVisible: Earlier years are in the Library
+    commands:
+      - assertNotVisible: ${NOT_WINNER}
+      - swipe:
+          start: 50%, 70%
+          end: 50%, 35%
+          duration: 1200
+- assertVisible: Earlier years are in the Library
+- assertNotVisible: ${NOT_WINNER}
+- takeScreenshot: 3-home-winners-end
+
+# The filter carries over to the Library.
+- tapOn: Library
+- extendedWaitUntil:
+    visible: Winner
+    timeout: 10000
+- takeScreenshot: 4-library-winners
+- repeat:
+    times: 8
+    commands:
+      - assertNotVisible: ${NOT_WINNER}
+      - swipe:
+          start: 50%, 70%
+          end: 50%, 35%
+          duration: 1200
+- assertNotVisible: ${NOT_WINNER}
+- assertVisible: Winner
+
+# Switching it off brings the others back.
+- runFlow: winners-toggle.yaml
+- extendedWaitUntil:
+    visible: ${NOT_WINNER}
+    timeout: 5000
+- takeScreenshot: 5-library-all
