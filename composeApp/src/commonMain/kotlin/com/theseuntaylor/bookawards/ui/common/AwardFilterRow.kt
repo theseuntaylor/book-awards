@@ -21,7 +21,9 @@ import com.theseuntaylor.bookawards.data.Award
 @Composable
 internal fun AwardFilterRow(
     selectedAwards: Set<Award>,
-    onToggle: (Award) -> Unit
+    onToggle: (Award) -> Unit,
+    winnersOnly: Boolean,
+    onToggleWinners: () -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -30,24 +32,29 @@ internal fun AwardFilterRow(
             .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        FilterTag(label = "Winners", selected = winnersOnly, onClick = onToggleWinners)
         Award.entries.forEach { award ->
-            val selected = award in selectedAwards
-            FilterChip(
-                selected = selected,
-                onClick = { onToggle(award) },
-                label = { Text(award.displayName) },
-                leadingIcon = if (selected) {
-                    {
-                        Icon(
-                            imageVector = Icons.Filled.Done,
-                            contentDescription = null,
-                            modifier = Modifier.size(FilterChipDefaults.IconSize)
-                        )
-                    }
-                } else {
-                    null
-                }
-            )
+            FilterTag(label = award.displayName, selected = award in selectedAwards, onClick = { onToggle(award) })
         }
     }
+}
+
+@Composable
+private fun FilterTag(label: String, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(label) },
+        leadingIcon = if (selected) {
+            {
+                Icon(
+                    imageVector = Icons.Filled.Done,
+                    contentDescription = null,
+                    modifier = Modifier.size(FilterChipDefaults.IconSize)
+                )
+            }
+        } else {
+            null
+        }
+    )
 }

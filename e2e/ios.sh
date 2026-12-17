@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # E2E (iOS): runs the SwiftUI app's UI test (iosApp/iosAppUITests) on a simulator: Home's recent years and
-# Library link, the Library's cover shelves, opening a book, setting a reading status, the tabs, and the
-# Theatre tab (sections, the Likely to watch tag and filter, West End grouping, opening a show, setting its
+# Library link, the Library's cover shelves, opening a book, setting a reading status, the tabs, the
+# "Winners only" filter and the Theatre tab (sections, the Likely to watch tag and filter, West End grouping, opening a show, setting its
 # status) against test shows served locally (e2e/test_shows.py), passed to the app's Debug build as -showsDataUrl.
 # Then rebuilds with the theatreEnabled flag off and checks there's no Theatre tab and no request for shows.
 # Usage: e2e/ios.sh [simulator-udid]   (defaults to the newest available iPhone simulator)
@@ -74,4 +74,4 @@ if (( requests_before == 0 || $(wc -l <"$OUT/requests.log") != requests_before )
     echo "FAIL: the app fetched shows with the theatre flag off (or never did with it on); see $OUT/requests.log" | tee "$OUT/result.txt"
     exit 1
 fi
-echo "PASS: Home shows recent years and links to the Library; covers load on sideways-scrolling shelves; a book opens, takes a reading status that shows on its shelf; tabs switch; Theatre lists test shows in sections, tags and filters the picks, groups the West End, opens one, and shows its status in the list; with the flag off, no Theatre tab and no shows request" | tee "$OUT/result.txt"
+echo "PASS: Home shows recent years and links to the Library; covers load on sideways-scrolling shelves; a book opens, takes a reading status that shows on its shelf; tabs switch; Winners only hides every non-winner on Home and in the Library; Theatre lists test shows in sections, tags and filters the picks, groups the West End, opens one, and shows its status in the list; with the flag off, no Theatre tab and no shows request" | tee "$OUT/result.txt"

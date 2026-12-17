@@ -59,6 +59,7 @@ fun App() {
         val store = AppDependencies.nominationStore
         val nominations by store.nominations.collectAsState()
         var selectedAwards by remember { mutableStateOf(Award.entries.toSet()) }
+        var winnersOnly by remember { mutableStateOf(false) }
         val readingStatuses by readingList.all.collectAsState()
         val snackbarHostState = remember { SnackbarHostState() }
         val dataRefresh = rememberDataRefresh(store, snackbarHostState)
@@ -74,6 +75,8 @@ fun App() {
                     nominations = remember(nominations, year) { nominations?.forHome(year) },
                     selectedAwards = selectedAwards,
                     onToggleAward = { selectedAwards = selectedAwards.toggle(it) },
+                    winnersOnly = winnersOnly,
+                    onToggleWinners = { winnersOnly = !winnersOnly },
                     readingStatuses = readingStatuses,
                     onOpenNomination = { navController.navigate(BookRoute(it.id)) },
                     onOpenLibrary = { selectTab(AppTab.LIBRARY) },
@@ -90,6 +93,8 @@ fun App() {
                     nominations = remember(nominations, year) { nominations?.forLibrary(year) },
                     selectedAwards = selectedAwards,
                     onToggleAward = { selectedAwards = selectedAwards.toggle(it) },
+                    winnersOnly = winnersOnly,
+                    onToggleWinners = { winnersOnly = !winnersOnly },
                     readingStatuses = readingStatuses,
                     onOpenNomination = { navController.navigate(BookRoute(it.id)) },
                     snackbarHostState = snackbarHostState,

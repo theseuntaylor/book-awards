@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.theseuntaylor.bookawards.data.Award
 import com.theseuntaylor.bookawards.data.Nomination
 import com.theseuntaylor.bookawards.data.ReadingStatus
+import com.theseuntaylor.bookawards.data.filterByAwards
 import com.theseuntaylor.bookawards.data.shelvesByYear
 import com.theseuntaylor.bookawards.ui.common.AwardsTopBar
 
@@ -33,14 +34,16 @@ fun LibraryScreen(
     nominations: List<Nomination>?,
     selectedAwards: Set<Award>,
     onToggleAward: (Award) -> Unit,
+    winnersOnly: Boolean,
+    onToggleWinners: () -> Unit,
     readingStatuses: Map<String, ReadingStatus>,
     onOpenNomination: (Nomination) -> Unit,
     snackbarHostState: SnackbarHostState,
     bottomBar: @Composable () -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
-    val shelves = remember(nominations, selectedAwards) {
-        nominations?.filter { it.award in selectedAwards }?.shelvesByYear()
+    val shelves = remember(nominations, selectedAwards, winnersOnly) {
+        nominations?.filterByAwards(selectedAwards, winnersOnly)?.shelvesByYear()
     }
 
     Scaffold(
@@ -52,6 +55,8 @@ fun LibraryScreen(
                 title = "Library",
                 selectedAwards = selectedAwards,
                 onToggleAward = onToggleAward,
+                winnersOnly = winnersOnly,
+                onToggleWinners = onToggleWinners,
                 scrollBehavior = scrollBehavior
             )
         }

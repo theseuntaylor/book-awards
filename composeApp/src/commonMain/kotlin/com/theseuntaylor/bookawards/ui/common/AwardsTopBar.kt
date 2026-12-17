@@ -22,11 +22,18 @@ fun AwardsTopBar(
     title: String,
     selectedAwards: Set<Award>,
     onToggleAward: (Award) -> Unit,
+    winnersOnly: Boolean,
+    onToggleWinners: () -> Unit,
     scrollBehavior: TopAppBarScrollBehavior,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     FilterTopBar(title, scrollBehavior, actions) {
-        AwardFilterRow(selectedAwards = selectedAwards, onToggle = onToggleAward)
+        AwardFilterRow(
+            selectedAwards = selectedAwards,
+            onToggle = onToggleAward,
+            winnersOnly = winnersOnly,
+            onToggleWinners = onToggleWinners
+        )
     }
 }
 

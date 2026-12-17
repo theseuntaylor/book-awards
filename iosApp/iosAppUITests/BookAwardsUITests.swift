@@ -1,7 +1,8 @@
 import XCTest
 
 /// E2E: Home shows only recent years and links to the Library; Library shelves show covers, scroll sideways
-/// and open books; a reading status set on a book shows back on its shelf; the tabs switch. Theatre lists the
+/// and open books; a reading status set on a book shows back on its shelf; the tabs switch. The filter menu's
+/// "Winners only" hides every book that didn't win, on Home and in the Library. Theatre lists the
 /// test shows e2e/ios.sh serves (e2e/test_shows.py) in sections, tags and filters the Likely to watch picks,
 /// groups West End listings in the venue filter, opens a show, and shows a status set on it back in the list.
 /// Screenshots are attached to the test result (e2e/ios.sh exports them).
@@ -70,6 +71,43 @@ final class BookAwardsUITests: XCTestCase {
         // 7. The Home tab goes back to Home.
         app.tabBars.buttons["Home"].tap()
         XCTAssertTrue(app.navigationBars["Book Awards"].waitForExistence(timeout: 5))
+    }
+
+    func testWinnersOnlyFilter() {
+        let notWinners = NSPredicate(format: "label IN {'Shortlist', 'Longlist', 'Finalist', 'Nominee'}")
+        let nonWinners = app.staticTexts.matching(notWinners)
+
+        // 1. Without the filter, Home has books that didn't win, so the check below means something.
+        XCTAssertTrue(app.navigationBars["Book Awards"].waitForExistence(timeout: 20))
+        XCTAssertTrue(nonWinners.firstMatch.waitForExistence(timeout: 10), "Home shows no non-winners before filtering")
+
+        // 2. Winners only: no non-winner anywhere on Home, and winners are still there.
+        app.buttons["Filter awards"].tap()
+        app.buttons["Winners only"].tap()
+        XCTAssertTrue(app.staticTexts["Winner"].waitForExistence(timeout: 5), "Home shows no winners with the filter on")
+        XCTAssertFalse(nonWinners.firstMatch.exists, "Home still shows a non-winner")
+        let libraryLink = app.buttons["Earlier years are in the Library"]
+        for _ in 0..<60 where !libraryLink.isHittable {
+            app.swipeUp(velocity: .fast)
+            XCTAssertFalse(nonWinners.firstMatch.exists, "Home still shows a non-winner after scrolling")
+        }
+        XCTAssertTrue(libraryLink.isHittable, "Home never reached the Library link")
+        screenshot("17-home-winners-only")
+
+        // 3. The filter carries over to the Library, which still has winners to show.
+        app.tabBars.buttons["Library"].tap()
+        XCTAssertTrue(app.navigationBars["Library"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Winner"].waitForExistence(timeout: 10), "the Library shows no winners")
+        for _ in 0..<5 {
+            XCTAssertFalse(nonWinners.firstMatch.exists, "the Library still shows a non-winner")
+            app.swipeUp()
+        }
+        screenshot("18-library-winners-only")
+
+        // 4. Switching it off brings the others back.
+        app.buttons["Filter awards"].tap()
+        app.buttons["Winners only"].tap()
+        XCTAssertTrue(nonWinners.firstMatch.waitForExistence(timeout: 5), "non-winners didn't come back")
     }
 
     func testTheatre() throws {

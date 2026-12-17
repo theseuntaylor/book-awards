@@ -77,11 +77,11 @@ class BookAwardsModel {
 
     suspend fun refresh(): String = store.refresh().message()
 
-    fun homeYears(all: List<Nomination>, awards: Set<Award>): List<YearGroup> =
-        all.forHome(year).filterByAwards(awards).groupBy { it.year }.map { (year, books) -> YearGroup(year, books) }
+    fun homeYears(all: List<Nomination>, awards: Set<Award>, winnersOnly: Boolean): List<YearGroup> =
+        all.forHome(year).filterByAwards(awards, winnersOnly).groupBy { it.year }.map { (year, books) -> YearGroup(year, books) }
 
-    fun libraryShelves(all: List<Nomination>, awards: Set<Award>): List<YearGroup> =
-        all.forLibrary(year).filter { it.award in awards }.shelvesByYear().map { (year, books) -> YearGroup(year, books) }
+    fun libraryShelves(all: List<Nomination>, awards: Set<Award>, winnersOnly: Boolean): List<YearGroup> =
+        all.forLibrary(year).filterByAwards(awards, winnersOnly).shelvesByYear().map { (year, books) -> YearGroup(year, books) }
 
     fun nominationsForBook(all: List<Nomination>, nomination: Nomination): List<Nomination> =
         all.nominationsForBook(nomination.bookKey)
