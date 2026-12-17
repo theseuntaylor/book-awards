@@ -73,6 +73,38 @@ final class BookAwardsUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Book Awards"].waitForExistence(timeout: 5))
     }
 
+    /// A book's "Where to buy" links to Waterstones, Amazon and Daunt Books, and a link opens the shop in
+    /// Safari. The links' exact search URLs come from the shared Kotlin code that e2e/buy-links.sh checks.
+    func testWhereToBuyLinks() {
+        XCTAssertTrue(app.navigationBars["Book Awards"].waitForExistence(timeout: 20))
+        // The first book row; the list's first cell is the year header, so match a row by its award.
+        let firstBook = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Prize' OR label CONTAINS 'Award'")).firstMatch
+        XCTAssertTrue(firstBook.waitForExistence(timeout: 10), "Home has no books")
+        firstBook.tap()
+        XCTAssertTrue(app.staticTexts["Nominations"].waitForExistence(timeout: 5), "the book didn't open")
+
+        let daunt = app.links["Daunt Books"]
+        for _ in 0..<6 where !daunt.isHittable { app.swipeUp() }
+        XCTAssertTrue(app.staticTexts["Where to buy"].exists, "the book has no Where to buy section")
+        for shop in ["Waterstones", "Amazon", "Daunt Books"] {
+            XCTAssertTrue(app.links[shop].exists, "Where to buy has no \(shop) link")
+        }
+        screenshot("15-where-to-buy")
+
+        daunt.tap()
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 15), "Daunt Books didn't open in Safari")
+        let address = safari.descendants(matching: .any).matching(NSPredicate(format: "value CONTAINS 'dauntbooks.co.uk'")).firstMatch
+        XCTAssertTrue(address.waitForExistence(timeout: 15), "Safari didn't open dauntbooks.co.uk")
+        let attachment = XCTAttachment(screenshot: safari.screenshot())
+        attachment.name = "16-daunt-in-safari"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+
+        app.activate()
+        XCTAssertTrue(app.staticTexts["Where to buy"].waitForExistence(timeout: 5), "coming back didn't return to the book")
+    }
+
     func testWinnersOnlyFilter() {
         let notWinners = NSPredicate(format: "label IN {'Shortlist', 'Longlist', 'Finalist', 'Nominee'}")
         let nonWinners = app.staticTexts.matching(notWinners)

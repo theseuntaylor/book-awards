@@ -28,6 +28,8 @@ struct BookView: View {
                     }
                 }
 
+                WhereToBuySection(nomination: nomination)
+
                 AboutSection(info: info, lookedUp: lookedUp)
 
                 let others = model.otherBooks(by: nomination)

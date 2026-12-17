@@ -4,8 +4,8 @@ A Kotlin Multiplatform (Compose Multiplatform) app for browsing books nominated 
 literary awards, with a filter to pick which awards to show and a Winners chip (a "Winners only" menu
 item on iOS) to show only the books that won. **Home** lists the current year and the two before it;
 the **Library** tab shelves every earlier year as a sideways-scrolling row of covers
-(`HOME_YEARS` in `data/YearWindow.kt`). Tap a book for its cover, description and every nomination it
-received; mark it Want to read / Reading / Read; and turn on the bell to get a notification on award
+(`HOME_YEARS` in `data/YearWindow.kt`). Tap a book for its cover, description, every nomination it
+received and links to search for it at Waterstones, Amazon and Daunt Books; mark it Want to read / Reading / Read; and turn on the bell to get a notification on award
 announcement days. The **Theatre** tab (behind a feature flag, off by default) lists upcoming London theatre (on now, opening within 30
 days, later), with the curated Black theatre picks first, in a **Likely to watch** section. Filter to those picks or by
 venue (West End listings grouped as "West End & other"); mark a show Want to see / Booked / Seen, open the
@@ -282,6 +282,8 @@ e2e/sticky-header-tap.sh   # tapping a pinned year header doesn't open the book 
 e2e/data-refresh.sh        # published data arrives, ETag/304, offline cache, bad publishes rejected
 e2e/pipeline.sh            # rebuilds the dataset from live sources and checks announced lists are present
 e2e/library.sh             # Home shows only recent years; Library shelves scroll, show covers, open books
+e2e/buy-links.sh <serial>  # a book's Where to buy links open each shop's search for it, encoded correctly
+e2e/maestro-buy-links.sh android [serial] | ios <udid>  # the same with Maestro (e2e/maestro/buy-links.yaml), on Android and iOS
 e2e/winners-filter.sh      # the Winners chip hides every non-winner on Home and in the Library
 e2e/maestro-winners-filter.sh android [serial] | ios <udid>  # the same with Maestro (e2e/maestro/winners-filter.yaml), on Android and iOS
 e2e/shows-pipeline.sh      # theatre: unit tests, then a live run of every source, checking what would publish
