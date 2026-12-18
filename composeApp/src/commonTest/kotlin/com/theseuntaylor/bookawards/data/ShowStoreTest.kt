@@ -8,6 +8,7 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.TestScope
@@ -17,11 +18,13 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
-// How the shows store can go wrong. On start: showing an older cached download over newer bundled shows,
-// or ignoring a newer one; showing a broken or empty cache; sending a stale ETag; and starting again
-// re-reading the bundled file or re-checking. On refresh: checking before anything is loaded; replacing the
-// list with a broken, older or empty file; refusing a much shorter file (unlike awards, the list shrinks every
-// time runs end); not caching the new file or remembering its ETag; and counting shows already listed as new.
+// How the shows store can go wrong. On start: showing an older cached download over newer bundled shows, or
+// ignoring a newer one; showing a broken or empty cache; sending a stale ETag; and starting again re-reading
+// the bundled file or re-checking. On refresh: checking against nothing before anything is loaded; replacing
+// the list with a broken, older or empty file; refusing a much shorter file (unlike awards, the list shrinks
+// every time runs end); not caching the new file or remembering its ETag; and counting shows already listed
+// as new. After a failed start (the bundled file can't be read): staying empty for good, because a later
+// start or refresh never tries loading again.
 class ShowStoreTest {
 
     private val settings = MapSettings()
@@ -30,6 +33,7 @@ class ShowStoreTest {
     private val responses = ArrayDeque<Triple<HttpStatusCode, String, String?>>()
     private lateinit var store: ShowStore
     private var bundledReads = 0
+    private var bundledFailures = 0
 
     private fun show(n: Int) = Show(id = "venue:show-$n", title = "Show $n", venue = "Venue", url = "https://example.test/$n")
 
@@ -58,7 +62,11 @@ class ShowStoreTest {
                 "https://example.test/shows.json"
             ),
             cache,
-            loadBundledText = { bundledReads++; showsFile(bundledAt, bundledShows) }
+            loadBundledText = {
+                bundledReads++
+                if (bundledFailures-- > 0) error("bundled file unreadable")
+                showsFile(bundledAt, bundledShows)
+            }
         )
         body()
     }
@@ -117,9 +125,45 @@ class ShowStoreTest {
     }
 
     @Test
-    fun refreshingBeforeStartFailsWithoutARequest() = storeTest {
+    fun aRefreshAfterAFailedStartLoadsTheBundledShowsThenChecks() = storeTest {
+        bundledFailures = 1
+        assertFailsWith<IllegalStateException> { store.start() }
+        assertNull(store.shows.value)
+
+        respondNext(HttpStatusCode.NotModified)
+        assertEquals(RefreshOutcome.UpToDate, store.refresh())
+        assertEquals(bundledShows, store.shows.value)
+        assertEquals(1, requests.size)
+    }
+
+    @Test
+    fun startingAgainAfterAFailedStartLoadsTheBundledShows() = storeTest {
+        bundledFailures = 1
+        assertFailsWith<IllegalStateException> { store.start() }
+
+        respondNext(HttpStatusCode.NotModified)
+        assertEquals(RefreshOutcome.UpToDate, store.start())
+        assertEquals(bundledShows, store.shows.value)
+        assertNull(store.start())
+    }
+
+    @Test
+    fun aRefreshThatStillCantLoadFailsWithoutARequest() = storeTest {
+        bundledFailures = 2
+        assertFailsWith<IllegalStateException> { store.start() }
+
         assertEquals(RefreshOutcome.Failed, store.refresh())
+        assertNull(store.shows.value)
         assertTrue(requests.isEmpty())
+    }
+
+    @Test
+    fun refreshingBeforeStartLoadsTheDataOnHandBeforeChecking() = storeTest {
+        respondNext(HttpStatusCode.NotModified)
+
+        assertEquals(RefreshOutcome.UpToDate, store.refresh())
+        assertEquals(bundledShows, store.shows.value)
+        assertEquals(1, requests.size)
     }
 
     @Test

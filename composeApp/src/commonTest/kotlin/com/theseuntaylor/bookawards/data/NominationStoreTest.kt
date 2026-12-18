@@ -8,6 +8,7 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.TestScope
@@ -19,11 +20,12 @@ import kotlinx.serialization.json.put
 
 // How the store can go wrong. On start: showing an older cached download over newer bundled data (after an
 // app update), or ignoring a newer one; showing a broken or empty cache; sending a stale ETag, so a 304 hides
-// newer data; and starting again (on rotation) re-reading files and re-checking. On refresh: checking before
-// anything is loaded; replacing data with a broken, older, same-age or truncated file; replacing it without
-// caching it, so the next launch goes back to old data; not remembering the new ETag; counting changed
-// entries as new, or new entries as none; dropping an update that only changes entries; and losing reading
-// statuses when a book gains a Wikidata ID.
+// newer data; and starting again (on rotation) re-reading files and re-checking. On refresh: checking against
+// nothing before anything is loaded; replacing data with a broken, older, same-age or truncated file;
+// replacing it without caching it, so the next launch goes back to old data; not remembering the new ETag;
+// counting changed entries as new, or new entries as none; dropping an update that only changes entries; and
+// losing reading statuses when a book gains a Wikidata ID. After a failed start (the bundled file can't be
+// read): staying empty for good, because a later start or refresh never tries loading again.
 class NominationStoreTest {
 
     private val settings = MapSettings()
@@ -34,6 +36,7 @@ class NominationStoreTest {
 
     private lateinit var store: NominationStore
     private var bundledReads = 0
+    private var bundledFailures = 0
 
     private fun storeTest(body: suspend TestScope.() -> Unit) = runTest {
         store = NominationStore(
@@ -48,7 +51,11 @@ class NominationStoreTest {
             ),
             cache,
             readingList,
-            loadBundledText = { bundledReads++; bundledText }
+            loadBundledText = {
+                bundledReads++
+                if (bundledFailures-- > 0) error("bundled file unreadable")
+                bundledText
+            }
         )
         body()
     }
@@ -147,9 +154,46 @@ class NominationStoreTest {
     }
 
     @Test
-    fun refreshingBeforeStartFailsWithoutARequest() = storeTest {
-        assertEquals(RefreshOutcome.Failed, store.refresh())
+    fun aRefreshAfterAFailedStartLoadsTheBundledDataThenChecks() = storeTest {
+        bundledFailures = 1
+        assertFailsWith<IllegalStateException> { store.start() }
+        assertNull(store.nominations.value)
         assertTrue(requests.isEmpty())
+
+        respondNext(HttpStatusCode.NotModified)
+        assertEquals(RefreshOutcome.UpToDate, store.refresh())
+        assertEquals(bundled().nominations, store.nominations.value)
+        assertEquals(1, requests.size)
+    }
+
+    @Test
+    fun startingAgainAfterAFailedStartLoadsTheBundledData() = storeTest {
+        bundledFailures = 1
+        assertFailsWith<IllegalStateException> { store.start() }
+
+        respondNext(HttpStatusCode.NotModified)
+        assertEquals(RefreshOutcome.UpToDate, store.start())
+        assertEquals(bundled().nominations, store.nominations.value)
+        assertNull(store.start())
+    }
+
+    @Test
+    fun aRefreshThatStillCantLoadFailsWithoutARequest() = storeTest {
+        bundledFailures = 2
+        assertFailsWith<IllegalStateException> { store.start() }
+
+        assertEquals(RefreshOutcome.Failed, store.refresh())
+        assertNull(store.nominations.value)
+        assertTrue(requests.isEmpty())
+    }
+
+    @Test
+    fun refreshingBeforeStartLoadsTheDataOnHandBeforeChecking() = storeTest {
+        respondNext(HttpStatusCode.NotModified)
+
+        assertEquals(RefreshOutcome.UpToDate, store.refresh())
+        assertEquals(bundled().nominations, store.nominations.value)
+        assertEquals(1, requests.size)
     }
 
     @Test

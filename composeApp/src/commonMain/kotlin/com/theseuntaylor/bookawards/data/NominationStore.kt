@@ -41,21 +41,15 @@ class NominationStore(
     override suspend fun start(): RefreshOutcome? {
         lock.withLock {
             if (startedRefresh) return null
+            // Marked started only once data is on hand: if loading throws, a later start or refresh tries again.
+            if (state.value == null) loadOnHand()
             startedRefresh = true
-            val bundled = parseAwards(loadBundledText())
-            val cachedEntry = cache.read()
-            val cached = cachedEntry?.let { runCatching { parseAwards(it.text) }.getOrNull() }
-            if (cached != null && cached.nominations.isNotEmpty() && isNewer(cached.generatedAt, bundled.generatedAt)) {
-                etag = cachedEntry.etag
-                publish(cached)
-            } else {
-                publish(bundled)
-            }
         }
         return refresh()
     }
 
     override suspend fun refresh(): RefreshOutcome = lock.withLock {
+        if (state.value == null) runCatching { loadOnHand() }
         val current = state.value ?: return RefreshOutcome.Failed
         when (val result = remote.fetchLatest(etag)) {
             RemoteResult.NotModified -> RefreshOutcome.UpToDate
@@ -72,6 +66,19 @@ class NominationStore(
                 val added = update.nominations.count { it.id !in known }
                 if (added > 0) RefreshOutcome.Updated(added) else RefreshOutcome.UpToDate
             }
+        }
+    }
+
+    /** Shows the newest data on hand: the cached download when it's newer than the bundled file. Can throw. */
+    private suspend fun loadOnHand() {
+        val bundled = parseAwards(loadBundledText())
+        val cachedEntry = cache.read()
+        val cached = cachedEntry?.let { runCatching { parseAwards(it.text) }.getOrNull() }
+        if (cached != null && cached.nominations.isNotEmpty() && isNewer(cached.generatedAt, bundled.generatedAt)) {
+            etag = cachedEntry.etag
+            publish(cached)
+        } else {
+            publish(bundled)
         }
     }
 
