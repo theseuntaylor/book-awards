@@ -1,6 +1,6 @@
 # Used by winners-filter.yaml: switches the Winners filter on or off. Android has a "Winners" chip in the
 # filter row; iOS has a "Winners only" toggle in the filter menu.
-appId: com.theseuntaylor.bookawards
+appId: com.theseuntaylor.plaudit
 ---
 - runFlow:
     when:

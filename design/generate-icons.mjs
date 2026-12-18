@@ -181,7 +181,7 @@ const variants = [
   // Tinted icons are grayscale; the system applies the tint.
   { file: 'AppIcon-Tinted.png', background: '#000000', color: '#FFFFFF', appearance: 'tinted' },
 ];
-const scratch = mkdtempSync(join(tmpdir(), 'book-awards-icon-'));
+const scratch = mkdtempSync(join(tmpdir(), 'plaudit-icon-'));
 try {
   for (const v of variants) {
     const source = join(scratch, `${v.file}.svg`);

@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "78B53CC79860CBFC2F5543C6"
-               BuildableName = "BookAwards.app"
+               BuildableName = "Plaudit.app"
                BlueprintName = "iosApp"
                ReferencedContainer = "container:iosApp.xcodeproj">
             </BuildableReference>
@@ -45,7 +45,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "78B53CC79860CBFC2F5543C6"
-            BuildableName = "BookAwards.app"
+            BuildableName = "Plaudit.app"
             BlueprintName = "iosApp"
             ReferencedContainer = "container:iosApp.xcodeproj">
          </BuildableReference>
@@ -78,7 +78,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "78B53CC79860CBFC2F5543C6"
-            BuildableName = "BookAwards.app"
+            BuildableName = "Plaudit.app"
             BlueprintName = "iosApp"
             ReferencedContainer = "container:iosApp.xcodeproj">
          </BuildableReference>
@@ -95,7 +95,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "78B53CC79860CBFC2F5543C6"
-            BuildableName = "BookAwards.app"
+            BuildableName = "Plaudit.app"
             BlueprintName = "iosApp"
             ReferencedContainer = "container:iosApp.xcodeproj">
          </BuildableReference>

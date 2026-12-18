@@ -6,7 +6,7 @@ import UIKit
 /// which the Kotlin framework build already copies into the app (with the fonts' licences, and awards.json).
 /// Names are read from the files, so a new seed needs no code change.
 enum BrandFont {
-    private static let fontDirectory = "compose-resources/composeResources/com.theseuntaylor.bookawards.resources/font"
+    private static let fontDirectory = "compose-resources/composeResources/com.theseuntaylor.plaudit.resources/font"
     private static var postScriptNames: [String: String] = [:]
 
     /// Registers the bundled fonts and styles the navigation bar titles. Call once at launch.

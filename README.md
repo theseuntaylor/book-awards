@@ -1,6 +1,6 @@
-# Book Awards
+# Plaudit
 
-A Kotlin Multiplatform (Compose Multiplatform) app for browsing books nominated for
+Plaudit is a Kotlin Multiplatform (Compose Multiplatform) app for browsing books nominated for
 literary awards, with a filter to pick which awards to show and a Winners chip (a "Winners only" menu
 item on iOS) to show only the books that won. **Home** lists the current year and the two before it;
 the **Library** tab shelves every earlier year as a sideways-scrolling row of covers
@@ -22,11 +22,11 @@ venue's page to book, and turn on its bell to be reminded on opening day and a w
 ## Structure
 
 ```
-book-awards/
+plaudit/
   composeApp/                 KMP module: shared logic + Compose UI
     src/commonMain/           Data layer (data/), screens (ui/), navigation (App.kt), theme
     src/androidMain/          MainActivity, WorkManager-based announcement reminders
-    src/iosMain/               BookAwardsModel (the data layer shaped for Swift), UserNotifications reminders
+    src/iosMain/               PlauditModel (the data layer shaped for Swift), UserNotifications reminders
   iosApp/iosApp/               SwiftUI app: one view per file
   iosApp/iosAppUITests/        XCUITest E2E check (run by e2e/ios.sh)
   data/                       Award and theatre pipelines (fetch-awards.mjs, fetch-shows.mjs, theatre/) and their output
@@ -38,7 +38,7 @@ book-awards/
 ./gradlew :composeApp:installDebug
 ```
 
-or open the `book-awards` folder in Android Studio and run the `composeApp` configuration.
+or open the `plaudit` folder in Android Studio and run the `composeApp` configuration.
 
 ## Data
 
@@ -203,7 +203,7 @@ its Wikidata ID once the data has one (`withCurrentBookKeys`). The awards cache 
 `nominationCache` from before `DownloadCache` was shared with shows, so existing caches still load.
 Rename or reshape a key only with a migration like those, or people lose their statuses.
 
-**Resetting.** Clearing the app's data (`adb shell pm clear com.theseuntaylor.bookawards`, which the
+**Resetting.** Clearing the app's data (`adb shell pm clear com.theseuntaylor.plaudit`, which the
 Android E2E scripts do) or launching with `-resetState` on iOS (which the UI test does) wipes all of the
 above except images and the OS's own copy of scheduled reminders.
 
@@ -256,7 +256,7 @@ Currently modeled: Booker Prize, Pulitzer Prize for Fiction, National Book Award
 The iOS UI is SwiftUI, so it looks and behaves like an iOS app: tab bar, large-title navigation, swipe
 back, pull to refresh, toolbar menus. It shares everything below the UI with Android through the
 `ComposeApp` framework: data, the refresh from GitHub, the reading list and reminders.
-`composeApp/src/iosMain/.../ios/BookAwardsModel.kt` is the only Kotlin written for Swift. It turns flows
+`composeApp/src/iosMain/.../ios/PlauditModel.kt` is the only Kotlin written for Swift. It turns flows
 into main-thread callbacks and catches its own errors, so Swift only sees plain `async` calls.
 `iosApp/iosApp/AppModel.swift` holds that as SwiftUI state.
 

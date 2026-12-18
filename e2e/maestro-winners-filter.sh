@@ -15,7 +15,7 @@ PLATFORM=$1
 MAESTRO="$(command -v maestro || echo "$HOME/.maestro/bin/maestro")"
 [[ -x "$MAESTRO" ]] || { echo "Maestro isn't installed: curl -fsSL https://get.maestro.mobile.dev | bash"; exit 1; }
 
-APP=com.theseuntaylor.bookawards
+APP=com.theseuntaylor.plaudit
 FLOW=e2e/maestro/winners-filter.yaml
 OUT="e2e/artifacts/maestro-winners-filter/$PLATFORM-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$OUT"

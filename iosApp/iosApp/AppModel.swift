@@ -1,7 +1,7 @@
 import SwiftUI
 import ComposeApp
 
-/// SwiftUI state over the shared Kotlin data layer (`BookAwardsModel`).
+/// SwiftUI state over the shared Kotlin data layer (`PlauditModel`).
 @MainActor
 final class AppModel: ObservableObject {
     static let allAwards: [Award] = [.booker, .pulitzer, .nationalBookAward]
@@ -29,7 +29,7 @@ final class AppModel: ObservableObject {
     /// The launch check's "N new shows", held until the Theatre tab is on screen rather than shown over Home.
     @Published private(set) var pendingShowsMessage: String?
 
-    private let shared = BookAwardsModel()
+    private let shared = PlauditModel()
     private var subscriptions: [Subscription] = []
     private var dayChangeObserver: NSObjectProtocol?
 

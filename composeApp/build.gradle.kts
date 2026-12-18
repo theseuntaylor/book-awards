@@ -67,7 +67,7 @@ val syncCommonResources by tasks.registering(Sync::class) {
     from("src/commonMain/composeResources")
     from(rootProject.file("data/awards.json")) { into("files") }
     from(rootProject.file("data/shows.json")) { into("files") }
-    into(layout.buildDirectory.dir("generated/bookAwardsResources/commonMain"))
+    into(layout.buildDirectory.dir("generated/plauditResources/commonMain"))
 }
 
 // Turns the feature flags in gradle.properties into Kotlin that both platforms share.
@@ -77,11 +77,11 @@ val generateFeatureFlags by tasks.registering {
     inputs.property("theatreEnabled", theatreEnabled)
     outputs.dir(outputDir)
     doLast {
-        outputDir.get().file("com/theseuntaylor/bookawards/FeatureFlags.kt").asFile.apply {
+        outputDir.get().file("com/theseuntaylor/plaudit/FeatureFlags.kt").asFile.apply {
             parentFile.mkdirs()
             writeText(
                 """
-                |package com.theseuntaylor.bookawards
+                |package com.theseuntaylor.plaudit
                 |
                 |/** Generated from gradle.properties; don't edit. */
                 |object FeatureFlags {
@@ -100,7 +100,7 @@ kotlin.sourceSets.commonMain {
 }
 
 compose.resources {
-    packageOfResClass = "com.theseuntaylor.bookawards.resources"
+    packageOfResClass = "com.theseuntaylor.plaudit.resources"
     customDirectory(
         sourceSetName = "commonMain",
         directoryProvider = layout.dir(syncCommonResources.map { it.destinationDir })
@@ -108,22 +108,22 @@ compose.resources {
 }
 
 android {
-    namespace = "com.theseuntaylor.bookawards"
+    namespace = "com.theseuntaylor.plaudit"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.theseuntaylor.bookawards"
+        applicationId = "com.theseuntaylor.plaudit"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
         versionName = "0.1.0"
         // E2E checks point this at a local server: ./gradlew installDebug -PawardsDataUrl=http://localhost:8765/awards.json
         val awardsDataUrl = providers.gradleProperty("awardsDataUrl")
-            .getOrElse("https://raw.githubusercontent.com/theseuntaylor/book-awards/main/data/awards.json")
+            .getOrElse("https://raw.githubusercontent.com/theseuntaylor/plaudit/main/data/awards.json")
         buildConfigField("String", "AWARDS_DATA_URL", "\"$awardsDataUrl\"")
         // and theatre listings: -PshowsDataUrl=http://localhost:8765/shows.json
         val showsDataUrl = providers.gradleProperty("showsDataUrl")
-            .getOrElse("https://raw.githubusercontent.com/theseuntaylor/book-awards/main/data/shows.json")
+            .getOrElse("https://raw.githubusercontent.com/theseuntaylor/plaudit/main/data/shows.json")
         buildConfigField("String", "SHOWS_DATA_URL", "\"$showsDataUrl\"")
     }
     buildFeatures {

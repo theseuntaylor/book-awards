@@ -16,7 +16,7 @@ if [[ $# -ge 1 ]]; then export ANDROID_SERIAL="$1"; fi
 # Gradle's installDebug honours ANDROID_SERIAL, so other connected devices are left alone.
 adb() { "$ADB" "$@"; }
 
-APP=com.theseuntaylor.bookawards
+APP=com.theseuntaylor.plaudit
 PORT=8766
 OUT="e2e/artifacts/theatre/$(date +%Y%m%d-%H%M%S)"
 SERVED="$OUT/served-shows.json"

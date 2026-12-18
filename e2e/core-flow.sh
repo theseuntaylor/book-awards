@@ -12,7 +12,7 @@ SERIAL_ARGS=()
 if [[ $# -ge 1 ]]; then SERIAL_ARGS=(-s "$1"); export ANDROID_SERIAL="$1"; fi
 adb() { "$ADB" "${SERIAL_ARGS[@]}" "$@"; }
 
-APP=com.theseuntaylor.bookawards
+APP=com.theseuntaylor.plaudit
 OUT="e2e/artifacts/core-flow/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$OUT"
 
@@ -66,7 +66,7 @@ adb shell input tap "$x" "$y"
 sleep 1
 adb shell input keyevent KEYCODE_BACK
 
-wait_for 'text="Book Awards"' 5 || fail "back didn't return to the list"
+wait_for 'text="Plaudit"' 5 || fail "back didn't return to the list"
 capture 3-list-with-chip
 # The detail screen's button has the same label, so only count it once we're definitely on the list.
 grep -q 'content-desc="Back"' "$OUT/3-list-with-chip.xml" && fail "still on the detail screen after pressing back"

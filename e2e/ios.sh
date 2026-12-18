@@ -27,7 +27,7 @@ sleep 1
 
 # Builds and tests with the theatre flag set to $1, naming the outputs with suffix $2; the rest go to xcodebuild.
 # A build setting reaches the Gradle build phase's environment, where Gradle reads it as a project property.
-OFF_TEST=iosAppUITests/BookAwardsUITests/testTheatreFlagOff
+OFF_TEST=iosAppUITests/PlauditUITests/testTheatreFlagOff
 run_tests() {
     local suffix="$2"
     status=0

@@ -1,7 +1,7 @@
 // Reads tables out of Wikipedia wikitext. Only handles what the prize pages use: rowspans, header rows,
 // per-cell attributes, links, {{sortname}}, and templates/refs that should be dropped.
 
-export const userAgent = 'book-awards/0.1 (https://github.com/theseuntaylor/book-awards)';
+export const userAgent = 'plaudit/0.1 (https://github.com/theseuntaylor/plaudit)';
 
 export async function fetchWikitext(page) {
   const url = `https://en.wikipedia.org/w/index.php?title=${encodeURIComponent(page)}&action=raw`;

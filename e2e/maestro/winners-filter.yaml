@@ -8,7 +8,7 @@
 #   4. The Library doesn't keep the filter, or shows a non-winner with it on.
 #   5. Turning it off doesn't bring the other books back.
 # The scrolls are slow drags of less than a screen, so no row goes past between two checks.
-appId: com.theseuntaylor.bookawards
+appId: com.theseuntaylor.plaudit
 env:
   NOT_WINNER: '(Shortlist|Longlist|Finalist|Nominee)'
 ---

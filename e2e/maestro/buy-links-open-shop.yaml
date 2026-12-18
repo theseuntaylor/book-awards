@@ -1,7 +1,7 @@
 # Used by buy-links.yaml: taps the shop SHOP under "Where to buy", screenshots the browser as SHOT and comes
 # back to the book. On iOS it also checks Safari opened SITE (a regex matching its address bar). On Android the
 # wrapper checks the opened links from the device log, which has the full URL.
-appId: com.theseuntaylor.bookawards
+appId: com.theseuntaylor.plaudit
 ---
 - assertVisible: ${SHOP}
 - tapOn: ${SHOP}

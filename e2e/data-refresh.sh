@@ -13,7 +13,7 @@ SERIAL_ARGS=()
 if [[ $# -ge 1 ]]; then SERIAL_ARGS=(-s "$1"); export ANDROID_SERIAL="$1"; fi
 adb() { "$ADB" "${SERIAL_ARGS[@]}" "$@"; }
 
-APP=com.theseuntaylor.bookawards
+APP=com.theseuntaylor.plaudit
 PORT=8765
 OUT="e2e/artifacts/data-refresh/$(date +%Y%m%d-%H%M%S)"
 SERVED="$OUT/served-awards.json"
