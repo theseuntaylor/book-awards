@@ -6,7 +6,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 
 // @Serializable matters on iOS: without it only the JVM finds a serializer (by reflection) when saving.
 @Serializable
@@ -18,11 +17,13 @@ enum class ReadingStatus(val label: String) {
 
 /** Reading status per book, keyed by [Nomination.bookKey] so it follows the book across awards and years. */
 class ReadingList(private val settings: Settings) {
-    private val statuses = MutableStateFlow(load())
+    private val saved = SavedStatuses(ReadingStatus.serializer(), settings.getStringOrNull(KEY))
+    private val statuses = MutableStateFlow(saved.known)
 
     val all: StateFlow<Map<String, ReadingStatus>> = statuses.asStateFlow()
 
     fun set(bookKey: String, status: ReadingStatus?) {
+        saved.forget(bookKey)
         statuses.update { current -> if (status == null) current - bookKey else current + (bookKey to status) }
         save()
     }
@@ -36,12 +37,8 @@ class ReadingList(private val settings: Settings) {
         }
     }
 
-    private fun save() = settings.putString(KEY, Json.encodeToString(statuses.value))
-
-    private fun load(): Map<String, ReadingStatus> =
-        // Unreadable data (e.g. a status from a newer version) starts empty instead of crashing at launch.
-        settings.getStringOrNull(KEY)?.let { runCatching { Json.decodeFromString<Map<String, ReadingStatus>>(it) }.getOrNull() }
-            .orEmpty()
+    // Statuses this version can't read (from a newer version, say) aren't shown but are saved back as they were.
+    private fun save() = settings.putString(KEY, saved.encode(statuses.value))
 
     private companion object {
         const val KEY = "readingStatuses"

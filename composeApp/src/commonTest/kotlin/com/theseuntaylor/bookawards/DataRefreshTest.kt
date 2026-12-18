@@ -9,6 +9,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -17,13 +19,21 @@ import kotlinx.coroutines.test.runTest
 // How the refresh controls can go wrong: a manual refresh that shows no message, or the wrong data's
 // message; the spinner staying on after the check; two quick pulls starting two checks (and two messages);
 // the launch check showing a message when there was nothing new; a held launch message (for the Theatre
-// tab) shown straight away, or handed over twice.
+// tab) shown straight away, or handed over twice; and a store that throws leaving the spinner on for good
+// (blocking every later pull) or crashing the app instead of saying the check failed.
 class DataRefreshTest {
 
     private class FakeStore(var startOutcome: RefreshOutcome?, var refreshOutcome: RefreshOutcome) : RefreshingStore {
         var refreshes = 0
+        var gate: CompletableDeferred<Unit>? = null
+        var failure: Exception? = null
         override suspend fun start() = startOutcome
-        override suspend fun refresh(): RefreshOutcome { refreshes++; return refreshOutcome }
+        override suspend fun refresh(): RefreshOutcome {
+            refreshes++
+            gate?.await()
+            failure?.let { throw it }
+            return refreshOutcome
+        }
     }
 
     private val snackbar = SnackbarHostState()
@@ -69,6 +79,38 @@ class DataRefreshTest {
 
         assertFalse(refresh.refreshing)
         assertEquals("Couldn't check for new nominations", snackbar.currentSnackbarData?.visuals?.message)
+    }
+
+    @Test
+    fun theSpinnerIsOnWhileTheCheckRuns() = runTest {
+        val store = FakeStore(null, RefreshOutcome.UpToDate).apply { gate = CompletableDeferred() }
+        val refresh = refresh(store)
+
+        refresh.refreshNow()
+        runCurrent()
+        assertTrue(refresh.refreshing)
+
+        store.gate!!.complete(Unit)
+        runCurrent()
+        assertFalse(refresh.refreshing)
+    }
+
+    @Test
+    fun aStoreThatThrowsSaysTheCheckFailedAndAllowsAnotherPull() = runTest {
+        val store = FakeStore(null, RefreshOutcome.UpToDate).apply { failure = IllegalStateException("settings write failed") }
+        val refresh = refresh(store)
+
+        refresh.refreshNow()
+        runCurrent()
+
+        assertFalse(refresh.refreshing)
+        assertEquals("Couldn't check for new nominations", snackbar.currentSnackbarData?.visuals?.message)
+
+        snackbar.currentSnackbarData?.dismiss()
+        store.failure = null
+        refresh.refreshNow()
+        runCurrent()
+        assertEquals(2, store.refreshes)
     }
 
     @Test

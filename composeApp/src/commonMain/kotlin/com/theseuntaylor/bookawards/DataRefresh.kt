@@ -12,6 +12,7 @@ import com.theseuntaylor.bookawards.data.RefreshOutcome
 import com.theseuntaylor.bookawards.data.RefreshingStore
 import com.theseuntaylor.bookawards.data.launchMessage
 import com.theseuntaylor.bookawards.data.message
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -39,8 +40,17 @@ class DataRefresh internal constructor(
         // Set before launching: a second tap can come before the coroutine runs.
         refreshing = true
         scope.launch {
-            val outcome = store.refresh()
-            refreshing = false
+            // A store that throws (a failed settings write, say) counts as a failed check, and the spinner always
+            // stops, so the next pull can run.
+            val outcome = try {
+                store.refresh()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                RefreshOutcome.Failed
+            } finally {
+                refreshing = false
+            }
             snackbarHostState.showSnackbar(describe(outcome))
         }
     }

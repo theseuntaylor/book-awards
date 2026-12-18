@@ -19,9 +19,9 @@ import kotlinx.serialization.json.put
 
 // How the shows store can go wrong. On start: showing an older cached download over newer bundled shows,
 // or ignoring a newer one; showing a broken or empty cache; sending a stale ETag; and starting again
-// re-checking. On refresh: checking before anything is loaded; replacing the list with a broken, older or
-// empty file; refusing a much shorter file (unlike awards, the list shrinks every time runs end); not
-// caching the new file or remembering its ETag; and counting shows that were already listed as new.
+// re-reading the bundled file or re-checking. On refresh: checking before anything is loaded; replacing the
+// list with a broken, older or empty file; refusing a much shorter file (unlike awards, the list shrinks every
+// time runs end); not caching the new file or remembering its ETag; and counting shows already listed as new.
 class ShowStoreTest {
 
     private val settings = MapSettings()
@@ -29,6 +29,7 @@ class ShowStoreTest {
     private val requests = mutableListOf<HttpRequestData>()
     private val responses = ArrayDeque<Triple<HttpStatusCode, String, String?>>()
     private lateinit var store: ShowStore
+    private var bundledReads = 0
 
     private fun show(n: Int) = Show(id = "venue:show-$n", title = "Show $n", venue = "Venue", url = "https://example.test/$n")
 
@@ -57,7 +58,7 @@ class ShowStoreTest {
                 "https://example.test/shows.json"
             ),
             cache,
-            loadBundledText = { showsFile(bundledAt, bundledShows) }
+            loadBundledText = { bundledReads++; showsFile(bundledAt, bundledShows) }
         )
         body()
     }
@@ -92,14 +93,16 @@ class ShowStoreTest {
 
         for (text in listOf("{\"shows\": [", showsFile(later, emptyList()))) {
             val otherSettings = MapSettings()
-            DownloadCache(otherSettings, "showCache").write(DownloadCache.Entry(text, null))
+            DownloadCache(otherSettings, "showCache").write(DownloadCache.Entry(text, "\"bad\""))
+            var sentEtag: String? = "not sent"
             val other = ShowStore(
-                RemoteFile(mockClient { respond("", HttpStatusCode.NotModified) }, "u"),
+                RemoteFile(mockClient { request -> sentEtag = request.headers[HttpHeaders.IfNoneMatch]; respond("", HttpStatusCode.NotModified) }, "u"),
                 DownloadCache(otherSettings, "showCache"),
                 loadBundledText = { showsFile(bundledAt, bundledShows) }
             )
             other.start()
             assertEquals(bundledShows, other.shows.value)
+            assertNull(sentEtag)
         }
     }
 
@@ -110,6 +113,7 @@ class ShowStoreTest {
 
         assertNull(store.start())
         assertEquals(1, requests.size)
+        assertEquals(1, bundledReads)
     }
 
     @Test
@@ -150,12 +154,14 @@ class ShowStoreTest {
     fun anOlderUndatedEmptyOrBrokenFileIsRefused() = storeTest {
         respondNext(HttpStatusCode.NotModified)
         store.start()
+        respondNext(HttpStatusCode.OK, showsFile(earlier, listOf(show(8))), "\"older\"")
         respondNext(HttpStatusCode.OK, showsFile(bundledAt, listOf(show(8))), "\"same\"")
         respondNext(HttpStatusCode.OK, showsFile(null, listOf(show(8))), "\"undated\"")
         respondNext(HttpStatusCode.OK, showsFile(later, emptyList()), "\"empty\"")
         respondNext(HttpStatusCode.OK, "<html>Service unavailable</html>", "\"html\"")
         respondNext(HttpStatusCode.ServiceUnavailable)
 
+        assertEquals(RefreshOutcome.UpToDate, store.refresh())
         assertEquals(RefreshOutcome.UpToDate, store.refresh())
         assertEquals(RefreshOutcome.UpToDate, store.refresh())
         assertEquals(RefreshOutcome.Failed, store.refresh())

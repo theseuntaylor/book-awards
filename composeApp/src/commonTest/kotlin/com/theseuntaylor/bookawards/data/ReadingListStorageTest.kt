@@ -6,7 +6,8 @@ import kotlin.test.assertEquals
 
 // How saved reading statuses can go wrong (the key migration itself is in ReadingListTest): a status not
 // surviving a restart; clearing one clearing others; adopting new keys losing statuses or not saving the move;
-// and unreadable saved data (a status from a newer version, say) crashing the app on launch.
+// unreadable saved data crashing the app on launch; and one status from a newer version wiping the rest,
+// or being lost the next time a status is saved (after going back to an older version, say).
 class ReadingListStorageTest {
 
     private val settings = MapSettings()
@@ -35,8 +36,31 @@ class ReadingListStorageTest {
 
     @Test
     fun unreadableSavedDataStartsEmpty() {
-        settings.putString("readingStatuses", """{"Q9": "ABANDONED"}""")
+        settings.putString("readingStatuses", "not json")
 
         assertEquals(emptyMap(), ReadingList(settings).all.value)
+    }
+
+    @Test
+    fun aStatusFromANewerVersionIsKeptButNotShown() {
+        settings.putString("readingStatuses", """{"Q9": "ABANDONED", "Q1": "READ"}""")
+
+        val list = ReadingList(settings)
+        assertEquals(mapOf("Q1" to ReadingStatus.READ), list.all.value)
+
+        list.set("Q2", ReadingStatus.READING)
+        assertEquals("""{"Q9":"ABANDONED","Q1":"READ","Q2":"READING"}""", settings.getString("readingStatuses", ""))
+    }
+
+    @Test
+    fun settingOrClearingABookReplacesItsUnknownStatus() {
+        settings.putString("readingStatuses", """{"Q9": "ABANDONED", "Q8": "ABANDONED"}""")
+
+        ReadingList(settings).apply {
+            set("Q9", ReadingStatus.READ)
+            set("Q8", null)
+        }
+
+        assertEquals("""{"Q9":"READ"}""", settings.getString("readingStatuses", ""))
     }
 }

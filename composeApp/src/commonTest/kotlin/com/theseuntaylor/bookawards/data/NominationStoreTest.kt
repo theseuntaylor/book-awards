@@ -33,6 +33,7 @@ class NominationStoreTest {
     private val responses = ArrayDeque<Pair<HttpStatusCode, Pair<String, String?>>>()
 
     private lateinit var store: NominationStore
+    private var bundledReads = 0
 
     private fun storeTest(body: suspend TestScope.() -> Unit) = runTest {
         store = NominationStore(
@@ -47,7 +48,7 @@ class NominationStoreTest {
             ),
             cache,
             readingList,
-            loadBundledText = { bundledText }
+            loadBundledText = { bundledReads++; bundledText }
         )
         body()
     }
@@ -119,17 +120,20 @@ class NominationStoreTest {
         respondNext(HttpStatusCode.NotModified)
         store.start()
         assertEquals(bundled().nominations, store.nominations.value)
+        assertNull(requests.single().headers[HttpHeaders.IfNoneMatch])
 
         val emptyCacheSettings = MapSettings()
-        DownloadCache(emptyCacheSettings, "nominationCache").write(DownloadCache.Entry(awardsFile(later, emptyList()), null))
+        DownloadCache(emptyCacheSettings, "nominationCache").write(DownloadCache.Entry(awardsFile(later, emptyList()), "\"empty\""))
+        var sentEtag: String? = "not sent"
         val other = NominationStore(
-            RemoteFile(mockClient { respond("", HttpStatusCode.NotModified) }, "u"),
+            RemoteFile(mockClient { request -> sentEtag = request.headers[HttpHeaders.IfNoneMatch]; respond("", HttpStatusCode.NotModified) }, "u"),
             DownloadCache(emptyCacheSettings, "nominationCache"),
             ReadingList(emptyCacheSettings),
             loadBundledText = { bundledText }
         )
         other.start()
         assertEquals(bundled().nominations, other.nominations.value)
+        assertNull(sentEtag)
     }
 
     @Test
@@ -139,6 +143,7 @@ class NominationStoreTest {
 
         assertNull(store.start())
         assertEquals(1, requests.size)
+        assertEquals(1, bundledReads)
     }
 
     @Test

@@ -6,7 +6,8 @@ import kotlin.test.assertEquals
 
 // How saved show statuses can go wrong: a status not surviving a restart; clearing one show's status
 // clearing others, or not being saved; changing a status leaving the old one behind; the flow not updating
-// so the UI shows stale chips; and unreadable saved data crashing the app on launch.
+// so the UI shows stale chips; unreadable saved data crashing the app on launch; and one status from a newer
+// version wiping the rest, or being lost the next time a status is saved.
 class ShowListTest {
 
     private val settings = MapSettings()
@@ -47,6 +48,31 @@ class ShowListTest {
         }
 
         assertEquals(mapOf("bush:shifters" to ShowStatus.SEEN), ShowList(settings).all.value)
+    }
+
+    @Test
+    fun aStatusFromANewerVersionIsKeptButNotShown() {
+        settings.putString("showStatuses", """{"bush:shifters": "LEFT_EARLY", "royal-court:afronauts": "SEEN"}""")
+
+        val list = ShowList(settings)
+        assertEquals(mapOf("royal-court:afronauts" to ShowStatus.SEEN), list.all.value)
+
+        list.set("almeida:x", ShowStatus.BOOKED)
+        list.set("bush:y", ShowStatus.BOOKED)
+        list.set("bush:y", null)
+        assertEquals(
+            """{"bush:shifters":"LEFT_EARLY","royal-court:afronauts":"SEEN","almeida:x":"BOOKED"}""",
+            settings.getString("showStatuses", "")
+        )
+    }
+
+    @Test
+    fun clearingAShowReplacesItsUnknownStatus() {
+        settings.putString("showStatuses", """{"bush:shifters": "LEFT_EARLY"}""")
+
+        ShowList(settings).set("bush:shifters", null)
+
+        assertEquals("{}", settings.getString("showStatuses", ""))
     }
 
     @Test
