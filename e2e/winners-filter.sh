@@ -12,7 +12,7 @@ SERIAL_ARGS=()
 [[ $# -ge 1 ]] && SERIAL_ARGS=(-s "$1")
 adb() { "$ADB" "${SERIAL_ARGS[@]}" "$@"; }
 
-APP=com.theseuntaylor.bookawards
+APP=com.theseuntaylor.plaudit
 OUT="e2e/artifacts/winners-filter/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$OUT"
 

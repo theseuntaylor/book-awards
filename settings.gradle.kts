@@ -26,5 +26,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "book-awards"
+rootProject.name = "plaudit"
 include(":composeApp")

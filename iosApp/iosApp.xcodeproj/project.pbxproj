@@ -14,7 +14,6 @@
 		16A322BA4DE124FD50FCA6B9 /* ThemeColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9112614A76869A8AC7A9F1 /* ThemeColor.swift */; };
 		22EA1CB33A17DCC6FC82406D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F543015C899423D4B01CEB2E /* Assets.xcassets */; };
 		24C3132A5AE1B9AB6E6F8E05 /* WinnerChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 073E52D946F032EEC6A8A87E /* WinnerChip.swift */; };
-		ABE0C32BC227175CD465E26D /* WhereToBuySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61149850BF04F642860740A7 /* WhereToBuySection.swift */; };
 		2D24714B3747BE4E50DCDE22 /* ShowStatusMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD370F200A704009D1E91B8 /* ShowStatusMenu.swift */; };
 		307C2654CD5972A25FB7FD87 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668CECA83ACC03A83C85A623 /* iOSApp.swift */; };
 		38932A1527C89C7E7BBC21A5 /* LikelyToWatchChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881AE9F40A23DAEF4387BCBE /* LikelyToWatchChip.swift */; };
@@ -27,14 +26,15 @@
 		81334BD3B287705B85212B6F /* ShowReminderButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7812BF843C2B8EC148D9224 /* ShowReminderButton.swift */; };
 		8169FA5271B10122F057DE0D /* ShowRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDF1DA20AA6ACE6CB74B0D58 /* ShowRow.swift */; };
 		848F87B497F57295583E93BB /* ReadingStatusMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D87E1213D667F2006F43C5B /* ReadingStatusMenu.swift */; };
+		89F3AD3102580A5796E62FC2 /* PlauditUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9401A6C67653775FE720AE2A /* PlauditUITests.swift */; };
 		8CAD3C8A3B86B7C4F676CF8F /* NominationRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78CE79D6C47EB60456CC6F94 /* NominationRow.swift */; };
 		96A45AE590DC939013DB8EF6 /* CoverCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7843BE9589AF2AED14C8FA9 /* CoverCard.swift */; };
 		A6F2A8C7A3D8D2231008B1BE /* CoverImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2838E3BD08E87E9887A3F97C /* CoverImage.swift */; };
+		ABE0C32BC227175CD465E26D /* WhereToBuySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61149850BF04F642860740A7 /* WhereToBuySection.swift */; };
 		B23F0CCB496110D6B9CDD471 /* BrandFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55BA5476C52240E49882B64B /* BrandFont.swift */; };
 		C2BA199629741F7973920F14 /* LabelChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = C365514B957C9B1C766A8CD7 /* LabelChip.swift */; };
 		C750B38E76A2A77DA9D003B2 /* YearShelfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 610FADB4763DA65795B7042C /* YearShelfView.swift */; };
 		DB0E2B7427EFF0DF69692064 /* VenueFilterMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8100B6EEB01E5D63880DFE08 /* VenueFilterMenu.swift */; };
-		DF5CCB1B93B36E64BC75139E /* BookAwardsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45C385CEECDE08E6C0046CF7 /* BookAwardsUITests.swift */; };
 		E5F71D6507A3CAA78AE3059F /* AboutSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D6396FD081937F4D041142 /* AboutSection.swift */; };
 		EB2AAAED6DBF612AEAA196C0 /* BookSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E969CC99B3885156161C848 /* BookSection.swift */; };
 		F00F9D1BD7362CD47D36D03B /* ReadingStatusBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DC6A1BD70E3E9452AD5D00F /* ReadingStatusBadge.swift */; };
@@ -54,7 +54,6 @@
 /* Begin PBXFileReference section */
 		00E68F58D3B8CD96DE8F13C4 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		073E52D946F032EEC6A8A87E /* WinnerChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WinnerChip.swift; sourceTree = "<group>"; };
-		61149850BF04F642860740A7 /* WhereToBuySection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhereToBuySection.swift; sourceTree = "<group>"; };
 		0D87E1213D667F2006F43C5B /* ReadingStatusMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingStatusMenu.swift; sourceTree = "<group>"; };
 		1186A77727A4B985C12BEB86 /* BookHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookHeaderView.swift; sourceTree = "<group>"; };
 		17B4A265B4DE139603CCFF68 /* BookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookView.swift; sourceTree = "<group>"; };
@@ -64,10 +63,10 @@
 		3DC6A1BD70E3E9452AD5D00F /* ReadingStatusBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingStatusBadge.swift; sourceTree = "<group>"; };
 		3E969CC99B3885156161C848 /* BookSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookSection.swift; sourceTree = "<group>"; };
 		43EE7919FCDCCBB0980A482E /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
-		45C385CEECDE08E6C0046CF7 /* BookAwardsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookAwardsUITests.swift; sourceTree = "<group>"; };
 		4D868B11D4BC020767A8CC0F /* ToastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastView.swift; sourceTree = "<group>"; };
 		55BA5476C52240E49882B64B /* BrandFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandFont.swift; sourceTree = "<group>"; };
 		610FADB4763DA65795B7042C /* YearShelfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearShelfView.swift; sourceTree = "<group>"; };
+		61149850BF04F642860740A7 /* WhereToBuySection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhereToBuySection.swift; sourceTree = "<group>"; };
 		668CECA83ACC03A83C85A623 /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
 		78CE79D6C47EB60456CC6F94 /* NominationRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NominationRow.swift; sourceTree = "<group>"; };
 		8100B6EEB01E5D63880DFE08 /* VenueFilterMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueFilterMenu.swift; sourceTree = "<group>"; };
@@ -75,6 +74,7 @@
 		86552242080DB55B51E037C1 /* ReminderButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderButton.swift; sourceTree = "<group>"; };
 		881AE9F40A23DAEF4387BCBE /* LikelyToWatchChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LikelyToWatchChip.swift; sourceTree = "<group>"; };
 		8DB12B8F33A658239E951429 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		9401A6C67653775FE720AE2A /* PlauditUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlauditUITests.swift; sourceTree = "<group>"; };
 		ABFF047C07BA1B39609C57B6 /* TheatreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheatreView.swift; sourceTree = "<group>"; };
 		B7843BE9589AF2AED14C8FA9 /* CoverCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoverCard.swift; sourceTree = "<group>"; };
 		B8425C45BE327D55D6BCAD44 /* ShowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowView.swift; sourceTree = "<group>"; };
@@ -122,8 +122,8 @@
 				ED9112614A76869A8AC7A9F1 /* ThemeColor.swift */,
 				4D868B11D4BC020767A8CC0F /* ToastView.swift */,
 				8100B6EEB01E5D63880DFE08 /* VenueFilterMenu.swift */,
-				073E52D946F032EEC6A8A87E /* WinnerChip.swift */,
 				61149850BF04F642860740A7 /* WhereToBuySection.swift */,
+				073E52D946F032EEC6A8A87E /* WinnerChip.swift */,
 				610FADB4763DA65795B7042C /* YearShelfView.swift */,
 			);
 			path = iosApp;
@@ -150,7 +150,7 @@
 		FC16215C5E8EEAF655CB992F /* iosAppUITests */ = {
 			isa = PBXGroup;
 			children = (
-				45C385CEECDE08E6C0046CF7 /* BookAwardsUITests.swift */,
+				9401A6C67653775FE720AE2A /* PlauditUITests.swift */,
 			);
 			path = iosAppUITests;
 			sourceTree = "<group>";
@@ -273,7 +273,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DF5CCB1B93B36E64BC75139E /* BookAwardsUITests.swift in Sources */,
+				89F3AD3102580A5796E62FC2 /* PlauditUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -307,8 +307,8 @@
 				16A322BA4DE124FD50FCA6B9 /* ThemeColor.swift in Sources */,
 				55DEA8B101B2225D572E57D0 /* ToastView.swift in Sources */,
 				DB0E2B7427EFF0DF69692064 /* VenueFilterMenu.swift in Sources */,
-				24C3132A5AE1B9AB6E6F8E05 /* WinnerChip.swift in Sources */,
 				ABE0C32BC227175CD465E26D /* WhereToBuySection.swift in Sources */,
+				24C3132A5AE1B9AB6E6F8E05 /* WinnerChip.swift in Sources */,
 				C750B38E76A2A77DA9D003B2 /* YearShelfView.swift in Sources */,
 				307C2654CD5972A25FB7FD87 /* iOSApp.swift in Sources */,
 			);
@@ -393,7 +393,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.theseuntaylor.bookawards.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.theseuntaylor.plaudit.uitests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = iosApp;
@@ -475,7 +475,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.theseuntaylor.bookawards.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.theseuntaylor.plaudit.uitests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = iosApp;
@@ -501,8 +501,8 @@
 					"-framework",
 					ComposeApp,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.theseuntaylor.bookawards;
-				PRODUCT_NAME = BookAwards;
+				PRODUCT_BUNDLE_IDENTIFIER = com.theseuntaylor.plaudit;
+				PRODUCT_NAME = Plaudit;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -527,8 +527,8 @@
 					"-framework",
 					ComposeApp,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.theseuntaylor.bookawards;
-				PRODUCT_NAME = BookAwards;
+				PRODUCT_BUNDLE_IDENTIFIER = com.theseuntaylor.plaudit;
+				PRODUCT_NAME = Plaudit;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

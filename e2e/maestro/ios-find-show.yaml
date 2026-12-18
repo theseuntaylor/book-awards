@@ -1,7 +1,7 @@
 # Used by ios-every-show.yaml: scrolls the Theatre list until the row titled TITLE (a regex) is fully on screen,
 # in the middle, then taps it. Looks down first (the flow opens shows in list order), then up, in case the list
 # moved back (tapping the Theatre tab under a row scrolls it to the top).
-appId: com.theseuntaylor.bookawards
+appId: com.theseuntaylor.plaudit
 ---
 - scrollUntilVisible:
     element: ${TITLE}

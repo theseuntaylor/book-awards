@@ -17,7 +17,7 @@ mkdir -p "$OUT"
 dump_ui() { adb shell uiautomator dump /sdcard/e2e-ui.xml >/dev/null && adb shell cat /sdcard/e2e-ui.xml; }
 
 ./gradlew :composeApp:installDebug -q
-adb shell am start -S -W -n com.theseuntaylor.bookawards/.MainActivity >/dev/null
+adb shell am start -S -W -n com.theseuntaylor.plaudit/.MainActivity >/dev/null
 sleep 3
 
 # Scroll far enough that the first year header is pinned with a book row underneath it.

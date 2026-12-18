@@ -26,7 +26,7 @@ xcodebuild build \
     -destination "platform=iOS Simulator,id=$udid" \
     -derivedDataPath "$OUT/build" >"$OUT/xcodebuild.log" 2>&1 \
     || { echo "FAIL: the build failed; see $OUT/xcodebuild.log" | tee "$OUT/result.txt"; exit 1; }
-xcrun simctl install "$udid" "$OUT/build/Build/Products/Debug-iphonesimulator/BookAwards.app"
+xcrun simctl install "$udid" "$OUT/build/Build/Products/Debug-iphonesimulator/Plaudit.app"
 
 # The running shows in the order the Theatre list shows them (ShowQueries.theatreSections), as Maestro
 # text patterns: the picks first, then On now (closing soonest first), Opening soon and Later (opening soonest).

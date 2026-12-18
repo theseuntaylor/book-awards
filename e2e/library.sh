@@ -12,7 +12,7 @@ SERIAL_ARGS=()
 if [[ $# -ge 1 ]]; then SERIAL_ARGS=(-s "$1"); export ANDROID_SERIAL="$1"; fi
 adb() { "$ADB" "${SERIAL_ARGS[@]}" "$@"; }
 
-APP=com.theseuntaylor.bookawards
+APP=com.theseuntaylor.plaudit
 OUT="e2e/artifacts/library/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$OUT"
 FIRST_HOME_YEAR=$(( $(date +%Y) - 2 ))
@@ -95,7 +95,7 @@ wait_for "text=\"$(( FIRST_HOME_YEAR - 1 ))\"" 5 || fail "back didn't return to 
 
 # 5. The Home tab goes back to Home.
 tap_node 'text="Home"' "no Home tab to tap"
-wait_for 'text="Book Awards"' 5 || fail "the Home tab didn't open Home"
+wait_for 'text="Plaudit"' 5 || fail "the Home tab didn't open Home"
 capture 6-home-again
 
 echo "PASS: Home shows $FIRST_HOME_YEAR onwards and links to the Library; Library shelves start at $(( FIRST_HOME_YEAR - 1 )) with $covers covers on screen, scroll sideways and open books; tabs work" | tee "$OUT/result.txt"

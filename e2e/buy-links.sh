@@ -12,7 +12,7 @@
 #
 # Chrome's own address bar can't be read on a fresh emulator (its first-run screen asks to accept terms), so
 # the check reads two logs instead: the system's record that a browser was started for the shop's site, and
-# the app's "BookAwards: opening <url>" line with the full link.
+# the app's "Plaudit: opening <url>" line with the full link.
 #
 # Usage: e2e/buy-links.sh <device-serial>   (required: a phone may be connected as well as the emulator)
 # Clears the app's data first. Leaves screenshots, layout dumps, the opened URLs and result.txt in
@@ -25,7 +25,7 @@ SERIAL=$1
 ADB="${ANDROID_HOME:?set ANDROID_HOME}/platform-tools/adb"
 adb() { "$ADB" -s "$SERIAL" "$@"; }
 
-APP=com.theseuntaylor.bookawards
+APP=com.theseuntaylor.plaudit
 BOOK='Dèy'
 OUT="e2e/artifacts/buy-links/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$OUT"
@@ -112,7 +112,7 @@ started_site() {
 
 # The full link the app last opened, from its own log line.
 opened_url() {
-    adb logcat -d | grep -o 'BookAwards: opening .*' | tail -1 | sed 's/BookAwards: opening //'
+    adb logcat -d | grep -o 'Plaudit: opening .*' | tail -1 | sed 's/Plaudit: opening //'
 }
 
 # ANDROID_SERIAL keeps Gradle from installing on every connected device.

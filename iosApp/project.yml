@@ -11,7 +11,7 @@ targets:
     info:
       path: iosApp/Info.plist
       properties:
-        CFBundleDisplayName: Book Awards
+        CFBundleDisplayName: Plaudit
         CFBundleShortVersionString: "0.1.0"
         CFBundleVersion: "1"
         UILaunchScreen: {}
@@ -28,8 +28,8 @@ targets:
         CADisableMinimumFrameDurationOnPhone: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.theseuntaylor.bookawards
-        PRODUCT_NAME: BookAwards
+        PRODUCT_BUNDLE_IDENTIFIER: com.theseuntaylor.plaudit
+        PRODUCT_NAME: Plaudit
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: HLHL62RYUW
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -51,7 +51,7 @@ targets:
       - target: iosApp
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.theseuntaylor.bookawards.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.theseuntaylor.plaudit.uitests
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: HLHL62RYUW

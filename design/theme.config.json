@@ -1,7 +1,7 @@
 {
   "compose": {
-    "path": "composeApp/src/commonMain/kotlin/com/theseuntaylor/bookawards/theme/Color.kt",
-    "package": "com.theseuntaylor.bookawards.theme"
+    "path": "composeApp/src/commonMain/kotlin/com/theseuntaylor/plaudit/theme/Color.kt",
+    "package": "com.theseuntaylor.plaudit.theme"
   },
   "swiftui": { "path": "iosApp/iosApp/ThemeColor.swift" },
   "fonts": {

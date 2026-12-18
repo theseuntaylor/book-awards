@@ -4,7 +4,7 @@
 # Usage: e2e/maestro-buy-links.sh android [device-serial]   (defaults to the only connected device)
 #        e2e/maestro-buy-links.sh ios <simulator-udid>
 # Android: installs the debug build on that device only, and checks the links from the device log (the
-# system's record of each browser it started, and the app's "BookAwards: opening <url>" line).
+# system's record of each browser it started, and the app's "Plaudit: opening <url>" line).
 # iOS: builds the iosAppE2E scheme; the flow checks Safari's address bar for each shop's site.
 # Leaves screenshots, Maestro's logs, a JUnit report, the opened links and result.txt in
 # e2e/artifacts/maestro-buy-links/<platform>-<timestamp>/.
@@ -17,7 +17,7 @@ PLATFORM=$1
 MAESTRO="$(command -v maestro || echo "$HOME/.maestro/bin/maestro")"
 [[ -x "$MAESTRO" ]] || { echo "Maestro isn't installed: curl -fsSL https://get.maestro.mobile.dev | bash"; exit 1; }
 
-APP=com.theseuntaylor.bookawards
+APP=com.theseuntaylor.plaudit
 FLOW=e2e/maestro/buy-links.yaml
 OUT="e2e/artifacts/maestro-buy-links/$PLATFORM-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$OUT"
@@ -99,14 +99,14 @@ EXPECTED=(
     "Daunt Books https://dauntbooks.co.uk/?s=Stag%20Dance%20Torrey%20Peters"
 )
 adb logcat -d >"$OUT/logcat.txt"
-# Each app line "BookAwards: opening <url>" paired with the first browser the system started after it. The
+# Each app line "Plaudit: opening <url>" paired with the first browser the system started after it. The
 # system hides that browser link's path, so it gives only the site; a browser can start itself again, so
 # later starts before the next app line are left out.
 PAIRS=$(python3 - "$OUT/logcat.txt" <<'PY'
 import re, sys
 pairs = []
 for line in open(sys.argv[1], errors="replace"):
-    opened = re.search(r"BookAwards: opening (\S+)", line)
+    opened = re.search(r"Plaudit: opening (\S+)", line)
     started = re.search(r"act=android\.intent\.action\.VIEW dat=(https?://\S*?)(\.\.\.)?[ }]", line)
     if opened:
         pairs.append([opened.group(1), ""])
