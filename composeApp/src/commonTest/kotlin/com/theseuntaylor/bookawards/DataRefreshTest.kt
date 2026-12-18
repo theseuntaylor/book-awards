@@ -20,14 +20,19 @@ import kotlinx.coroutines.test.runTest
 // message; the spinner staying on after the check; two quick pulls starting two checks (and two messages);
 // the launch check showing a message when there was nothing new; a held launch message (for the Theatre
 // tab) shown straight away, or handed over twice; and a store that throws leaving the spinner on for good
-// (blocking every later pull) or crashing the app instead of saying the check failed.
+// (blocking every later pull) or crashing the app instead of saying the check failed; and the launch check
+// crashing the app when the store can't start.
 class DataRefreshTest {
 
     private class FakeStore(var startOutcome: RefreshOutcome?, var refreshOutcome: RefreshOutcome) : RefreshingStore {
         var refreshes = 0
         var gate: CompletableDeferred<Unit>? = null
         var failure: Exception? = null
-        override suspend fun start() = startOutcome
+        var startFailure: Exception? = null
+        override suspend fun start(): RefreshOutcome? {
+            startFailure?.let { throw it }
+            return startOutcome
+        }
         override suspend fun refresh(): RefreshOutcome {
             refreshes++
             gate?.await()
@@ -58,6 +63,20 @@ class DataRefreshTest {
         started(refresh(FakeStore(RefreshOutcome.Updated(2), RefreshOutcome.UpToDate)))
 
         assertEquals("2 new nominations", snackbar.currentSnackbarData?.visuals?.message)
+    }
+
+    @Test
+    fun aLaunchCheckThatThrowsStaysQuietAndPullToRefreshStillWorks() = runTest {
+        val store = FakeStore(null, RefreshOutcome.UpToDate).apply { startFailure = IllegalStateException("bundled file missing") }
+        val refresh = refresh(store)
+        started(refresh)
+
+        assertNull(snackbar.currentSnackbarData)
+
+        refresh.refreshNow()
+        runCurrent()
+        assertEquals(1, store.refreshes)
+        assertEquals("You're up to date", snackbar.currentSnackbarData?.visuals?.message)
     }
 
     @Test

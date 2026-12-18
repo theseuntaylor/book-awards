@@ -56,7 +56,16 @@ class DataRefresh internal constructor(
     }
 
     internal suspend fun start() {
-        val message = store.start()?.let(describeOnLaunch) ?: return
+        // A store that can't start (a failed settings write, say) mustn't crash the app; the launch check
+        // stays quiet about failures anyway, and pull to refresh still works.
+        val outcome = try {
+            store.start()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            RefreshOutcome.Failed
+        }
+        val message = outcome?.let(describeOnLaunch) ?: return
         if (holdLaunchMessage) pendingLaunchMessage = message else snackbarHostState.showSnackbar(message)
     }
 }

@@ -30,7 +30,8 @@ class ReadingList(private val settings: Settings) {
 
     /** Call after loading new data, so statuses on hand-added books survive them gaining a Wikidata ID. */
     fun adoptCurrentKeys(nominations: List<Nomination>) {
-        val updated = statuses.value.withCurrentBookKeys(nominations)
+        // A newer version's status under the ID counts as already saved there, so it isn't overwritten.
+        val updated = statuses.value.withCurrentBookKeys(nominations, saved.unknownKeys)
         if (updated != statuses.value) {
             statuses.value = updated
             save()
@@ -47,13 +48,17 @@ class ReadingList(private val settings: Settings) {
 
 /**
  * Moves statuses saved under a book's title|author fallback key to its Wikidata ID once the data has one.
- * A status already saved under the ID wins.
+ * A status already saved under the ID wins, including one in [alsoSaved] (keys saved with statuses this
+ * version can't read).
  */
-fun Map<String, ReadingStatus>.withCurrentBookKeys(nominations: List<Nomination>): Map<String, ReadingStatus> {
+fun Map<String, ReadingStatus>.withCurrentBookKeys(
+    nominations: List<Nomination>,
+    alsoSaved: Set<String> = emptySet()
+): Map<String, ReadingStatus> {
     val idByFallbackKey = nominations
         .filter { it.wikidataId != null }
         .associate { it.copy(wikidataId = null).bookKey to it.bookKey }
-    val moved = filterKeys { it in idByFallbackKey && idByFallbackKey.getValue(it) !in this }
+    val moved = filterKeys { it in idByFallbackKey && idByFallbackKey.getValue(it).let { id -> id !in this && id !in alsoSaved } }
         .mapKeys { (fallbackKey, _) -> idByFallbackKey.getValue(fallbackKey) }
     return filterKeys { it !in idByFallbackKey } + moved
 }

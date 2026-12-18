@@ -27,6 +27,9 @@ internal class SavedStatuses<S : Any>(private val serializer: KSerializer<S>, te
         this.unknown = unknown
     }
 
+    /** Keys whose saved status this version can't read. */
+    val unknownKeys: Set<String> get() = unknown.keys
+
     /** The user chose a status (or none) for [key], so whatever unreadable status it had is replaced. */
     fun forget(key: String) {
         unknown = unknown - key

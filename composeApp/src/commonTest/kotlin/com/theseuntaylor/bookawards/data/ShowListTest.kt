@@ -3,6 +3,7 @@ package com.theseuntaylor.bookawards.data
 import com.russhwolf.settings.MapSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlinx.serialization.json.Json
 
 // How saved show statuses can go wrong: a status not surviving a restart; clearing one show's status
 // clearing others, or not being saved; changing a status leaving the old one behind; the flow not updating
@@ -60,10 +61,7 @@ class ShowListTest {
         list.set("almeida:x", ShowStatus.BOOKED)
         list.set("bush:y", ShowStatus.BOOKED)
         list.set("bush:y", null)
-        assertEquals(
-            """{"bush:shifters":"LEFT_EARLY","royal-court:afronauts":"SEEN","almeida:x":"BOOKED"}""",
-            settings.getString("showStatuses", "")
-        )
+        assertSavedJson("""{"bush:shifters":"LEFT_EARLY","royal-court:afronauts":"SEEN","almeida:x":"BOOKED"}""", settings.getString("showStatuses", ""))
     }
 
     @Test
@@ -72,7 +70,7 @@ class ShowListTest {
 
         ShowList(settings).set("bush:shifters", null)
 
-        assertEquals("{}", settings.getString("showStatuses", ""))
+        assertSavedJson("{}", settings.getString("showStatuses", ""))
     }
 
     @Test
@@ -81,4 +79,8 @@ class ShowListTest {
 
         assertEquals(emptyMap(), ShowList(settings).all.value)
     }
+
+    // Key order in the saved text doesn't matter: every reader decodes it into a map.
+    private fun assertSavedJson(expected: String, actual: String) =
+        assertEquals(Json.parseToJsonElement(expected), Json.parseToJsonElement(actual))
 }
